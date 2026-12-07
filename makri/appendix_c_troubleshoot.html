@@ -1,0 +1,296 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>B. 자주 하는 실수와 해결 - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="부록-c-자주-하는-실수와-해결"><a class="header" href="#부록-c-자주-하는-실수와-해결">부록 C. 자주 하는 실수와 해결</a></h1>
+<h2 id="좌표위치-관련"><a class="header" href="#좌표위치-관련">좌표·위치 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>CSV를 불렀는데 점이 안 보임</td><td>X/Y 필드를 바꿔 지정, 또는 좌표계를 잘못 지정</td><td>레이어 오른쪽 단추 ▸ <strong>레이어로 확대</strong>로 어디 있는지 먼저 확인 → X=경도, Y=위도 / 좌표계 재지정</td></tr>
+<tr><td>점이 동쪽 바다(약 756 km)에 있음</td><td>UTM-K(5179) 좌표를 5186으로 지정</td><td><strong>레이어 좌표계 설정</strong>에서 5179로 수정</td></tr>
+<tr><td>점이 수백 m 어긋남</td><td>옛 좌표계(5174, 베셀)를 5186으로 지정</td><td>원자료의 측지계 확인 후 5174로 지정 → 5186으로 재투영</td></tr>
+<tr><td>일부 행만 안 불러와짐</td><td>좌표 칸이 비어 있음</td><td>메시지 표시줄·로그 확인, 원자료 보완</td></tr>
+<tr><td>거리·면적이 0.0000… 처럼 이상하게 작음</td><td>경위도(4326) 레이어에서 <code>area($geometry)</code> 사용</td><td>5186으로 재투영 후 계산, 또는 <code>$area</code> 사용</td></tr>
+<tr><td>버퍼가 지구를 덮음</td><td>경위도 레이어에 미터 거리로 버퍼</td><td>5186 레이어로 처리</td></tr>
+</tbody></table>
+</div>
+<h2 id="mgrs군사좌표-관련"><a class="header" href="#mgrs군사좌표-관련">MGRS(군사좌표) 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>툴박스에 *MGRS 변환(교육용)*이 없음</td><td>스크립트를 추가하지 않음</td><td>툴박스 파이썬 아이콘 ▸ <strong>툴박스에 스크립트 추가</strong>로 <code>.py</code> 2개 추가</td></tr>
+<tr><td>필드 계산기에 <code>to_mgrs</code> 함수가 없음</td><td>함수 편집기에서 저장하지 않음</td><td>함수 편집기에 붙여넣고 <strong>저장 및 불러오기 함수</strong></td></tr>
+<tr><td>MGRS가 모두 NULL</td><td>입력 레이어 도형이 비어 있음, 또는 좌표계가 잘못 지정됨</td><td>2.3~2.8의 좌표계부터 확인</td></tr>
+<tr><td>변환한 점이 약 100 km 떨어짐</td><td>100 km 격자 문자(예: CH↔CG) 오기</td><td>원 야장 재확인 — 형식 검사로는 안 잡힘</td></tr>
+<tr><td>변환한 점이 수 m~14 m 어긋남</td><td>8자리(10 m) 이하 정밀도, 남서 모서리 기준</td><td>10자리로 기록, 또는 <em>격자 중심 사용</em></td></tr>
+<tr><td><code>MGRS_오류</code>에 "I, O 문자"</td><td>숫자 0·1을 영문 O·I로 입력</td><td>숫자로 고침</td></tr>
+<tr><td><code>MGRS_오류</code>에 "위도대 … 맞지 않음"</td><td>위도대 문자(S/T) 오기</td><td>한국 남쪽(북위 32~40°)은 S, 그 위는 T</td></tr>
+</tbody></table>
+</div>
+<h2 id="한글파일-관련"><a class="header" href="#한글파일-관련">한글·파일 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>속성 한글이 <code>ÇÑ±Û</code>처럼 깨짐</td><td>인코딩 불일치</td><td>불러오기 창 <strong>인코딩 UTF-8</strong>(옛 자료는 EUC-KR/CP949) / SHP는 <code>.cpg</code> 파일 확인</td></tr>
+<tr><td>엑셀에서 CSV 열면 한글 깨짐</td><td>엑셀이 UTF-8을 자동 인식 못 함</td><td>엑셀 <strong>데이터 ▸ 텍스트/CSV에서</strong> ▸ 파일 원본 <em>65001: 유니코드(UTF-8)</em></td></tr>
+<tr><td>처리 도구가 "파일을 열 수 없음"</td><td>경로에 한글·공백</td><td><code>C:\QGIS_EDU\work</code> 같은 영문 경로 사용</td></tr>
+<tr><td>프로젝트를 열었더니 레이어에 ! 표시</td><td>자료 폴더를 옮김</td><td><strong>레이어 경로 오류</strong> 창에서 <em>자동 찾기</em> 또는 새 경로 지정</td></tr>
+<tr><td>SHP 필드 이름이 잘림</td><td>Shapefile 필드명 10바이트 제한(한글 3글자)</td><td>GeoPackage 사용</td></tr>
+</tbody></table>
+</div>
+<h2 id="편집-관련"><a class="header" href="#편집-관련">편집 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>점·폴리곤 추가 단추가 회색</td><td>편집 모드가 꺼짐, 또는 다른 레이어가 선택됨</td><td>레이어 패널에서 해당 레이어 선택 → 연필 단추</td></tr>
+<tr><td>GeoJSON·CSV가 편집되지 않음</td><td>CSV는 읽기 전용, GeoJSON은 편집 불편</td><td>GeoPackage로 내보낸 뒤 편집</td></tr>
+<tr><td>저장했는데 그린 것이 사라짐</td><td>프로젝트만 저장하고 <strong>편집 저장</strong>은 안 함</td><td>편집 중 레이어 ▸ 편집 저장(디스크 단추)</td></tr>
+<tr><td>스냅이 안 됨</td><td>스냅 꺼짐, 대상 레이어 미지정, 허용 오차 너무 작음</td><td>스냅 도구모음 확인, 12픽셀 정도로</td></tr>
+<tr><td>폴리곤이 꼬여서(나비넥타이) 면적이 이상함</td><td>꼭짓점 순서가 뒤섞임</td><td>점을 경로로 도구의 <em>순서 표현식</em> 확인, 툴박스 <code>Check validity</code>(유효성 검사)</td></tr>
+<tr><td>필드 계산기로 전체 값이 바뀜</td><td><em>선택된 객체만 업데이트</em> 미체크</td><td>저장 전이면 <kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+</tbody></table>
+</div>
+<h2 id="질의처리-관련"><a class="header" href="#질의처리-관련">질의·처리 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>식 결과가 0건</td><td>문자 값에 큰따옴표 사용, 공백·오타</td><td><code>"필드"</code> = <code>'값'</code>, 식 창의 <em>전체 고유값</em>으로 정확한 값 확인</td></tr>
+<tr><td>날짜 비교가 이상함</td><td>날짜가 문자로 저장됨</td><td><code>to_date("발굴일자")</code> 로 변환 후 비교</td></tr>
+<tr><td>숫자 비교가 이상함(9 &gt; 10)</td><td>숫자가 문자로 저장됨</td><td><code>to_int("필드")</code> / <code>to_real("필드")</code> 또는 필드 유형 변경</td></tr>
+<tr><td>잘라내기 결과가 비어 있음</td><td>두 레이어 좌표계가 다르고 한쪽이 잘못 지정됨</td><td>두 레이어 모두 속성 ▸ 정보에서 EPSG 확인</td></tr>
+<tr><td>디졸브 후 폴리곤이 하나만 남음</td><td>디졸브 필드 미지정</td><td>디졸브 필드(예: <code>고지명</code>) 지정</td></tr>
+<tr><td>조인 필드가 모두 NULL</td><td>조인 필드 값의 형식·공백 차이(예: <code>A01</code> vs <code>A01 </code>)</td><td>양쪽 값을 <code>trim()</code>으로 정리</td></tr>
+</tbody></table>
+</div>
+<h2 id="지오레퍼런싱-관련"><a class="header" href="#지오레퍼런싱-관련">지오레퍼런싱 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>결과 이미지가 엉뚱한 곳에</td><td>GCP 좌표 X·Y를 바꿔 입력, 또는 좌표계 다르게 선택</td><td>GCP 표에서 값 확인, 지도 좌표 입력 창의 좌표계 확인</td></tr>
+<tr><td>한 점만 잔차가 매우 큼</td><td>그 점 좌표 오입력·잘못 찍음</td><td>해당 GCP 수정 또는 체크 해제</td></tr>
+<tr><td>이미지 가장자리가 심하게 휨</td><td>2·3차 다항식, GCP가 가운데만 몰림</td><td>1차 다항식 사용, GCP를 네 귀퉁이까지 고르게</td></tr>
+<tr><td>바깥 검은 테두리가 보임</td><td>투명도 설정 안 함</td><td>변환 설정 ☑ <em>투명도에 0 사용</em> 또는 레이어 속성 ▸ 투명도 ▸ <em>값 없음</em> 0</td></tr>
+</tbody></table>
+</div>
+<h2 id="인쇄조판-관련"><a class="header" href="#인쇄조판-관련">인쇄조판 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>본 창에서 레이어를 껐더니 도면도 바뀜</td><td>지도 항목 레이어 잠금 안 함</td><td>지도 항목 ☑ 레이어 잠금</td></tr>
+<tr><td>범례에 필요 없는 레이어가 가득</td><td>자동 업데이트 켜짐</td><td>자동 업데이트 해제 후 항목 정리</td></tr>
+<tr><td>출력물 축척이 다름</td><td>프린터 <em>페이지에 맞춤</em></td><td>실제 크기(100%) 인쇄</td></tr>
+<tr><td>아틀라스 페이지가 모두 같은 지도</td><td>지도 항목 <em>아틀라스로 제어</em> 미체크</td><td>지도 항목 속성에서 체크</td></tr>
+</tbody></table>
+</div>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="appendix_a_data.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="appendix_d_expressions.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="appendix_a_data.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="appendix_d_expressions.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

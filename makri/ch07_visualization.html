@@ -1,0 +1,347 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>7장. 시각화 (2h) - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="7장-시각화"><a class="header" href="#7장-시각화">7장. 시각화</a></h1>
+<blockquote>
+<p><strong>⏱ 2시간</strong> · 📂 <code>main/04_attributes</code>, <code>main/00_base</code>, <code>main/05_processing</code>, 6장 결과</p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>단일·분류·단계 구분·규칙 기반 심볼을 목적에 맞게 고를 수 있다.</li>
+<li>라벨을 붙이고 겹침·위치를 조정할 수 있다.</li>
+<li>열지도(히트맵)로 유품 밀집 구역을 표현할 수 있다.</li>
+<li>DEM으로 음영기복도와 등고선을 만들어 배경 지형을 표현할 수 있다.</li>
+<li>스타일을 저장(.qml)해 다른 레이어·프로젝트에 재사용할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="71-개념-어떤-심볼을-쓸까"><a class="header" href="#71-개념-어떤-심볼을-쓸까">7.1 개념: 어떤 심볼을 쓸까?</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>렌더러(심볼 유형)</th><th>쓰는 경우</th><th>예</th></tr></thead><tbody>
+<tr><td>단일 심볼</td><td>모두 같은 모양</td><td>발굴지역 경계, 도로</td></tr>
+<tr><td><strong>분류(Categorized)</strong></td><td><strong>글자 값</strong>의 종류별로 다르게</td><td>대분류, 유해상태, 매장형태</td></tr>
+<tr><td><strong>단계 구분(Graduated)</strong></td><td><strong>숫자 값</strong>의 크기별로 색·크기 단계</td><td>깊이_cm, 수량, 격자별 유품수</td></tr>
+<tr><td><strong>규칙 기반(Rule-based)</strong></td><td>식으로 조건을 직접 지정</td><td>위험물=Y는 빨간 삼각형, 신원유품은 별</td></tr>
+<tr><td>열지도(Heatmap)</td><td>점의 밀집도</td><td>유품 밀집 구역</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 좋은 주제도의 원칙</strong></p>
+<ol>
+<li>가장 중요한 정보(유해, 위험물)가 가장 눈에 띄게</li>
+<li>색은 6~7가지 이내, 배경(지형·격자)은 연하게</li>
+<li>빨강·초록만으로 구분하지 않기(색각 이상 고려) — 모양도 함께 바꾸기</li>
+</ol>
+</blockquote>
+<h2 id="72-따라하기-①-분류-심볼--유품-대분류"><a class="header" href="#72-따라하기-①-분류-심볼--유품-대분류">7.2 따라하기 ①: 분류 심볼 — 유품 대분류</a></h2>
+<p>목표 모습:</p>
+<p><img src="images/fig_regionA_categorized.png" alt="A지역 분류 심볼 예시" /></p>
+<ol>
+<li>새 프로젝트(5186) ▸ <code>dem_10m.asc</code>, <code>excavation_areas.geojson</code>, <code>artifacts_all.geojson</code>, <code>remains_all.geojson</code>, 4장의 <code>trench_A</code>(없으면 생략)</li>
+<li>유품 레이어 오른쪽 단추 ▸ <strong>속성 ▸ 심볼(Symbology)</strong></li>
+<li>맨 위 렌더러 목록에서 <strong>분류(Categorized)</strong> ▸ 값: <code>대분류</code> ▸ <strong>분류</strong> 단추</li>
+<li>대분류 6개가 목록에 생깁니다. 각 기호를 두 번 클릭해 색을 고릅니다. 예) 탄약류 주황, 개인장구 청록, 피복류 갈색, 신변잡화 파랑, 무기류 짙은 남색, 신원유품 노랑</li>
+<li>신원유품은 <strong>크기 4 mm, 별 모양</strong>으로 키워 눈에 띄게 합니다.</li>
+<li>적용 → 레이어 패널에 범례가 생깁니다. 범례 항목 체크를 끄면 그 분류만 숨겨집니다.</li>
+</ol>
+<h2 id="73-따라하기-②-규칙-기반--위험물-강조"><a class="header" href="#73-따라하기-②-규칙-기반--위험물-강조">7.3 따라하기 ②: 규칙 기반 — 위험물 강조</a></h2>
+<p>유해 레이어와 유품 레이어 위에 <strong>위험물 경고 레이어</strong>를 만듭니다.</p>
+<ol>
+<li>유품 레이어 오른쪽 단추 ▸ <strong>레이어 복제</strong> ▸ 이름 <code>⚠위험물</code></li>
+<li>심볼 ▸ <strong>규칙 기반(Rule-based)</strong> ▸ 기존 규칙 삭제 후 ＋</li>
+<li>규칙 1: 레이블 <code>불발탄 의심</code>, 필터 <code>"분류코드" = 'A06'</code> ▸ 빨간 삼각형 6 mm, 테두리 검정 0.5 mm</li>
+<li>규칙 2: 레이블 <code>실탄</code>, 필터 <code>"분류코드" = 'A03'</code> ▸ 주황 삼각형 4 mm</li>
+<li>레이어 순서를 맨 위로</li>
+</ol>
+<p>✅ 지도에 삼각형 <strong>14</strong>개(불발탄 의심 2, 실탄 12)</p>
+<h2 id="74-따라하기-③-라벨--유해id-표시"><a class="header" href="#74-따라하기-③-라벨--유해id-표시">7.4 따라하기 ③: 라벨 — 유해ID 표시</a></h2>
+<ol>
+<li>유해 레이어 속성 ▸ <strong>라벨(Labels)</strong> ▸ <strong>단일 라벨</strong> ▸ 값 <code>유해ID</code></li>
+<li><strong>텍스트</strong>: 크기 8, 굵게 / <strong>버퍼</strong>: ☑ 텍스트 버퍼 그리기 1 mm 흰색 → 지형 위에서도 잘 읽힘</li>
+<li><strong>배치</strong>: <em>점 주위에 배치(Around point)</em>, 거리 1.5 mm</li>
+<li><strong>렌더링</strong>: ☑ 축척 기반 가시성 — 최소 1:5,000 → 너무 멀리서는 라벨 숨김</li>
+</ol>
+<h3 id="식으로-라벨-만들기"><a class="header" href="#식으로-라벨-만들기">식으로 라벨 만들기</a></h3>
+<p>값 오른쪽 <strong>ε</strong> 단추 ▸ 두 줄 라벨</p>
+<pre><code class="language-text">"유해ID" || '\n' || "유해상태" || ' / ' || "깊이_cm" || 'cm'
+</code></pre>
+<h3 id="조건부로-일부만-라벨"><a class="header" href="#조건부로-일부만-라벨">조건부로 일부만 라벨</a></h3>
+<p>라벨 ▸ <strong>규칙 기반 라벨링</strong> ▸ 필터 <code>"신원확인" = '확인'</code> → 신원이 확인된 4곳만 라벨</p>
+<h2 id="75-따라하기-④-단계-구분--격자별-유품-밀도"><a class="header" href="#75-따라하기-④-단계-구분--격자별-유품-밀도">7.5 따라하기 ④: 단계 구분 — 격자별 유품 밀도</a></h2>
+<p>6장에서 만든 <code>Count points in polygon</code> 결과(격자, <code>유품수</code> 필드)를 씁니다.</p>
+<ol>
+<li>심볼 ▸ <strong>단계 구분(Graduated)</strong> ▸ 값 <code>유품수</code></li>
+<li>색상표: <em>Reds</em> / 모드: <strong>자연 구간(Jenks)</strong> / 분류 수 5 ▸ <strong>분류</strong></li>
+<li>첫 번째 구간(0)은 투명하게 바꾸거나 <strong>값 &gt; 0 인 것만</strong> 보이도록: 레이어 속성 ▸ 소스 ▸ <strong>쿼리 작성기</strong>에 <code>"유품수" &gt; 0</code></li>
+<li>레이어 투명도 30%</li>
+</ol>
+<blockquote>
+<p><strong>💡 분류 방식(모드)</strong>: <em>등간격</em>은 값 범위를 똑같이 나누고, <em>분위수</em>는 각 구간의 개수를 같게, <b>자연 구간(Jenks)</b>은 값이 자연스럽게 끊기는 곳에서 나눕니다. 보고서에는 어떤 방식을 썼는지 범례에 적으십시오.</p>
+</blockquote>
+<h2 id="76-따라하기-⑤-열지도히트맵"><a class="header" href="#76-따라하기-⑤-열지도히트맵">7.6 따라하기 ⑤: 열지도(히트맵)</a></h2>
+<ol>
+<li>유품 레이어 복제 ▸ 이름 <code>유품밀도</code></li>
+<li>심볼 ▸ <strong>열지도(Heatmap)</strong></li>
+<li>반경 <strong>15 지도 단위(m)</strong>, 색상표 <em>Magma</em> 또는 <em>YlOrRd</em>, 가중치 점 기준 <code>수량</code> (선택)</li>
+<li>레이어 투명도 40%, 혼합 모드 <strong>곱하기(Multiply)</strong></li>
+</ol>
+<p>탄피가 많이 나온 곳이 크게 부풀어 보이는지, 가중치를 주었을 때와 주지 않았을 때를 비교해 보십시오.</p>
+<h2 id="77-따라하기-⑥-지형-표현--음영기복--등고선"><a class="header" href="#77-따라하기-⑥-지형-표현--음영기복--등고선">7.7 따라하기 ⑥: 지형 표현 — 음영기복 + 등고선</a></h2>
+<h3 id="음영기복도"><a class="header" href="#음영기복도">음영기복도</a></h3>
+<ol>
+<li><code>dem_10m.asc</code> 속성 ▸ 심볼 ▸ 렌더 유형 <strong>음영기복(Hillshade)</strong> ▸ 고도 45°, 방위각 315°</li>
+<li>같은 DEM을 한 번 더 불러와 위에 두고 렌더 유형 <strong>단일밴드 의사색상(Singleband pseudocolor)</strong>, 색상표 <em>Spectral</em>(반전) 또는 <em>지형색</em>, 레이어 혼합 모드 <strong>곱하기</strong>, 투명도 50%</li>
+</ol>
+<h3 id="등고선"><a class="header" href="#등고선">등고선</a></h3>
+<ol>
+<li><strong>래스터 ▸ 추출 ▸ 등고선</strong>(<code>gdal:contour</code>)</li>
+<li>입력 <code>dem_10m</code>, 간격 <strong>10</strong> m, 속성 이름 <code>ELEV</code> ▸ 출력 <code>contour10</code></li>
+<li>등고선 심볼 ▸ <strong>규칙 기반</strong>: <code>"ELEV" % 50 = 0</code> → 굵은 갈색 0.5 mm(계곡선), 나머지(ELSE) → 가는 갈색 0.15 mm</li>
+<li>계곡선에 라벨 <code>ELEV</code>, ☑ 선을 따라 배치(곡선)</li>
+</ol>
+<h2 id="78-스타일-저장과-재사용"><a class="header" href="#78-스타일-저장과-재사용">7.8 스타일 저장과 재사용</a></h2>
+<ul>
+<li>레이어 속성 창 아래 <strong>스타일 ▸ 스타일 저장 ▸ QGIS 레이어 스타일 파일(.qml)</strong> → <code>C:\QGIS_EDU\work\style_artifacts.qml</code></li>
+<li>다른 프로젝트의 같은 구조 레이어에서 <strong>스타일 ▸ 스타일 불러오기</strong> → 바로 같은 모양</li>
+<li>레이어 오른쪽 단추 ▸ <strong>스타일 ▸ 스타일 복사 / 스타일 붙여넣기</strong>도 편리합니다.</li>
+<li>9장 종합실습에서 이 스타일 파일을 그대로 재사용합니다.</li>
+</ul>
+<h2 id="79-혼자하기"><a class="header" href="#79-혼자하기">7.9 혼자하기</a></h2>
+<ol>
+<li>유해 레이어를 <strong>분류(유해상태)</strong> 심볼로: 완전유해(진한 빨강 ×), 부분유해(빨강 ×), 유골편(분홍 ×), 크기는 동일</li>
+<li>유품을 <strong>단계 구분(깊이_cm)</strong>, 크기 변화(점 크기 2~6 mm)로 표현해 깊게 묻힌 곳을 찾으십시오.</li>
+<li>발굴지역 폴리곤: 채우기 없음, 테두리 2 mm, <code>지역코드</code>로 분류, B확장은 <strong>점선</strong></li>
+<li>각 스타일을 <code>.qml</code>로 저장</li>
+</ol>
+<h2 id="710-도전과제-한-장의-주제도"><a class="header" href="#710-도전과제-한-장의-주제도">7.10 도전과제: 한 장의 주제도</a></h2>
+<p>A지역을 대상으로 "유해·유품 분포와 지형"을 한눈에 보여주는 지도를 완성하십시오.</p>
+<ul>
+<li>배경: 음영기복 + 연한 등고선</li>
+<li>발굴지역 경계, 교통호, 개인호</li>
+<li>유품(분류 심볼), 위험물(규칙 기반 강조), 유해(라벨 포함)</li>
+<li>8장 인쇄조판에 그대로 쓰므로 프로젝트를 <code>edu_07.qgz</code>로 저장</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch06_query.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="ch08_layout.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch06_query.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="ch08_layout.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

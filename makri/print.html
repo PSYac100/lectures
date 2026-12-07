@@ -1,0 +1,1810 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>makri</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="들어가며"><a class="header" href="#들어가며">들어가며</a></h1>
+<p>이 교재는 <strong>유해발굴 현장에서 생산되는 위치 정보</strong>(발굴지역 경계, 유해·유품 발굴지점, 현장 스케치, 옛 작전도 등)를 무료 오픈소스 GIS 소프트웨어인 <strong>QGIS</strong>로 정리·분석·도면화하는 방법을 다룹니다.</p>
+<p>GIS를 처음 접하는 분을 기준으로 썼습니다. 모든 실습은 같은 가상 발굴현장(A·B·C 지역)을 배경으로 이어지며, 한 번 배운 기능을 <strong>다른 형식·다른 좌표계의 자료로 2~3회 반복</strong>하도록 구성했습니다.</p>
+<h2 id="이-교재로-할-수-있게-되는-일"><a class="header" href="#이-교재로-할-수-있게-되는-일">이 교재로 할 수 있게 되는 일</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>현장 업무</th><th>교재에서 배우는 QGIS 기능</th><th>장</th></tr></thead><tbody>
+<tr><td>GPS·측량기로 받은 좌표를 지도에 올리기</td><td>구분자 텍스트(CSV)·GPX 불러오기, 좌표계 지정</td><td>1, 2</td></tr>
+<tr><td>군사좌표(MGRS)로 적힌 위치를 지도에 올리고, 지점을 MGRS로 보고</td><td>MGRS 변환 도구(플러그인 불필요), 정밀도·오기 점검</td><td>2</td></tr>
+<tr><td>경위도·도분초·평면좌표가 섞인 자료 정리</td><td>좌표계 변환(재투영), 도분초→십진수 변환</td><td>2</td></tr>
+<tr><td>발굴지역 경계를 폴리곤으로 만들고 면적 계산</td><td>디지타이징, 점→선→폴리곤, 면적·둘레 계산</td><td>3</td></tr>
+<tr><td>종이 스케치·옛 지도를 좌표가 있는 이미지로</td><td>지오레퍼런싱(GCP 입력, 변환유형, 잔차)</td><td>4</td></tr>
+<tr><td>"A지역 불발탄 의심 유품만 골라줘"</td><td>속성 테이블, 식으로 선택, 필드 계산기, 조인</td><td>5</td></tr>
+<tr><td>여러 지역 자료 합치기, 구역 밖 자료 걸러내기</td><td>병합, 잘라내기, 디졸브, 버퍼, 교차, 차이, 공간조인</td><td>6</td></tr>
+<tr><td>보고서용 주제도 만들기</td><td>분류·단계·규칙 기반 심볼, 라벨, 열지도, 음영기복</td><td>7</td></tr>
+<tr><td>결과도(PDF) 출력, 지역별 도면 자동 생성</td><td>인쇄 조판, 범례·축척·방위·격자, 아틀라스</td><td>8</td></tr>
+</tbody></table>
+</div>
+<h2 id="대상과-수준"><a class="header" href="#대상과-수준">대상과 수준</a></h2>
+<ul>
+<li><strong>대상</strong>: 국방부 유해발굴감식단 발굴·기록·자료관리 담당자</li>
+<li><strong>수준</strong>: 초급 (컴퓨터로 파일 다루기, 엑셀 기본 사용 가능)</li>
+<li><strong>시간</strong>: 총 19시간 (9개 장)</li>
+<li><strong>권장 버전</strong>: QGIS <strong>3.44 LTR</strong>(장기지원판). QGIS 4.x에서도 메뉴 구성은 거의 같습니다.</li>
+</ul>
+<h2 id="실습자료에-대하여"><a class="header" href="#실습자료에-대하여">실습자료에 대하여</a></h2>
+<blockquote>
+<p><strong>⚠ 모든 실습자료는 교육용 가상자료입니다.</strong>
+지명·고지명·좌표·유해 및 유품 기록은 프로그램으로 무작위 생성한 것이며, 실제 발굴 기록이나 실제 지형과 관계가 없습니다. 실제 업무 자료는 보안 규정에 따라 취급하십시오.</p>
+</blockquote>
+<p>실습자료는 <a href="00_guide.html">교육 안내</a>에서 내려받을 수 있습니다.</p>
+<h2 id="표기-규칙"><a class="header" href="#표기-규칙">표기 규칙</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>표기</th><th>의미</th></tr></thead><tbody>
+<tr><td><strong>레이어 ▸ 레이어 추가</strong></td><td>메뉴를 순서대로 누름</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>단축키</td></tr>
+<tr><td><code>"깊이_cm" &gt; 60</code></td><td>입력할 값·표현식(그대로 입력)</td></tr>
+<tr><td><code>native:clip</code></td><td>공간 처리 툴박스 검색어(알고리즘 ID)</td></tr>
+<tr><td>📂 <code>main/01_crs/...</code></td><td>사용할 실습 파일</td></tr>
+<tr><td>✅ 확인값</td><td>정답 확인용 숫자(오차 범위 안이면 정답)</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 메뉴 이름이 다르게 보인다면?</strong>
+QGIS는 버전·번역에 따라 메뉴 이름이 조금씩 다릅니다. 이럴 때는 <strong>공간 처리 툴박스</strong>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>) 검색창에 교재에 적힌 영문 이름(예: <code>clip</code>, <code>buffer</code>)을 입력하면 같은 기능을 찾을 수 있습니다.</p>
+</blockquote>
+<h2 id="각-장의-구성"><a class="header" href="#각-장의-구성">각 장의 구성</a></h2>
+<p>모든 장은 같은 흐름으로 진행합니다.</p>
+<ol>
+<li><strong>학습목표</strong>: 이 장이 끝나면 할 수 있어야 하는 것</li>
+<li><strong>개념</strong>: 꼭 필요한 만큼의 이론</li>
+<li><strong>따라하기</strong>: 강사와 함께 A지역 자료로 단계별 실습</li>
+<li><strong>혼자하기</strong>: 같은 기능을 B지역(다른 형식의 자료)으로 반복</li>
+<li><strong>도전과제</strong>: C지역 또는 응용 문제</li>
+<li><strong>확인하기</strong>: 확인값과 점검표</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="교육-안내-및-실습자료"><a class="header" href="#교육-안내-및-실습자료">교육 안내 및 실습자료</a></h1>
+<h2 id="1-교육-일정-총-19시간"><a class="header" href="#1-교육-일정-총-19시간">1. 교육 일정 (총 19시간)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>일차</th><th>시간</th><th>장</th><th>주요 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>1일차</td><td>1.5h</td><td>1장 QGIS 시작하기</td><td>공간정보 관련 개념, 설치 확인, 화면 구성, 프로젝트·레이어</td><td></td></tr>
+<tr><td></td><td>4.0h</td><td>2장 좌표체계</td><td>EPSG:4326/5186/5179, CSV·GPX 불러오기, 재투영, 도분초 변환, <strong>MGRS(군사좌표)</strong></td><td>반복 3회</td></tr>
+<tr><td>2일차</td><td>2.0h</td><td>3장 공간자료 변환</td><td>좌표정보 이용 공간정보 자료 생성</td><td>반복 3회</td></tr>
+<tr><td></td><td>1.0h</td><td>4장 디지타이징(1)</td><td>GeoPackage 레이어 만들기, 점 입력, 속성 폼</td><td></td></tr>
+<tr><td></td><td>1.5h</td><td>4장 디지타이징(2)</td><td>폴리곤 입력·스냅, <strong>경계점 좌표로 발굴지역 폴리곤 만들기</strong></td><td>반복 3회</td></tr>
+<tr><td></td><td>2.0h</td><td>4장 지오레퍼런싱</td><td>작전도·현장스케치·항공사진 좌표 부여, 스케치 디지타이징</td><td>반복 3회</td></tr>
+<tr><td>3일차</td><td>2.5h</td><td>5장 속성 질의</td><td>속성 테이블, 식으로 선택, 필드 계산기, 조인, 통계</td><td></td></tr>
+<tr><td></td><td>2.0h</td><td>6장 시각화</td><td>분류·단계·규칙 기반 심볼, 라벨, 열지도, DEM 음영기복</td><td></td></tr>
+<tr><td>4일차</td><td>1.5h</td><td>7장 인쇄조판</td><td>결과도 PDF, 아틀라스</td><td></td></tr>
+<tr><td></td><td>1.5h</td><td>8장 종합실습</td><td>새 자료 세트로 전 과정 수행</td><td>평가</td></tr>
+</tbody></table>
+</div>
+<h2 id="2-실습-환경-준비"><a class="header" href="#2-실습-환경-준비">2. 실습 환경 준비</a></h2>
+<h3 id="21-qgis-설치"><a class="header" href="#21-qgis-설치">2.1 QGIS 설치</a></h3>
+<ol>
+<li>QGIS 공식 누리집(qgis.org)에서 <strong>장기지원판(LTR)</strong> 설치 파일을 내려받습니다. 교재는 <strong>QGIS 3.44 LTR</strong> 기준입니다.</li>
+<li>기본값으로 설치합니다. 바탕화면에 <em>QGIS 3.44.x</em> 아이콘이 생기면 완료입니다.</li>
+<li>인터넷이 차단된 망(내부망)에서는 담당 부서를 통해 설치 파일을 반입하십시오.</li>
+</ol>
+<blockquote>
+<p><strong>💡 인터넷이 없어도 됩니다.</strong>
+이 교재의 실습은 모두 <strong>오프라인</strong>으로 진행할 수 있도록 지형자료(DEM), 도로·하천, 항공사진(가상)을 실습자료에 포함했습니다. 배경지도(OpenStreetMap 등)는 인터넷이 될 때만 쓰는 선택 사항입니다.</p>
+</blockquote>
+<h3 id="22-작업-폴더-만들기"><a class="header" href="#22-작업-폴더-만들기">2.2 작업 폴더 만들기</a></h3>
+<p>C 드라이브 바로 아래에 아래와 같이 폴더를 만들고 실습자료 압축을 풉니다.</p>
+<pre><code class="language-text">C:\QGIS_EDU\
+ ├─ main\          ← 1~8장 실습자료 (압축 해제)
+ ├─ final\         ← 9장 종합실습 자료 (압축 해제)
+ ├─ tools\         ← MGRS 변환 도구 (압축 해제)
+ └─ work\          ← 내가 만든 결과물 저장 (직접 만들기)
+</code></pre>
+<blockquote>
+<p><strong>⚠ 경로에 한글·공백을 쓰지 마십시오.</strong>
+일부 처리 도구는 경로에 한글이나 공백이 있으면 오류가 납니다. 파일 이름은 영문으로, 레이어 안의 속성값은 한글로 써도 됩니다.</p>
+</blockquote>
+<h3 id="23-실습자료-내려받기"><a class="header" href="#23-실습자료-내려받기">2.3 실습자료 내려받기</a></h3>
+<ul>
+<li>📦 <a href="data/qgis_edu_data_student.zip">실습자료(교육생용) 내려받기 — qgis_edu_data_student.zip</a></li>
+</ul>
+<h2 id="3-실습자료-한눈에-보기"><a class="header" href="#3-실습자료-한눈에-보기">3. 실습자료 한눈에 보기</a></h2>
+<p><img src="images/fig_overview.png" alt="실습자료 전체 개요" /></p>
+<p>가상의 조사구역(약 3 km × 2.5 km) 안에 **세 개의 발굴지역(A·B·C)**과 B지역의 <strong>2차 확장구역</strong>이 있습니다. 각 지역에서 유해 발굴지점 40곳, 유품 발굴지점 272곳이 기록되었다고 가정합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>폴더</th><th>주요 파일</th><th>사용하는 장</th></tr></thead><tbody>
+<tr><td><code>00_base</code></td><td>지형(DEM) <code>dem_10m.asc</code>, 도로 <code>roads.geojson</code>, 하천 <code>streams.geojson</code>, 사업지구 <code>project_area.shp</code></td><td>전 과정</td></tr>
+<tr><td><code>01_crs</code></td><td>유해지점 CSV 3종(경위도·도분초·평면좌표), 유품 CSV(UTM-K), 좌표 오류 연습 CSV, GPS 궤적 GPX, <strong>MGRS(군사좌표) CSV 3종</strong></td><td>2장</td></tr>
+<tr><td><code>02_digitizing</code></td><td>발굴지역 경계점 CSV 4종(A·B·C·B확장, 서로 다른 좌표 형식)</td><td>3장</td></tr>
+<tr><td><code>03_georef</code></td><td>가상 작전도, A지역 현장 스케치, B·C지역 항공사진(가상) + 기준점 좌표표</td><td>4장</td></tr>
+<tr><td><code>04_attributes</code></td><td>유품 전체 <code>artifacts_all.geojson</code>, 유해 전체 <code>remains_all.geojson</code>, 유품 분류코드표</td><td>5·7·8장</td></tr>
+<tr><td><code>05_processing</code></td><td>발굴지역 폴리곤 <code>excavation_areas.geojson</code>, 20 m 조사격자(SHP)</td><td>6·7·8장</td></tr>
+<tr><td><code>tools/mgrs_qgis</code></td><td><strong>MGRS 변환 도구</strong>(툴박스 스크립트 2종 + 필드 계산기 함수) — 플러그인 없이 사용</td><td>2장</td></tr>
+</tbody></table>
+</div>
+<p>자세한 필드 설명은 <a href="appendix_a_data.html">부록 A. 실습자료 명세서</a>를 참고하십시오.</p>
+<h3 id="같은-자료-다른-형식--반복학습-설계"><a class="header" href="#같은-자료-다른-형식--반복학습-설계">같은 자료, 다른 형식 — 반복학습 설계</a></h3>
+<p>현장에서는 같은 종류의 자료가 장비·작성자에 따라 서로 다른 형식으로 들어옵니다. 실습자료도 일부러 이렇게 만들었습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>자료</th><th>A지역</th><th>B지역</th><th>C지역</th></tr></thead><tbody>
+<tr><td>유해 발굴지점</td><td>경위도 십진수(WGS84)</td><td>도분초(DMS) 문자 + 도/분/초 숫자</td><td>평면좌표(EPSG:5186)</td></tr>
+<tr><td>군사좌표(MGRS)</td><td>유품 8자리(10 m)</td><td>야장 MGRS(오류 5건)</td><td>유해 10자리(1 m)</td></tr>
+<tr><td>발굴지역 경계점</td><td>경위도 십진수</td><td>도분초</td><td>평면좌표</td></tr>
+<tr><td>지오레퍼런싱 이미지</td><td>현장 스케치(기준점 4개)</td><td>항공사진(대공표지 5개)</td><td>작전도(격자 교차점)</td></tr>
+</tbody></table>
+</div>
+<p>따라서 <strong>A지역으로 따라하고, B지역으로 혼자 해 보고, C지역으로 마무리</strong>하면 같은 기능을 세 번 익히게 됩니다.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="1장-qgis-시작하기"><a class="header" href="#1장-qgis-시작하기">1장. QGIS 시작하기</a></h1>
+<blockquote>
+<p><strong>⏱ 1.5시간</strong> · 📂 <code>main/00_base</code>, <code>main/04_attributes</code>, <code>main/05_processing</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>QGIS 화면 구성(메뉴, 도구모음, 레이어 패널, 탐색기 패널, 지도 캔버스, 상태 표시줄)을 설명할 수 있다.</li>
+<li>벡터·래스터 레이어를 불러오고, 순서·표시 여부·이름을 바꿀 수 있다.</li>
+<li>지도를 확대·축소·이동하고, 객체 정보를 확인할 수 있다.</li>
+<li>프로젝트 파일(.qgz)을 저장하고 다시 열 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="11-개념-gis-자료의-두-가지-형태"><a class="header" href="#11-개념-gis-자료의-두-가지-형태">1.1 개념: GIS 자료의 두 가지 형태</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>구분</th><th>벡터(Vector)</th><th>래스터(Raster)</th></tr></thead><tbody>
+<tr><td>표현 방식</td><td>점·선·면(도형) + 속성표</td><td>일정한 크기의 격자(픽셀)</td></tr>
+<tr><td>유해발굴 예</td><td>유해 발굴지점(점), 교통호(선), 발굴지역 경계(면)</td><td>지형(DEM), 항공사진, 스캔한 작전도</td></tr>
+<tr><td>대표 파일</td><td><code>.shp</code>, <code>.gpkg</code>, <code>.geojson</code>, <code>.csv</code>(좌표 포함), <code>.gpx</code></td><td><code>.tif</code>, <code>.jpg</code>, <code>.asc</code></td></tr>
+</tbody></table>
+</div>
+<p><b>레이어(Layer)</b>는 지도를 이루는 한 장의 투명 필름이라고 생각하면 됩니다. 아래에 지형, 그 위에 발굴지역, 맨 위에 발굴지점을 겹쳐 하나의 지도를 만듭니다.</p>
+<blockquote>
+<p><strong>💡 Shapefile(SHP)은 파일 하나가 아닙니다.</strong>
+<code>grid20m_A.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>, <code>.cpg</code>가 한 세트입니다. 복사·이동할 때는 <strong>같은 이름의 파일을 모두</strong> 함께 옮겨야 합니다. 그래서 이 교재에서는 새 자료를 <strong>GeoPackage(.gpkg)</strong> 한 파일에 저장합니다.</p>
+</blockquote>
+<h2 id="12-따라하기-화면-익히기"><a class="header" href="#12-따라하기-화면-익히기">1.2 따라하기: 화면 익히기</a></h2>
+<h3 id="①-qgis-실행과-화면-구성"><a class="header" href="#①-qgis-실행과-화면-구성">① QGIS 실행과 화면 구성</a></h3>
+<p>QGIS를 실행하고 <strong>프로젝트 ▸ 새 프로젝트</strong>를 누릅니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>영역</th><th>위치</th><th>역할</th></tr></thead><tbody>
+<tr><td>메뉴 표시줄</td><td>맨 위</td><td>모든 기능</td></tr>
+<tr><td>도구모음(Tool bar)</td><td>메뉴 아래</td><td>자주 쓰는 기능 단추</td></tr>
+<tr><td><strong>탐색기(Browser) 패널</strong></td><td>왼쪽 위</td><td>컴퓨터의 파일을 찾아 끌어다 놓기</td></tr>
+<tr><td><strong>레이어(Layers) 패널</strong></td><td>왼쪽 아래</td><td>불러온 레이어 목록, 순서·표시</td></tr>
+<tr><td>지도 캔버스</td><td>가운데</td><td>지도가 그려지는 곳</td></tr>
+<tr><td>상태 표시줄</td><td>맨 아래</td><td>마우스 좌표, 축척, <strong>좌표계(EPSG)</strong> 표시</td></tr>
+</tbody></table>
+</div>
+<p>패널이 보이지 않으면 <strong>보기 ▸ 패널</strong>에서 켭니다.</p>
+<h3 id="②-즐겨찾기에-작업-폴더-등록"><a class="header" href="#②-즐겨찾기에-작업-폴더-등록">② 즐겨찾기에 작업 폴더 등록</a></h3>
+<ol>
+<li>탐색기 패널에서 <code>C:\QGIS_EDU</code>를 찾습니다.</li>
+<li>폴더에서 마우스 오른쪽 단추 ▸ <strong>즐겨찾기에 추가</strong>.</li>
+<li>이제 탐색기 맨 위 <em>즐겨찾기</em>에서 바로 실습자료로 갈 수 있습니다.</li>
+</ol>
+<h3 id="③-레이어-불러오기-끌어다-놓기"><a class="header" href="#③-레이어-불러오기-끌어다-놓기">③ 레이어 불러오기 (끌어다 놓기)</a></h3>
+<p>탐색기에서 아래 파일을 순서대로 지도 캔버스로 끌어다 놓습니다.</p>
+<ol>
+<li>📂 <code>main/00_base/dem_10m.asc</code> — 지형(래스터)</li>
+<li>📂 <code>main/05_processing/excavation_areas.geojson</code> — 발굴지역(면)</li>
+<li>📂 <code>main/00_base/roads.geojson</code>, <code>streams.geojson</code> — 도로·하천(선)</li>
+<li>📂 <code>main/04_attributes/remains_all.geojson</code> — 유해 발굴지점(점)</li>
+</ol>
+<blockquote>
+<p><strong>💡 메뉴로 불러오기</strong>: <strong>레이어 ▸ 레이어 추가 ▸ 벡터 레이어 추가</strong>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) / <strong>래스터 레이어 추가</strong>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>)</p>
+</blockquote>
+<h3 id="④-레이어-순서와-표시"><a class="header" href="#④-레이어-순서와-표시">④ 레이어 순서와 표시</a></h3>
+<ul>
+<li>레이어 패널에서 <strong>위에 있는 레이어가 지도에서도 위</strong>에 그려집니다. 점 → 선 → 면 → 래스터 순서가 되도록 끌어서 정리합니다.</li>
+<li>체크 상자를 끄면 잠시 숨겨집니다.</li>
+<li>레이어 이름을 두 번 클릭(또는 <kbd>F2</kbd>)하여 <code>유해지점</code>, <code>발굴지역</code>, <code>도로</code>, <code>하천</code>, <code>지형</code>처럼 알아보기 쉽게 바꿉니다.</li>
+</ul>
+<h3 id="⑤-지도-이동과-확대"><a class="header" href="#⑤-지도-이동과-확대">⑤ 지도 이동과 확대</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>동작</th></tr></thead><tbody>
+<tr><td>마우스 휠</td><td>확대·축소</td></tr>
+<tr><td>휠 누른 채 끌기 / <kbd>Space</kbd> 누른 채 끌기</td><td>이동</td></tr>
+<tr><td><strong>전체 보기</strong>(돋보기+사각형)</td><td>모든 레이어가 보이도록</td></tr>
+<tr><td>레이어 오른쪽 단추 ▸ <strong>레이어로 확대</strong></td><td>그 레이어 범위로 이동</td></tr>
+</tbody></table>
+</div>
+<h3 id="⑥-객체-정보-보기"><a class="header" href="#⑥-객체-정보-보기">⑥ 객체 정보 보기</a></h3>
+<ol>
+<li>도구모음의 <strong>객체 식별</strong>(i 모양) 단추를 누릅니다.</li>
+<li>유해 발굴지점 하나를 클릭하면 오른쪽에 속성(유해ID, 발굴일자, 유해상태 …)이 나옵니다.</li>
+<li>레이어 오른쪽 단추 ▸ <strong>속성 테이블 열기</strong>(<kbd>F6</kbd>)로 전체 목록을 표로 봅니다.</li>
+</ol>
+<h3 id="⑦-프로젝트-저장"><a class="header" href="#⑦-프로젝트-저장">⑦ 프로젝트 저장</a></h3>
+<p><strong>프로젝트 ▸ 다른 이름으로 저장</strong> ▸ <code>C:\QGIS_EDU\work\edu_01.qgz</code>.</p>
+<blockquote>
+<p><strong>⚠ 프로젝트 파일에는 자료가 들어 있지 않습니다.</strong>
+<code>.qgz</code>는 "어떤 파일을 어떤 모양으로 보여줄지"만 기억합니다. 실습자료 폴더를 옮기면 레이어 경로가 끊어지므로(<strong>레이어 경로 오류</strong> 창), 폴더 구조를 유지하십시오.</p>
+</blockquote>
+<h2 id="13-혼자하기"><a class="header" href="#13-혼자하기">1.3 혼자하기</a></h2>
+<ol>
+<li>새 프로젝트를 열고 📂 <code>main/04_attributes/artifacts_all.geojson</code>(유품 지점)과 📂 <code>main/05_processing/grid20m_B.shp</code>(B지역 20 m 격자)를 불러오십시오.</li>
+<li>격자 레이어를 유품 레이어 아래로 옮기고, B지역으로 확대하십시오.</li>
+<li>유품 속성 테이블에서 <code>소분류</code> 열 머리글을 눌러 정렬한 뒤 <strong>불발탄 의심</strong> 유품을 찾으십시오. 몇 건이고, 어느 지역에서 나왔습니까? 행을 선택하고 <strong>선택 객체로 지도 이동</strong>을 눌러 위치를 확인하십시오. (✅ 2건, 모두 A지역: A-2026-0032, A-2026-0042)</li>
+<li><code>edu_01b.qgz</code>로 저장한 뒤 QGIS를 껐다 켜서 다시 열어 보십시오.</li>
+</ol>
+<h2 id="14-도전과제-배경지도인터넷-연결-시"><a class="header" href="#14-도전과제-배경지도인터넷-연결-시">1.4 도전과제: 배경지도(인터넷 연결 시)</a></h2>
+<p>탐색기 패널의 <strong>XYZ Tiles ▸ OpenStreetMap</strong>을 끌어다 놓아 보십시오. 실습자료가 강원도 산간의 어디쯤에 놓이는지 확인할 수 있습니다(자료는 가상이므로 실제 지형과 맞지 않습니다).</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="2장-좌표체계-설정과-변환"><a class="header" href="#2장-좌표체계-설정과-변환">2장. 좌표체계 설정과 변환</a></h1>
+<blockquote>
+<p><strong>⏱ 5.5시간</strong> · 📂 <code>main/01_crs</code>, 🧰 <code>tools/mgrs_qgis</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>지리좌표계(경위도)와 투영좌표계(평면 m)의 차이를 설명할 수 있다.</li>
+<li>우리나라에서 많이 쓰는 EPSG:4326, 5186, 5179(그리고 5174)를 구분할 수 있다.</li>
+<li>경위도·도분초·평면좌표로 된 CSV와 GPS(GPX) 자료를 올바른 좌표계로 불러올 수 있다.</li>
+<li>레이어를 다른 좌표계로 변환(재투영)하여 저장하고, 좌표값을 속성으로 추가할 수 있다.</li>
+<li>좌표 입력 오류(위경도 뒤바뀜, 좌표계 혼동, 누락)를 찾아낼 수 있다.</li>
+<li>군사좌표(MGRS)의 구조를 이해하고, 플러그인 없이 점 ↔ MGRS 변환을 할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="21-개념"><a class="header" href="#21-개념">2.1 개념</a></h2>
+<h3 id="좌표체계crs란"><a class="header" href="#좌표체계crs란">좌표체계(CRS)란?</a></h3>
+<p>지구 위의 한 지점을 숫자로 적는 <strong>약속</strong>입니다. 같은 유해 발굴지점이라도 약속에 따라 숫자가 완전히 달라집니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>좌표계</th><th>EPSG</th><th>단위</th><th>R-A-001 지점을 적으면</th><th>주로 쓰는 곳</th></tr></thead><tbody>
+<tr><td>WGS84 경위도</td><td><strong>4326</strong></td><td>도(°)</td><td>경도 127.6138928, 위도 38.1849482</td><td>GPS, 스마트폰, 구글 지도</td></tr>
+<tr><td>같은 지점, 도분초</td><td>(4326)</td><td>도·분·초</td><td>127°36′50.01″E, 38°11′05.81″N</td><td>휴대용 GPS 화면, 옛 기록</td></tr>
+<tr><td>Korea 2000 중부원점</td><td><strong>5186</strong></td><td>m</td><td>X 253,784.26, Y 620,707.05</td><td>측량성과, 지자체·공공 도면</td></tr>
+<tr><td>Korea 2000 UTM-K</td><td><strong>5179</strong></td><td>m</td><td>X 1,009,974.32, Y 2,020,526.84</td><td>국가 기본도, 네이버 지도, 도로명주소</td></tr>
+<tr><td>WGS84 UTM 52N</td><td>32652</td><td>m</td><td>X 378,606.94, Y 4,227,243.59</td><td>군 GPS, 국제 표준 지도</td></tr>
+<tr><td><strong>MGRS(군사좌표)</strong></td><td>(없음)</td><td>문자+m</td><td><strong>52S CH 78606 27243</strong></td><td>군 작전·보고, 군용 GPS — 2.10 참고</td></tr>
+</tbody></table>
+</div>
+<ul>
+<li><strong>지리좌표계(경위도)</strong>: 지구를 공(타원체)으로 보고 각도로 위치를 표시합니다. 단위가 '도'라서 <strong>거리·면적 계산에 바로 쓸 수 없습니다.</strong></li>
+<li><strong>투영좌표계(평면직각좌표)</strong>: 둥근 지구를 평면에 펼친 뒤 m 단위로 표시합니다. 거리·면적을 계산할 때는 반드시 투영좌표계를 씁니다.</li>
+</ul>
+<h3 id="우리나라에서-만나는-좌표계"><a class="header" href="#우리나라에서-만나는-좌표계">우리나라에서 만나는 좌표계</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>EPSG</th><th>이름</th><th>비고</th></tr></thead><tbody>
+<tr><td>4326</td><td>WGS 84</td><td>GPS 기본값</td></tr>
+<tr><td>5186</td><td>Korea 2000 / Central Belt 2010 (중부원점)</td><td>동경 127°, 원점 가산값 X 200,000 / Y 600,000</td></tr>
+<tr><td>5185 / 5187 / 5188</td><td>서부 / 동부 / 동해 원점</td><td>동경 125° / 129° / 131°</td></tr>
+<tr><td>5179</td><td>Korea 2000 / Unified CS (UTM-K)</td><td>전국을 하나의 좌표로, X 1,000,000 / Y 2,000,000</td></tr>
+<tr><td>5174</td><td>Korean 1985 / Modified Central Belt</td><td><strong>옛 지적도·구 측량성과</strong>(베셀 타원체). 신 좌표와 수백 m 어긋날 수 있음</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 숫자만 보고 좌표계 짐작하기</strong></p>
+<ul>
+<li>두 값이 각각 <strong>30~40, 120~132 사이</strong> → 경위도(4326). 어느 쪽이 위도(30대)인지 확인!</li>
+<li>X가 <strong>약 10만~30만</strong>, Y가 <strong>약 40만~70만</strong> → 원점 좌표계(5185~5188, 5174 등)</li>
+<li>X가 <strong>약 90만~110만</strong>, Y가 <strong>약 190만~210만</strong> → UTM-K(5179)</li>
+</ul>
+</blockquote>
+<h3 id="프로젝트-좌표계와-레이어-좌표계"><a class="header" href="#프로젝트-좌표계와-레이어-좌표계">프로젝트 좌표계와 레이어 좌표계</a></h3>
+<ul>
+<li><strong>레이어 좌표계</strong>: 그 파일의 숫자가 어떤 약속으로 적혀 있는지. <strong>파일을 불러올 때 정확히 지정해야 합니다.</strong></li>
+<li><strong>프로젝트 좌표계</strong>: 지도 화면을 어떤 약속으로 그릴지. QGIS는 레이어 좌표계가 달라도 <b>화면에서 자동 변환(실시간 재투영)</b>하여 겹쳐 보여줍니다.</li>
+<li>이 교재의 프로젝트 좌표계는 <strong>EPSG:5186</strong>으로 통일합니다.</li>
+</ul>
+<blockquote>
+<p><strong>⚠ 가장 흔한 실수</strong>
+레이어 좌표계를 틀리게 지정하면 QGIS는 숫자를 엉뚱한 약속으로 해석합니다. 예를 들어 UTM-K(5179) 좌표를 5186이라고 지정하면 실제 위치에서 <strong>동쪽으로 약 756 km</strong> 떨어진 바다 위에 점이 찍힙니다. "점이 안 보인다"면 먼저 좌표계를 의심하십시오.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="3장-공간자료-변환"><a class="header" href="#3장-공간자료-변환">3장. 공간자료 변환</a></h1>
+<blockquote>
+<p><strong>⏱ 2.0시간</strong> · 📂 <code>main/01_crs</code>, 🧰 <code>tools/mgrs_qgis</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>텍스트 자료를 이용하여 공간정보 자료를 생성할 수 있다.</li>
+<li>경위도·도분초·평면좌표로 된 CSV와 GPS(GPX) 자료를 올바른 좌표계로 불러올 수 있다.</li>
+<li>군사좌표(MGRS)의 구조를 이해하고, 플러그인 없이 점 ↔ MGRS 변환을 할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="31-따라하기"><a class="header" href="#31-따라하기">3.1 따라하기</a></h2>
+<h3 id="①-경위도-csv-불러오기-a지역"><a class="header" href="#①-경위도-csv-불러오기-a지역">①: 경위도 CSV 불러오기 (A지역)</a></h3>
+<p>📂 <code>main/01_crs/remains_A_wgs84.csv</code></p>
+<ol>
+<li>먼저 메모장으로 파일을 열어 구조를 봅니다. 첫 줄이 필드명, <code>경도</code>·<code>위도</code> 열이 있습니다.</li>
+<li><strong>레이어 ▸ 레이어 추가 ▸ 구분자로 분리된 텍스트 레이어 추가</strong>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>)</li>
+<li>다음과 같이 설정합니다.</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>파일 이름</td><td><code>remains_A_wgs84.csv</code></td></tr>
+<tr><td>인코딩</td><td><strong>UTF-8</strong> (한글이 깨지면 여기부터 확인)</td></tr>
+<tr><td>파일 형식</td><td>CSV (쉼표로 구분된 값)</td></tr>
+<tr><td>레코드 및 필드 옵션</td><td>☑ 첫 레코드에 필드 이름 있음, ☑ 필드 유형 감지</td></tr>
+<tr><td>도형 정의</td><td><strong>포인트 좌표</strong></td></tr>
+<tr><td>X 필드</td><td><strong>경도</strong> (X = 가로 = 경도!)</td></tr>
+<tr><td>Y 필드</td><td><strong>위도</strong></td></tr>
+<tr><td>도형 좌표계</td><td><strong>EPSG:4326 - WGS 84</strong></td></tr>
+</tbody></table>
+</div>
+<ol start="4">
+<li>아래 <em>샘플 데이터</em> 미리보기에서 한글이 정상인지 확인하고 <strong>추가</strong>를 누릅니다.</li>
+<li>14개 점이 A지역 위에 표시됩니다. 레이어 이름을 <code>유해_A_경위도</code>로 바꿉니다.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ X에 위도, Y에 경도를 넣으면?</strong> 점이 남극 근처(경도 38°, 위도 127°는 존재하지 않음)로 가거나 아예 표시되지 않습니다. <strong>X=경도, Y=위도</strong>를 외워 두십시오.</p>
+</blockquote>
+<h3 id="②-재투영하여-geopackage로-저장"><a class="header" href="#②-재투영하여-geopackage로-저장">②: 재투영하여 GeoPackage로 저장</a></h3>
+<p>화면에서 겹쳐 보이는 것과 <strong>파일 자체의 좌표계를 바꾸는 것</strong>은 다릅니다. 면적·거리 분석 전에는 파일을 5186으로 바꿔 저장합니다.</p>
+<ol>
+<li><code>유해_A_경위도</code> 오른쪽 단추 ▸ <strong>내보내기 ▸ 객체를 다른 이름으로 저장</strong></li>
+<li>설정</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>형식</td><td><strong>GeoPackage</strong></td></tr>
+<tr><td>파일 이름</td><td><code>C:\QGIS_EDU\work\edu_practice.gpkg</code></td></tr>
+<tr><td>레이어 이름</td><td><code>remains_A</code></td></tr>
+<tr><td>좌표계</td><td><strong>EPSG:5186</strong></td></tr>
+<tr><td>☑ 저장된 파일을 지도에 추가</td><td>체크</td></tr>
+</tbody></table>
+</div>
+<ol start="3">
+<li>확인 → 새 레이어 <code>remains_A</code>가 추가됩니다. 속성 ▸ 정보에서 EPSG:5186인지 확인합니다.</li>
+</ol>
+<blockquote>
+<p><strong>💡 공간 처리 도구로 하기</strong>: 툴박스에서 <code>reproject</code>(레이어 재투영, <code>native:reprojectlayer</code>)를 검색해도 같은 결과입니다. 여러 레이어를 한꺼번에 바꿀 때는 도구 창 아래 <strong>일괄 처리로 실행</strong>을 씁니다.</p>
+</blockquote>
+<h3 id="③-좌표값을-속성으로-추가"><a class="header" href="#③-좌표값을-속성으로-추가">③: 좌표값을 속성으로 추가</a></h3>
+<p>보고서 표에 평면좌표와 경위도를 함께 적어야 할 때가 많습니다.</p>
+<ol>
+<li><code>remains_A</code> 레이어 선택 ▸ 속성 테이블 열기 ▸ <strong>편집 모드 전환</strong>(연필) ▸ <strong>필드 계산기</strong>(주판 모양)</li>
+<li>☑ 새 필드 만들기, 필드 이름 <code>X_5186</code>, 유형 <strong>10진수(real)</strong>, 길이 12, 정밀도 2, 표현식:</li>
+</ol>
+<pre><code class="language-text">x($geometry)
+</code></pre>
+<ol start="3">
+<li>같은 방법으로 <code>Y_5186</code> ← <code>y($geometry)</code></li>
+<li>경위도도 추가해 봅니다. 필드 <code>경도_계산</code> (정밀도 7):</li>
+</ol>
+<pre><code class="language-text">x(transform($geometry, 'EPSG:5186', 'EPSG:4326'))
+</code></pre>
+<p><code>위도_계산</code> ← <code>y(transform($geometry, 'EPSG:5186', 'EPSG:4326'))</code></p>
+<ol start="5">
+<li>편집 저장(디스크 모양) ▸ 편집 모드 끄기.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: <code>R-A-001</code>의 <code>X_5186</code> = <strong>253784.26</strong>, <code>Y_5186</code> = <strong>620707.05</strong>, <code>경도_계산</code> = 127.6138928 (±0.01 m / ±0.0000001° 이내)</p>
+<blockquote>
+<p><strong>💡 한 번에 하기</strong>: 툴박스 <code>Add geometry attributes</code>(기하 속성 추가, <code>qgis:exportaddgeometrycolumns</code>)는 좌표 필드(<code>xcoord</code>, <code>ycoord</code>)를 자동으로 붙여 새 레이어를 만듭니다.</p>
+</blockquote>
+<h2 id="32-혼자하기-①-도분초dms-csv--b지역"><a class="header" href="#32-혼자하기-①-도분초dms-csv--b지역">3.2 혼자하기 ①: 도분초(DMS) CSV — B지역</a></h2>
+<p>📂 <code>main/01_crs/remains_B_dms.csv</code></p>
+<p>이 파일에는 같은 위치가 두 가지 방식으로 적혀 있습니다.</p>
+<ul>
+<li><code>위도_DMS</code>, <code>경도_DMS</code>: <code>38°10'45.98"N</code> 같은 <strong>문자</strong></li>
+<li><code>위도_도</code>, <code>위도_분</code>, <code>위도_초</code>, <code>경도_도</code>, … : <strong>숫자</strong>로 나눈 값</li>
+</ul>
+<h3 id="방법-1--불러오기-창의-dms-옵션"><a class="header" href="#방법-1--불러오기-창의-dms-옵션">방법 1 — 불러오기 창의 DMS 옵션</a></h3>
+<ol>
+<li>구분자 텍스트 레이어 추가 창에서 X 필드 <code>경도_DMS</code>, Y 필드 <code>위도_DMS</code></li>
+<li>도형 정의 아래 ☑ <strong>DMS 좌표</strong> 체크</li>
+<li>좌표계 EPSG:4326 ▸ 추가</li>
+</ol>
+<h3 id="방법-2--필드-계산기로-십진수-만들기-항상-되는-방법"><a class="header" href="#방법-2--필드-계산기로-십진수-만들기-항상-되는-방법">방법 2 — 필드 계산기로 십진수 만들기 (항상 되는 방법)</a></h3>
+<ol>
+<li>도형 정의를 **도형 없음(속성만 있는 테이블)**으로 하여 불러옵니다.</li>
+<li>필드 계산기로 새 필드 <code>위도</code>(10진수, 정밀도 7):</li>
+</ol>
+<pre><code class="language-text">"위도_도" + "위도_분" / 60 + "위도_초" / 3600
+</code></pre>
+<p>같은 방법으로 <code>경도</code> = <code>"경도_도" + "경도_분" / 60 + "경도_초" / 3600</code></p>
+<ol start="3">
+<li>툴박스 <code>Create points layer from table</code>(테이블에서 점 레이어 생성, <code>native:createpointslayerfromtable</code>): X 필드 <code>경도</code>, Y 필드 <code>위도</code>, 대상 좌표계 EPSG:4326</li>
+<li>결과를 <strong>EPSG:5186으로 재투영</strong>하여 <code>edu_practice.gpkg</code>에 <code>remains_B</code>로 저장합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: <code>R-B-001</code> → 위도 <strong>38.1794389</strong>, 경도 <strong>127.6293528</strong>, EPSG:5186 X <strong>255142.90</strong>, Y <strong>620104.59</strong> (±0.3 m)</p>
+<blockquote>
+<p><strong>💡 도분초를 십진수로 바꾸는 원리</strong>: 1° = 60′, 1′ = 60″. 따라서 38°10′45.98″ = 38 + 10/60 + 45.98/3600 = 38.1794389°.
+초 단위 소수 둘째 자리(0.01″)는 약 0.3 m에 해당합니다. 현장 기록에서 초를 정수로만 적으면 최대 약 30 m 오차가 생깁니다.</p>
+</blockquote>
+<h2 id="33-혼자하기-②-평면좌표-csv--c지역"><a class="header" href="#33-혼자하기-②-평면좌표-csv--c지역">3.3 혼자하기 ②: 평면좌표 CSV — C지역</a></h2>
+<p>📂 <code>main/01_crs/remains_C_epsg5186.csv</code></p>
+<ol>
+<li>X 필드 <code>X</code>, Y 필드 <code>Y</code>, 도형 좌표계 <strong>EPSG:5186</strong>으로 불러옵니다.</li>
+<li>바로 <code>edu_practice.gpkg</code>에 <code>remains_C</code>로 저장합니다(재투영 불필요).</li>
+<li>지역이 <code>구역외</code>인 점 4개가 발굴지역 밖에 표시되는지 확인합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 14개 점(C지역 10 + 구역외 4). <code>R-C-001</code> X 255641.15, Y 619408.43</p>
+<h2 id="34-혼자하기-③-utm-k-유품-자료--일부러-틀려-보기"><a class="header" href="#34-혼자하기-③-utm-k-유품-자료--일부러-틀려-보기">3.4 혼자하기 ③: UTM-K 유품 자료 — 일부러 틀려 보기</a></h2>
+<p>📂 <code>main/01_crs/artifacts_all_epsg5179.csv</code> (유품 272건, 좌표 필드 <code>X_5179</code>, <code>Y_5179</code>)</p>
+<ol>
+<li><strong>먼저 틀리게</strong>: 도형 좌표계를 EPSG:<strong>5186</strong>으로 지정해 불러옵니다. <strong>레이어로 확대</strong>하면 어디에 있습니까?</li>
+<li>레이어 오른쪽 단추 ▸ <strong>좌표계 설정 ▸ 레이어 좌표계 설정</strong>에서 EPSG:<strong>5179</strong>로 바꿉니다. 이제 제자리로 돌아옵니다.</li>
+<li>EPSG:5186으로 재투영하여 <code>artifacts_5186</code>으로 저장합니다.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ "레이어 좌표계 설정"과 "재투영"은 다릅니다.</strong></p>
+<ul>
+<li><strong>레이어 좌표계 설정</strong>: 숫자는 그대로 두고 "이 숫자는 5179로 적힌 것"이라고 <strong>꼬리표만 바꿈</strong> → 꼬리표가 잘못 붙었을 때 고치는 기능</li>
+<li><strong>재투영(내보내기·Reproject)</strong>: 숫자 자체를 새 좌표계 값으로 <strong>계산해 바꿈</strong></li>
+</ul>
+</blockquote>
+<h2 id="35-혼자하기-④-gps-궤적gpx--시간이-부족하면-과제로"><a class="header" href="#35-혼자하기-④-gps-궤적gpx--시간이-부족하면-과제로">3.5 혼자하기 ④: GPS 궤적(GPX) — 시간이 부족하면 과제로</a></h2>
+<p>📂 <code>main/01_crs/survey_gps_2026-03-16.gpx</code> (지표조사 당일 휴대용 GPS 기록, 가상)</p>
+<ol>
+<li>탐색기에서 GPX 파일 왼쪽 ▸ 표시를 펼치면 <code>waypoints</code>, <code>tracks</code>, <code>track_points</code> 등이 보입니다.</li>
+<li><code>waypoints</code>(지표조사 지점)와 <code>tracks</code>(이동 궤적)를 끌어다 놓습니다.</li>
+<li>GPX는 항상 EPSG:4326입니다. 5186으로 재투영하여 <code>gps_wpt</code>, <code>gps_track</code>으로 저장합니다.</li>
+<li>궤적의 길이를 구해 봅니다. 필드 계산기 <code>length($geometry)</code> (5186 레이어에서).</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 웨이포인트 <strong>18개</strong>, 궤적 점(track_points) <strong>95개</strong></p>
+<h2 id="36-mgrs군사좌표-다루기"><a class="header" href="#36-mgrs군사좌표-다루기">3.6 MGRS(군사좌표) 다루기</a></h2>
+<p>📂 <code>main/01_crs/remains_C_mgrs.csv</code>, <code>artifacts_A_mgrs8.csv</code>, <code>mgrs_field_notes_B_errors.csv</code> · 🧰 <code>tools/mgrs_qgis/</code></p>
+<h3 id="개념-mgrs는-utm-좌표를-줄여-쓰는-표기법"><a class="header" href="#개념-mgrs는-utm-좌표를-줄여-쓰는-표기법">개념: MGRS는 "UTM 좌표를 줄여 쓰는 표기법"</a></h3>
+<p>군에서 쓰는 <b>MGRS(Military Grid Reference System, 군사좌표)</b>는 별도의 좌표계가 아닙니다. <strong>WGS84 UTM 좌표</strong>를 문자와 숫자로 짧게 줄여 쓰는 표기법입니다. 그래서 QGIS의 좌표계 목록(EPSG)에는 MGRS가 없고, 변환 도구가 따로 필요합니다.</p>
+<p>R-A-001 지점을 예로 들면 다음과 같습니다.</p>
+<pre><code class="language-text">   52      S        CH         78606        27243
+   │       │        │            │            │
+ UTM 구역 위도대  100 km 격자   동향(m)      북향(m)
+ (경도 6°) (위도 8°) 식별 문자   격자 안 위치  격자 안 위치
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>구성</th><th>뜻</th><th>한국에서 만나는 값</th></tr></thead><tbody>
+<tr><td>UTM 구역(숫자)</td><td>경도 6° 폭의 세로 띠</td><td><strong>52</strong>(동경 126~132°), 51(서해 5도 등 126° 서쪽)</td></tr>
+<tr><td>위도대(문자)</td><td>위도 8° 폭의 가로 띠</td><td><strong>S</strong>(북위 32~40°), T(북위 40~48°)</td></tr>
+<tr><td>100 km 격자 식별</td><td>100 km × 100 km 정사각형의 열·행 문자</td><td>실습 지역은 <strong>CH</strong></td></tr>
+<tr><td>숫자</td><td>앞 절반 = 동향, 뒤 절반 = 북향</td><td>자릿수가 정밀도를 결정</td></tr>
+</tbody></table>
+</div>
+<p>같은 지점을 UTM 52N(EPSG:32652)으로 쓰면 X 378606.94, Y 4227243.59입니다. MGRS의 <code>78606 27243</code>은 이 값의 끝 5자리를 <strong>버림</strong>한 것입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>숫자 자릿수</th><th>예</th><th>정밀도(격자 크기)</th></tr></thead><tbody>
+<tr><td>10자리</td><td><code>52SCH 78606 27243</code></td><td>1 m</td></tr>
+<tr><td>8자리</td><td><code>52SCH 7860 2724</code></td><td>10 m</td></tr>
+<tr><td>6자리</td><td><code>52SCH 786 272</code></td><td>100 m</td></tr>
+<tr><td>4자리</td><td><code>52SCH 78 27</code></td><td>1 km</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>⚠ MGRS는 반올림하지 않고 버립니다.</strong> 따라서 MGRS 값은 "그 격자 안 어딘가"를 뜻하고, 좌표로 바꾸면 격자의 <strong>남서쪽 모서리</strong>가 나옵니다. 8자리(10 m 격자)로 기록한 지점은 실제 위치에서 최대 약 14 m 떨어질 수 있습니다.</p>
+</blockquote>
+<blockquote>
+<p><strong>💡 MGRS 문자에는 I와 O가 없습니다.</strong> 숫자 1·0과 헷갈리지 않도록 뺐기 때문입니다. 야장에 <code>O</code>가 보이면 숫자 <code>0</code>을 잘못 적은 것입니다.</p>
+</blockquote>
+<h3 id="도구-준비"><a class="header" href="#도구-준비">도구 준비</a></h3>
+<p>QGIS에는 MGRS 변환 기능이 기본으로 들어 있지 않습니다. 두 가지 방법이 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>방법</th><th>장점</th><th>비고</th></tr></thead><tbody>
+<tr><td>① 공식 플러그인 <strong>Lat Lon Tools</strong></td><td>기능이 많음(좌표 찍기, 이동 등)</td><td>반입 승인 필요. QGIS 3용 3.7.x / QGIS 4용 4.x 버전을 받아 <strong>플러그인 ▸ 플러그인 관리 및 설치 ▸ ZIP에서 설치</strong></td></tr>
+<tr><td>② <strong>교육용 MGRS 도구</strong>(실습자료 <code>tools/mgrs_qgis/</code>)</td><td>플러그인 설치 불필요, 파이썬 스크립트 파일만 추가</td><td>이 교재는 ②를 기준으로 설명</td></tr>
+</tbody></table>
+</div>
+<p><strong>② 설치 — 툴박스 도구 2개</strong></p>
+<ol>
+<li><strong>공간 처리 ▸ 툴박스</strong>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</li>
+<li>툴박스 위쪽 <strong>파이썬 아이콘 ▸ 툴박스에 스크립트 추가…</strong></li>
+<li><code>mgrs_point_to_mgrs.py</code> 선택 → 같은 방법으로 <code>mgrs_mgrs_to_points.py</code> 추가</li>
+<li>툴박스 <b>스크립트 ▸ MGRS 변환(교육용)</b>에 <em>점 레이어에 MGRS 추가</em>, <em>MGRS 필드로 점 레이어 만들기</em>가 생깁니다.</li>
+</ol>
+<p><strong>② 설치 — 필드 계산기 함수</strong></p>
+<ol>
+<li>아무 레이어의 <strong>필드 계산기 ▸ 함수 편집기</strong> 탭</li>
+<li><strong>＋</strong>(새 파일) ▸ 이름 <code>mgrs_edu</code></li>
+<li>오른쪽 창 내용을 모두 지우고 <code>mgrs_expression_functions.py</code> 내용 전체를 붙여넣기 ▸ <strong>저장 및 불러오기 함수</strong></li>
+<li><strong>표현식</strong> 탭 함수 목록의 <strong>MGRS(교육용)</strong> 묶음에 4개 함수가 생깁니다.</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>함수</th><th>쓰임</th><th>예</th></tr></thead><tbody>
+<tr><td><code>to_mgrs(경도, 위도, 자릿수)</code></td><td>경위도 → MGRS</td><td><code>to_mgrs("경도", "위도", 5)</code></td></tr>
+<tr><td><code>geom_to_mgrs($geometry, @layer_crs, 자릿수)</code></td><td>점 도형 → MGRS (좌표계 자동)</td><td><code>geom_to_mgrs($geometry, @layer_crs, 4)</code></td></tr>
+<tr><td><code>mgrs_to_point(MGRS, 좌표계)</code></td><td>MGRS → 점 도형</td><td><code>x(mgrs_to_point("MGRS", 'EPSG:5186'))</code></td></tr>
+<tr><td><code>mgrs_check(MGRS)</code></td><td>형식 검사(정상이면 NULL, 틀리면 사유)</td><td><code>mgrs_check("야장_MGRS")</code></td></tr>
+</tbody></table>
+</div>
+<p>자릿수: 5 = 1 m(10자리), 4 = 10 m(8자리), 3 = 100 m(6자리)</p>
+<blockquote>
+<p>두 방법 모두 한 번 설치하면 QGIS를 다시 켜도 유지됩니다. 여러 PC에 배포하는 방법은 <code>tools/mgrs_qgis/README_install.txt</code>를 보십시오.</p>
+</blockquote>
+<h3 id="따라하기-⑤-점--mgrs-a지역-유해"><a class="header" href="#따라하기-⑤-점--mgrs-a지역-유해">따라하기 ⑤: 점 → MGRS (A지역 유해)</a></h3>
+<ol>
+<li>2.4에서 만든 <code>remains_A</code>(EPSG:5186)를 엽니다.</li>
+<li>툴박스 <strong>MGRS 변환(교육용) ▸ 점 레이어에 MGRS 추가</strong>
+<ul>
+<li>입력: <code>remains_A</code> / 정밀도: <strong>1 m (10자리)</strong> / 새 필드 이름: <code>MGRS</code> / ☐ 띄어쓰기</li>
+<li>출력: <code>edu_practice.gpkg</code> ▸ <code>remains_A_mgrs</code></li>
+</ul>
+</li>
+<li>속성 테이블에서 <code>MGRS</code> 필드를 확인합니다.</li>
+<li>같은 결과를 필드 계산기로도 만들어 봅니다. 새 필드 <code>MGRS_8</code>(텍스트 20):</li>
+</ol>
+<pre><code class="language-text">geom_to_mgrs($geometry, @layer_crs, 4)
+</code></pre>
+<p>✅ <strong>확인값</strong>: <code>R-A-001</code> → <code>MGRS</code> = <strong>52SCH7860627243</strong>, <code>MGRS_8</code> = <strong>52SCH78602724</strong></p>
+<h3 id="따라하기-⑥-mgrs--점-c지역-야장"><a class="header" href="#따라하기-⑥-mgrs--점-c지역-야장">따라하기 ⑥: MGRS → 점 (C지역 야장)</a></h3>
+<p>C지역 발굴팀은 유해 위치를 <code>52S CH 80434 25905</code>처럼 <strong>띄어쓰기한 MGRS</strong>로 적어 보냈습니다.</p>
+<ol>
+<li><code>remains_C_mgrs.csv</code>를 **도형 없음(속성만 있는 테이블)**으로 불러옵니다.</li>
+<li>툴박스 <strong>MGRS 필드로 점 레이어 만들기</strong>
+<ul>
+<li>입력: <code>remains_C_mgrs</code> / MGRS 필드: <code>MGRS</code> / 결과 좌표계: <strong>EPSG:5186</strong></li>
+<li>☐ 격자 중심 사용 / ☑ 잘못된 행도 남기기</li>
+<li>출력: <code>remains_C_from_mgrs</code></li>
+</ul>
+</li>
+<li>2.7에서 평면좌표로 만든 <code>remains_C</code>와 겹쳐 봅니다. 거의 같은 자리에 찍힙니다.</li>
+<li>차이를 숫자로 확인합니다. <code>remains_C_from_mgrs</code>의 필드 계산기에서 새 필드 <code>차이_m</code>(10진수, 정밀도 2):</li>
+</ol>
+<pre><code class="language-text">distance($geometry, geometry(get_feature('remains_C', '유해ID', "유해ID")))
+</code></pre>
+<p>✅ <strong>확인값</strong>: 14개 점 모두 성공, <code>차이_m</code> 최대 <strong>1.41 m 이하</strong>(10자리 = 1 m 격자의 남서 모서리이므로). <em>격자 중심 사용</em>을 켜면 <strong>0.71 m 이하</strong></p>
+<h3 id="혼자하기-⑤-8자리-mgrs의-정밀도--a지역-유품"><a class="header" href="#혼자하기-⑤-8자리-mgrs의-정밀도--a지역-유품">혼자하기 ⑤: 8자리 MGRS의 정밀도 — A지역 유품</a></h3>
+<p>📂 <code>artifacts_A_mgrs8.csv</code> — A지역 유품 104건을 <strong>8자리(10 m)</strong> MGRS(<code>MGRS_8</code>)로 기록한 자료</p>
+<ol>
+<li>따라하기 ⑥과 같은 방법으로 점 레이어 <code>artA_from_mgrs8</code>을 만듭니다(EPSG:5186).</li>
+<li>2.8에서 만든 <code>artifacts_5186</code>(정확한 위치)과 비교해 <code>차이_m</code>을 계산합니다(<code>get_feature('artifacts_5186', '유품ID', "유품ID")</code>).</li>
+<li><strong>통계 요약</strong> 패널로 <code>차이_m</code>의 최대·평균을 구합니다.</li>
+<li><em>격자 중심 사용</em>을 켜고 다시 만들어 비교합니다.</li>
+<li>여러 유품이 <strong>한 점에 겹쳐 찍히는</strong> 곳을 찾아보십시오(같은 10 m 격자에 든 유품).</li>
+</ol>
+<p>✅ <strong>확인값</strong></p>
+<div class="table-wrapper"><table><thead><tr><th>변환 방식</th><th>최대 차이</th><th>평균 차이</th></tr></thead><tbody>
+<tr><td>남서 모서리(기본)</td><td>13.47 m</td><td>7.60 m</td></tr>
+<tr><td>격자 중심 사용</td><td>6.46 m</td><td>4.06 m</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>🔍 생각해 보기</strong>: 개인호 하나의 지름이 1~2 m인데 8자리 MGRS로 기록하면 어떤 문제가 생길까요? 유해·유품 위치는 <strong>10자리(1 m)</strong> 이상으로 기록하는 것이 좋습니다.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="4장-디지타이징-점선폴리곤-만들기"><a class="header" href="#4장-디지타이징-점선폴리곤-만들기">4장. 디지타이징: 점·선·폴리곤 만들기</a></h1>
+<blockquote>
+<p><strong>⏱ 2.5시간</strong> · 📂 <code>main/02_digitizing</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>GeoPackage에 점·선·폴리곤 레이어를 새로 만들고 필드를 설계할 수 있다.</li>
+<li>속성 입력 폼을 설정(드롭다운 목록, 기본값)하여 입력 실수를 줄일 수 있다.</li>
+<li>스냅 기능을 써서 정확하게 점·선·폴리곤을 그리고 수정할 수 있다.</li>
+<li><strong>경계점 좌표(CSV)로 발굴지역 폴리곤을 자동 생성</strong>할 수 있다.</li>
+<li>폴리곤의 면적·둘레를 계산하고 정답과 비교할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="41-개념"><a class="header" href="#41-개념">4.1 개념</a></h2>
+<p><b>디지타이징(Digitizing)</b>은 화면에서 마우스로 점·선·면을 그려 벡터 자료를 만드는 작업입니다. 유해발굴 업무에서는 다음과 같은 경우에 씁니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>도형</th><th>유해발굴 예</th></tr></thead><tbody>
+<tr><td>점(Point)</td><td>유해·유품 발굴지점, 기준점(BM), 개인호 위치</td></tr>
+<tr><td>선(Line)</td><td>교통호, 진입로, 시굴 트렌치 중심선</td></tr>
+<tr><td>면(Polygon)</td><td>발굴지역 경계, 시굴갱, 확장 조사구역, 훼손 구역</td></tr>
+</tbody></table>
+</div>
+<h3 id="좋은-레이어-설계-3원칙"><a class="header" href="#좋은-레이어-설계-3원칙">좋은 레이어 설계 3원칙</a></h3>
+<ol>
+<li><strong>도형 유형은 하나만</strong>: 한 레이어에는 점이면 점만, 면이면 면만.</li>
+<li><strong>좌표계는 처음부터 투영좌표계(5186)</strong>: 면적·거리를 바로 계산할 수 있습니다.</li>
+<li><strong>필드는 미리 정하고 값의 목록을 통일</strong>: "탄피", "탄 피", "탄피류"가 섞이면 나중에 집계가 틀어집니다. → 3.3의 <em>값 맵</em>으로 해결합니다.</li>
+</ol>
+<h3 id="스냅snapping"><a class="header" href="#스냅snapping">스냅(Snapping)</a></h3>
+<p>새로 찍는 점을 <strong>이미 있는 꼭짓점·선에 자석처럼 붙이는</strong> 기능입니다. 스냅 없이 그리면 이웃한 폴리곤 사이에 틈(sliver)이나 겹침이 생깁니다.</p>
+<h2 id="42-따라하기-①-새-점-레이어-만들기"><a class="header" href="#42-따라하기-①-새-점-레이어-만들기">4.2 따라하기 ①: 새 점 레이어 만들기</a></h2>
+<p><strong>상황</strong>: A지역 추가 발굴에서 유품 5점이 새로 나와, 현장 노트북에 바로 입력하려 합니다.</p>
+<ol>
+<li><strong>레이어 ▸ 레이어 생성 ▸ 새 GeoPackage 레이어</strong></li>
+<li>설정</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>데이터베이스</td><td><code>C:\QGIS_EDU\work\edu_practice.gpkg</code> (기존 파일 선택 → "레이어 추가" 선택)</td></tr>
+<tr><td>테이블 이름</td><td><code>new_finds</code></td></tr>
+<tr><td>도형 유형</td><td><strong>점(Point)</strong></td></tr>
+<tr><td>좌표계</td><td><strong>EPSG:5186</strong></td></tr>
+</tbody></table>
+</div>
+<ol start="3">
+<li><em>새 필드</em> 영역에서 아래 필드를 하나씩 추가합니다(이름 입력 ▸ 유형 ▸ <strong>필드 목록에 추가</strong>).</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>필드 이름</th><th>유형</th><th>길이</th></tr></thead><tbody>
+<tr><td>유품ID</td><td>텍스트</td><td>20</td></tr>
+<tr><td>대분류</td><td>텍스트</td><td>10</td></tr>
+<tr><td>소분류</td><td>텍스트</td><td>20</td></tr>
+<tr><td>수량</td><td>정수</td><td></td></tr>
+<tr><td>깊이_cm</td><td>정수</td><td></td></tr>
+<tr><td>발굴일자</td><td>날짜</td><td></td></tr>
+<tr><td>비고</td><td>텍스트</td><td>100</td></tr>
+</tbody></table>
+</div>
+<ol start="4">
+<li>확인 → 빈 레이어 <code>new_finds</code>가 생깁니다.</li>
+</ol>
+<h2 id="43-따라하기-②-입력-폼-설정-드롭다운기본값"><a class="header" href="#43-따라하기-②-입력-폼-설정-드롭다운기본값">4.3 따라하기 ②: 입력 폼 설정 (드롭다운·기본값)</a></h2>
+<ol>
+<li><code>new_finds</code> 오른쪽 단추 ▸ <strong>속성 ▸ 속성 서식(Attributes Form)</strong> 탭</li>
+<li>왼쪽 필드 목록에서 <strong>대분류</strong> 선택 ▸ 위젯 유형 <strong>값 맵(Value Map)</strong> ▸ 표에 아래 값을 입력(값과 설명을 같게)</li>
+</ol>
+<pre><code class="language-text">무기류 / 탄약류 / 개인장구 / 피복류 / 신변잡화 / 신원유품
+</code></pre>
+<ol start="3">
+<li><strong>발굴일자</strong> 선택 ▸ <em>기본값</em> 칸에 <code>now()</code> 입력 ▸ ☑ 업데이트 시 적용 해제 → 새 점을 찍으면 오늘 날짜가 자동으로 들어갑니다.</li>
+<li><strong>수량</strong> 선택 ▸ <em>제약조건</em> ▸ ☑ 비어 있지 않음(Not null), 표현식 <code>"수량" &gt;= 1</code></li>
+<li>확인</li>
+</ol>
+<h2 id="44-따라하기-③-점-찍기와-수정"><a class="header" href="#44-따라하기-③-점-찍기와-수정">4.4 따라하기 ③: 점 찍기와 수정</a></h2>
+<ol>
+<li><code>new_finds</code> 선택 ▸ <strong>편집 모드 전환</strong>(연필 단추)</li>
+<li><strong>점 객체 추가</strong> 단추 ▸ A지역 안에서 5번 클릭. 클릭할 때마다 입력 폼이 뜹니다. 대분류는 드롭다운에서 고릅니다.</li>
+<li><strong>꼭짓점 도구</strong>로 점을 끌어 위치를 옮겨 봅니다.</li>
+<li>잘못 찍은 점은 <strong>객체 선택</strong> 후 <kbd>Delete</kbd>. 되돌리기는 <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+<li><strong>편집 저장</strong>(디스크 단추) → 편집 모드 끄기.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ 편집 저장을 잊지 마십시오.</strong> 편집 모드에서 프로젝트만 저장하면 레이어 내용은 저장되지 않습니다. 편집 중인 레이어 이름 옆에는 연필 아이콘이 보입니다.</p>
+</blockquote>
+<h2 id="45-따라하기-④-경계점-좌표로-발굴지역-폴리곤-만들기-a지역"><a class="header" href="#45-따라하기-④-경계점-좌표로-발굴지역-폴리곤-만들기-a지역">4.5 따라하기 ④: 경계점 좌표로 발굴지역 폴리곤 만들기 (A지역)</a></h2>
+<p><strong>상황</strong>: 측량팀이 A지역 경계 꼭짓점 14개의 좌표를 **경위도(WGS84)**로 보내 왔습니다. 이 좌표로 발굴지역 폴리곤을 만들고 면적을 구합니다.</p>
+<p>📂 <code>main/02_digitizing/boundary_A_vertices_wgs84.csv</code> — 필드: <code>지역</code>, <code>순번</code>(연결 순서), <code>점번호</code>, <code>경도</code>, <code>위도</code></p>
+<pre><code class="language-text"> CSV(점) ──재투영──▶ 점(5186) ──점을 경로로──▶ 닫힌 선 ──선을 폴리곤으로──▶ 폴리곤
+</code></pre>
+<h3 id="단계-1-경계점-불러오기"><a class="header" href="#단계-1-경계점-불러오기">단계 1. 경계점 불러오기</a></h3>
+<p>2장에서 배운 대로 구분자 텍스트로 불러옵니다(X=<code>경도</code>, Y=<code>위도</code>, EPSG:4326). 점 14개에 <strong>라벨</strong>을 켜 순서를 확인합니다: 레이어 속성 ▸ <strong>라벨</strong> ▸ 단일 라벨 ▸ 값 <code>순번</code>.</p>
+<h3 id="단계-2-5186으로-재투영"><a class="header" href="#단계-2-5186으로-재투영">단계 2. 5186으로 재투영</a></h3>
+<p>툴박스 <code>Reproject layer</code> ▸ 대상 좌표계 EPSG:5186 ▸ 출력은 임시 레이어로 둡니다(<code>재투영됨</code>).</p>
+<h3 id="단계-3-점을-순서대로-이어-닫힌-선-만들기"><a class="header" href="#단계-3-점을-순서대로-이어-닫힌-선-만들기">단계 3. 점을 순서대로 이어 닫힌 선 만들기</a></h3>
+<p>툴박스에서 <code>points to path</code>(<strong>점을 경로로</strong>, <code>native:pointstopath</code>)</p>
+<div class="table-wrapper"><table><thead><tr><th>매개변수</th><th>설정</th></tr></thead><tbody>
+<tr><td>입력 점 레이어</td><td>재투영됨</td></tr>
+<tr><td>☑ 닫힌 경로 생성(Create closed paths)</td><td><strong>체크</strong> (마지막 점 → 첫 점 연결)</td></tr>
+<tr><td>순서 표현식(Order expression)</td><td><code>"순번"</code></td></tr>
+<tr><td>경로 그룹 표현식</td><td><code>"지역"</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="단계-4-닫힌-선을-폴리곤으로"><a class="header" href="#단계-4-닫힌-선을-폴리곤으로">단계 4. 닫힌 선을 폴리곤으로</a></h3>
+<p>툴박스 <code>lines to polygons</code>(<strong>선을 폴리곤으로</strong>, <code>qgis:linestopolygons</code>) ▸ 입력: 앞 단계의 경로 ▸ 출력: <code>edu_practice.gpkg</code>의 <code>area_A</code> 테이블로 저장</p>
+<h3 id="단계-5-면적둘레-계산"><a class="header" href="#단계-5-면적둘레-계산">단계 5. 면적·둘레 계산</a></h3>
+<p><code>area_A</code> 속성 테이블 ▸ 편집 모드 ▸ 필드 계산기</p>
+<div class="table-wrapper"><table><thead><tr><th>새 필드</th><th>유형</th><th>표현식</th></tr></thead><tbody>
+<tr><td><code>면적_m2</code></td><td>10진수(정밀도 1)</td><td><code>area($geometry)</code></td></tr>
+<tr><td><code>둘레_m</code></td><td>10진수(정밀도 1)</td><td><code>perimeter($geometry)</code></td></tr>
+<tr><td><code>면적_평</code></td><td>10진수(정밀도 1)</td><td><code>area($geometry) / 3.3058</code></td></tr>
+</tbody></table>
+</div>
+<p>✅ <strong>확인값</strong>: A지역 면적 <strong>43,705.0 m²</strong>, 둘레 <strong>802.5 m</strong> (±1 이내)</p>
+<blockquote>
+<p><strong>💡 <code>$area</code>와 <code>area($geometry)</code>는 조금 다릅니다.</strong></p>
+<ul>
+<li><code>area($geometry)</code>: 레이어 좌표계(5186) 평면 위에서 계산 → 이 교재의 확인값 기준</li>
+<li><code>$area</code>: 프로젝트 <strong>타원체(GRS80)</strong> 위에서 계산 → 몇 m² 차이가 날 수 있음
+보고서에는 어떤 방식으로 계산했는지 함께 적는 것이 좋습니다.</li>
+</ul>
+</blockquote>
+<h2 id="46-따라하기-⑤-스냅으로-직접-그리기-같은-a지역"><a class="header" href="#46-따라하기-⑤-스냅으로-직접-그리기-같은-a지역">4.6 따라하기 ⑤: 스냅으로 직접 그리기 (같은 A지역)</a></h2>
+<p>자동 생성 결과와 손으로 그린 결과를 비교해 봅니다.</p>
+<ol>
+<li><strong>레이어 ▸ 레이어 생성 ▸ 새 GeoPackage 레이어</strong>: 테이블 <code>dig_area</code>, 도형 <strong>폴리곤</strong>, EPSG:5186, 필드 <code>지역명</code>(텍스트 20), <code>조사차수</code>(텍스트 10), <code>비고</code>(텍스트 100)</li>
+<li><strong>보기 ▸ 도구모음 ▸ 스냅 도구모음</strong> 켜기 ▸ 자석 단추 ON
+<ul>
+<li>스냅 대상: <strong>꼭짓점(Vertex)</strong></li>
+<li>허용 오차: <strong>12 픽셀</strong></li>
+<li>스냅할 레이어: <em>모든 레이어</em> (또는 고급 설정에서 경계점 레이어만)</li>
+</ul>
+</li>
+<li><code>dig_area</code> 편집 모드 ▸ <strong>폴리곤 객체 추가</strong></li>
+<li>경계점 1번부터 순번대로 클릭합니다. 점에 가까이 가면 분홍색 표시가 나타나며 달라붙습니다.</li>
+<li>14번 점까지 찍은 뒤 <strong>마우스 오른쪽 단추</strong>로 마무리 → 속성 입력(<code>A지역</code>, <code>1차</code>)</li>
+<li>편집 저장 → 필드 계산기로 면적 계산 → 3.5의 결과와 비교</li>
+</ol>
+<blockquote>
+<p><strong>💡 그리다가 실수했을 때</strong>: 마지막 꼭짓점 취소는 <kbd>Backspace</kbd>, 그리기 전체 취소는 <kbd>Esc</kbd>.</p>
+</blockquote>
+<h3 id="주요-편집-도구"><a class="header" href="#주요-편집-도구">주요 편집 도구</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>도구</th><th>용도</th></tr></thead><tbody>
+<tr><td>꼭짓점 도구</td><td>꼭짓점 이동, 선분 가운데 + 표시를 끌어 꼭짓점 추가, 선택 후 <kbd>Delete</kbd>로 삭제</td></tr>
+<tr><td>객체 이동</td><td>폴리곤 전체 옮기기</td></tr>
+<tr><td>객체 분할</td><td>폴리곤을 선으로 잘라 둘로 나누기 (예: 발굴지역을 1·2구역으로)</td></tr>
+<tr><td>객체 형태 변경(Reshape)</td><td>경계 일부를 다시 그리기</td></tr>
+<tr><td>고급 디지타이징 ▸ 겹침 회피</td><td>새 폴리곤이 기존 폴리곤과 겹치지 않도록 자동 정리</td></tr>
+</tbody></table>
+</div>
+<h2 id="47-혼자하기-①-b지역-도분초-경계점"><a class="header" href="#47-혼자하기-①-b지역-도분초-경계점">4.7 혼자하기 ①: B지역 (도분초 경계점)</a></h2>
+<p>📂 <code>main/02_digitizing/boundary_B_vertices_dms.csv</code> (<code>위도_DMS</code>, <code>경도_DMS</code>)</p>
+<ol>
+<li>2장의 DMS 불러오기 방법으로 경계점 12개를 불러옵니다.</li>
+<li><strong>방법 A(자동)</strong>: 재투영 → 점을 경로로(닫힘) → 선을 폴리곤으로 → <code>area_B</code></li>
+<li><strong>방법 B(수동)</strong>: <code>dig_area</code> 레이어에 스냅으로 B지역을 그려 추가(<code>B지역</code>, <code>1차</code>)</li>
+<li>두 결과의 면적을 비교합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: B지역 면적 <strong>약 37,817 m²</strong>, 둘레 <strong>733.4 m</strong> (±10 m² 이내면 정답)</p>
+<blockquote>
+<p><strong>🔍 왜 정답 폴리곤(37,825.9 m²)과 9 m² 정도 차이가 날까?</strong> 도분초를 소수 둘째 자리(0.01″ ≈ 0.3 m)까지만 적었기 때문에 꼭짓점마다 수십 cm씩 위치가 반올림되었습니다. 기록 형식이 정밀도를 결정한다는 점을 기억하십시오.</p>
+</blockquote>
+<h2 id="48-혼자하기-②-c지역과-b지역-확장구역-평면좌표"><a class="header" href="#48-혼자하기-②-c지역과-b지역-확장구역-평면좌표">4.8 혼자하기 ②: C지역과 B지역 확장구역 (평면좌표)</a></h2>
+<p>📂 <code>main/02_digitizing/boundary_C_vertices_epsg5186.csv</code>, <code>boundary_Bext_vertices_epsg5186.csv</code></p>
+<p>이미 EPSG:5186 좌표이므로 <strong>재투영 단계가 필요 없습니다.</strong></p>
+<p>✅ <strong>확인값</strong>: C지역 <strong>28,849.6 m²</strong> / 둘레 <strong>633.6 m</strong>, B확장 <strong>24,649.7 m²</strong> / 둘레 <strong>630.0 m</strong></p>
+<blockquote>
+<p><strong>🔍 생각해 보기</strong>: B지역과 B확장 폴리곤을 함께 켜 보십시오. 두 구역이 <strong>겹칩니다</strong>. 겹치는 부분의 면적은? 두 구역을 합친 전체 면적은? → 6장에서 <em>교차</em>와 <em>디졸브</em>로 계산합니다.</p>
+</blockquote>
+<h2 id="49-혼자하기-③-선-디지타이징--진입로"><a class="header" href="#49-혼자하기-③-선-디지타이징--진입로">4.9 혼자하기 ③: 선 디지타이징 — 진입로</a></h2>
+<ol>
+<li>새 GeoPackage 레이어 <code>access_path</code>(도형: <strong>라인스트링</strong>, EPSG:5186, 필드 <code>이름</code> 텍스트)</li>
+<li>📂 <code>main/00_base/roads.geojson</code>(가상 임도 1호)에서 A지역 경계까지 진입로를 그립니다. 시작점은 도로 선에, 끝점은 A지역 경계에 <strong>스냅</strong>하십시오(스냅 대상: <em>꼭짓점 및 선분</em>).</li>
+<li>필드 계산기로 <code>length($geometry)</code>를 구해 진입로 길이를 적어 봅니다.</li>
+</ol>
+<h2 id="410-도전과제-세-지역을-한-번에-만들기"><a class="header" href="#410-도전과제-세-지역을-한-번에-만들기">4.10 도전과제: 세 지역을 한 번에 만들기</a></h2>
+<p>경계점 CSV 4개를 모두 불러와 EPSG:5186으로 맞춘 뒤, 툴박스 <code>Merge vector layers</code>(벡터 레이어 병합)로 하나의 점 레이어로 합치고, <strong>점을 경로로</strong>의 <em>경로 그룹 표현식</em>을 <code>"지역"</code>으로 지정해 <strong>폴리곤 4개를 한 번에</strong> 만들어 보십시오.</p>
+<ul>
+<li>결과 폴리곤 레이어에 면적 필드를 추가해 확인값과 비교합니다.</li>
+<li>정답 폴리곤(📂 <code>main/05_processing/excavation_areas.geojson</code>)과 겹쳐 보고 차이가 없는지 확인합니다.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="5장-지오레퍼런싱-종이-도면을-좌표로"><a class="header" href="#5장-지오레퍼런싱-종이-도면을-좌표로">5장. 지오레퍼런싱: 종이 도면을 좌표로</a></h1>
+<blockquote>
+<p><strong>⏱ 2시간</strong> · 📂 <code>main/03_georef</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>지오레퍼런싱과 지상기준점(GCP)의 개념을 설명할 수 있다.</li>
+<li>지오레퍼런서에서 GCP를 입력하고, 변환 유형을 골라 좌표가 있는 GeoTIFF를 만들 수 있다.</li>
+<li>잔차(오차)를 읽고 잘못 찍은 GCP를 찾아 고칠 수 있다.</li>
+<li>지오레퍼런싱한 스케치 위에서 교통호·개인호를 디지타이징할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="51-개념"><a class="header" href="#51-개념">5.1 개념</a></h2>
+<p>현장 스케치, 옛 작전도, 스캔한 측량도면은 처음에는 <strong>그냥 그림</strong>입니다. 픽셀 위치만 있고 실제 좌표가 없습니다. <b>지오레퍼런싱(Georeferencing)</b>은 그림 위의 몇 지점에 실제 좌표를 알려주어, 그림 전체를 지도 좌표계에 맞춰 펴는 작업입니다.</p>
+<h3 id="지상기준점gcp-ground-control-point"><a class="header" href="#지상기준점gcp-ground-control-point">지상기준점(GCP, Ground Control Point)</a></h3>
+<p>그림에서도 찾을 수 있고 실제 좌표도 아는 지점입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>좋은 GCP</th><th>나쁜 GCP</th></tr></thead><tbody>
+<tr><td>측량한 기준점(BM), 대공표지 중심</td><td>나무, 그림자, 흐릿한 지형</td></tr>
+<tr><td>격자선 교차점(좌표가 적힌 지도)</td><td>강 가운데(물길은 바뀜)</td></tr>
+<tr><td>도로 교차점, 다리, 건물 모서리</td><td>서로 가까이 몰린 점들</td></tr>
+<tr><td><strong>그림 전체에 고르게 퍼진 점</strong></td><td>한쪽에만 모인 점</td></tr>
+</tbody></table>
+</div>
+<h3 id="변환-유형"><a class="header" href="#변환-유형">변환 유형</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>변환 유형</th><th>최소 GCP</th><th>특징</th><th>이런 자료에</th></tr></thead><tbody>
+<tr><td>헬머트(Helmert)</td><td>2</td><td>이동·회전·축척(가로세로 같은 비율)만</td><td>비뚤게 놓고 스캔한 정밀 도면</td></tr>
+<tr><td><strong>1차 다항식(Polynomial 1, Affine)</strong></td><td><strong>3</strong></td><td>위 + 가로세로 다른 축척, 기울어짐(전단)</td><td><strong>대부분의 스캔 도면·스케치 (기본 선택)</strong></td></tr>
+<tr><td>2차 다항식</td><td>6</td><td>휘어짐 보정</td><td>종이가 울거나 접힌 옛 지도</td></tr>
+<tr><td>3차 다항식</td><td>10</td><td>더 심한 휘어짐</td><td>가급적 피함(가장자리 왜곡)</td></tr>
+<tr><td>박판 스플라인(TPS)</td><td>10 이상</td><td>GCP를 정확히 통과하도록 국지적으로 휨</td><td>왜곡이 불규칙한 자료</td></tr>
+<tr><td>투영(Projective)</td><td>4</td><td>비스듬히 찍은 사진의 원근 보정</td><td>휴대폰으로 비스듬히 찍은 도면</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 GCP는 최소 개수보다 2~3개 더</strong> 찍으십시오. 남는 점이 있어야 잔차(오차)를 계산해 잘못 찍은 점을 찾을 수 있습니다.</p>
+</blockquote>
+<h3 id="잔차residual와-평균-오차"><a class="header" href="#잔차residual와-평균-오차">잔차(Residual)와 평균 오차</a></h3>
+<p>변환식으로 계산한 위치와 내가 입력한 위치의 차이입니다. GCP 표의 <em>잔차</em> 열과 상태 표시줄의 <em>평균 오차</em>로 확인합니다. 한 점만 잔차가 유난히 크면 그 점의 좌표를 잘못 입력했거나 잘못 찍은 것입니다.</p>
+<h2 id="52-실습-이미지-3종"><a class="header" href="#52-실습-이미지-3종">5.2 실습 이미지 3종</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>이미지</th><th>내용</th><th>GCP</th><th>해상도(대략)</th><th>난이도</th></tr></thead><tbody>
+<tr><td><code>map2_field_sketch_A.jpg</code></td><td>A지역 발굴 현장 스케치(모눈 노트, 비뚤게 촬영)</td><td>기준점 BM-1~4 (좌표표: <code>gcp_sketch_A_benchmarks.csv</code>)</td><td>0.18 m/픽셀</td><td>따라하기</td></tr>
+<tr><td><code>map3_aerial_BC_fictional.jpg</code></td><td>B·C지역 항공사진(가상)</td><td>대공표지 T1~T5 (좌표표: <code>gcp_aerial_BC_targets.csv</code>)</td><td>0.5 m/픽셀</td><td>혼자하기</td></tr>
+<tr><td><code>map1_operation_map_1951_fictional.jpg</code></td><td>가상 작전요도(스캔, 누렇게 변색·접힘)</td><td>500 m 격자선 교차점 (가장자리 좌표 글자)</td><td>1.5 m/픽셀</td><td>도전</td></tr>
+</tbody></table>
+</div>
+<p><strong>① A지역 현장 스케치</strong> — 네 모서리의 파란 ⊕ 표시가 기준점(BM)입니다.</p>
+<p><img src="images/prev_map2_field_sketch_A.jpg" alt="A지역 현장 스케치" /></p>
+<p><strong>② B·C지역 항공사진(가상)</strong> — 흰 십자 T1~T5가 대공표지입니다. 맨땅으로 보이는 두 곳이 B·C 발굴지역입니다.</p>
+<p><img src="images/prev_map3_aerial_BC_fictional.jpg" alt="B·C지역 항공사진" /></p>
+<p><strong>③ 가상 작전요도</strong> — 테두리의 숫자가 500 m 격자 좌표입니다.</p>
+<p><img src="images/prev_map1_operation_map_1951_fictional.jpg" alt="가상 작전요도" /></p>
+<h2 id="53-따라하기-a지역-현장-스케치"><a class="header" href="#53-따라하기-a지역-현장-스케치">5.3 따라하기: A지역 현장 스케치</a></h2>
+<h3 id="준비"><a class="header" href="#준비">준비</a></h3>
+<ol>
+<li>새 프로젝트(EPSG:5186) ▸ 📂 <code>main/05_processing/excavation_areas.geojson</code>, 2장에서 만든 <code>remains_A</code>를 불러옵니다(나중에 결과 확인용).</li>
+<li>📂 <code>main/03_georef/gcp_sketch_A_benchmarks.csv</code>를 메모장으로 열어 BM-1~4의 <code>X_5186</code>, <code>Y_5186</code> 값을 확인합니다.</li>
+</ol>
+<h3 id="단계-1-지오레퍼런서-열기"><a class="header" href="#단계-1-지오레퍼런서-열기">단계 1. 지오레퍼런서 열기</a></h3>
+<p><strong>레이어 ▸ 지오레퍼런서</strong>(QGIS 3.24 이전: <strong>래스터 ▸ 지오레퍼런서</strong>)</p>
+<h3 id="단계-2-이미지-열기"><a class="header" href="#단계-2-이미지-열기">단계 2. 이미지 열기</a></h3>
+<p>지오레퍼런서 창의 <strong>래스터 열기</strong> 단추 ▸ <code>map2_field_sketch_A.jpg</code>. 이미지가 창 안에 나타납니다.</p>
+<h3 id="단계-3-gcp-입력-4개"><a class="header" href="#단계-3-gcp-입력-4개">단계 3. GCP 입력 (4개)</a></h3>
+<ol>
+<li><strong>점 추가</strong> 단추를 누릅니다.</li>
+<li>이미지를 확대(휠)하여 <strong>BM-1 십자 표시의 정중앙</strong>을 클릭합니다.</li>
+<li><em>지도 좌표 입력</em> 창에서
+<ul>
+<li>X(동쪽) = BM-1의 <code>X_5186</code>, Y(북쪽) = BM-1의 <code>Y_5186</code></li>
+<li>좌표계: <strong>EPSG:5186</strong> (창 아래쪽에서 확인)</li>
+<li>확인</li>
+</ul>
+</li>
+<li>BM-2, BM-3, BM-4도 같은 방법으로 입력합니다.</li>
+<li>아래 <strong>GCP 표</strong>에 4행이 생겼는지 확인합니다.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ X와 Y를 바꿔 넣지 마십시오.</strong> 5186에서 X ≈ 25만(동쪽), Y ≈ 62만(북쪽)입니다.</p>
+</blockquote>
+<h3 id="단계-4-변환-설정"><a class="header" href="#단계-4-변환-설정">단계 4. 변환 설정</a></h3>
+<p><strong>변환 설정</strong>(톱니바퀴) 단추</p>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>변환 유형</td><td><strong>1차 다항식(Polynomial 1)</strong></td></tr>
+<tr><td>대상 좌표계</td><td><strong>EPSG:5186</strong></td></tr>
+<tr><td>출력 래스터</td><td><code>C:\QGIS_EDU\work\sketch_A_georef.tif</code></td></tr>
+<tr><td>리샘플링 방법</td><td>3차(Cubic) — 글자·선이 있는 그림에 적합</td></tr>
+<tr><td>압축</td><td>LZW</td></tr>
+<tr><td>☑ 투명도에 0 사용</td><td>체크 (이미지 바깥 테두리를 투명하게)</td></tr>
+<tr><td>☑ GCP 점 저장</td><td>체크 (<code>.points</code> 파일로 다음에 재사용)</td></tr>
+<tr><td>☑ 완료 시 QGIS에 불러오기</td><td>체크</td></tr>
+</tbody></table>
+</div>
+<h3 id="단계-5-잔차-확인-후-실행"><a class="header" href="#단계-5-잔차-확인-후-실행">단계 5. 잔차 확인 후 실행</a></h3>
+<ol>
+<li>GCP 표의 <em>잔차(픽셀)</em> 열을 봅니다. 십자 중앙을 잘 찍었다면 모두 <strong>2~3픽셀 이내</strong>입니다.</li>
+<li>하나만 유난히 크면 그 행의 좌표를 다시 확인하거나, <strong>GCP 이동</strong> 단추로 위치를 고칩니다.</li>
+<li><strong>지오레퍼런싱 시작</strong>(▶ 재생) 단추 → <code>sketch_A_georef.tif</code>가 QGIS 지도에 추가됩니다.</li>
+</ol>
+<h3 id="단계-6-결과-확인"><a class="header" href="#단계-6-결과-확인">단계 6. 결과 확인</a></h3>
+<ul>
+<li>지오레퍼런싱된 스케치 위에 <code>remains_A</code>(유해 지점)와 <code>excavation_areas</code>를 켭니다.</li>
+<li>스케치의 붉은 × 표시와 유해 지점이 <strong>1 m 이내</strong>로 겹치면 성공입니다.</li>
+<li>레이어 속성 ▸ <strong>투명도</strong> 50%로 두고 아래 자료와 비교해 봅니다.</li>
+</ul>
+<blockquote>
+<p><strong>🔍 비교 실험</strong>: 변환 유형을 <strong>헬머트</strong>로 바꿔 다시 실행해 보십시오. 잔차가 커집니다. 스케치를 비스듬히 촬영해 가로·세로 축척이 조금 다르고 기울어짐(전단)이 있기 때문입니다. → 대부분의 경우 <strong>1차 다항식</strong>이 알맞습니다.</p>
+</blockquote>
+<h2 id="54-따라하기계속-스케치에서-교통호개인호-디지타이징"><a class="header" href="#54-따라하기계속-스케치에서-교통호개인호-디지타이징">5.4 따라하기(계속): 스케치에서 교통호·개인호 디지타이징</a></h2>
+<p>지오레퍼런싱의 목적은 <strong>그림을 다시 벡터 자료로 만드는 것</strong>입니다.</p>
+<ol>
+<li>새 GeoPackage 레이어 <code>trench_A</code>(라인스트링, EPSG:5186, 필드 <code>이름</code> 텍스트, <code>유형</code> 텍스트)</li>
+<li>스케치의 <strong>교통호-1, 2, 3</strong>을 따라 선을 그립니다. 꺾인 부분마다 클릭하고 오른쪽 단추로 마무리합니다.</li>
+<li>새 GeoPackage 레이어 <code>foxhole_A</code>(점, 필드 <code>이름</code>) ▸ 개인호(○) 10개를 찍습니다.</li>
+<li><code>trench_A</code>에 필드 계산기로 <code>length($geometry)</code>를 계산합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 교통호-1 <strong>141.0 m</strong>, 교통호-2 <strong>146.6 m</strong>, 교통호-3 <strong>88.7 m</strong> (지그재그를 얼마나 세밀하게 따랐는지에 따라 ±5 m), 개인호 <strong>10개</strong></p>
+<h2 id="55-혼자하기-bc지역-항공사진"><a class="header" href="#55-혼자하기-bc지역-항공사진">5.5 혼자하기: B·C지역 항공사진</a></h2>
+<p>📂 <code>main/03_georef/map3_aerial_BC_fictional.jpg</code>, <code>gcp_aerial_BC_targets.csv</code></p>
+<ol>
+<li>흰색 대공표지 <strong>T1~T5</strong>의 중심에 GCP 5개를 입력합니다.</li>
+<li>변환 유형 1차 다항식, 출력 <code>aerial_BC_georef.tif</code>, 리샘플링 <strong>이중선형(Bilinear)</strong>(사진에 적합)</li>
+<li>실행 후, 사진 속 <strong>맨땅으로 드러난 두 곳</strong>(B·C 발굴지역)을 <code>dig_area</code> 레이어에 디지타이징합니다.</li>
+<li>3장에서 만든 B·C지역 폴리곤과 겹쳐 봅니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 평균 잔차 약 1~2픽셀(0.5~1 m). 사진에서 그린 B지역 면적은 약 37,800 m², C지역은 약 28,800 m² (경계를 따라 그린 정밀도에 따라 ±3%)</p>
+<blockquote>
+<p><strong>💡 GCP가 표에 없을 때 — "지도 캔버스에서" 입력</strong>: 지도 좌표 입력 창의 <strong>지도 캔버스에서</strong> 단추를 누르면 QGIS 본 창으로 넘어가 이미 좌표가 있는 레이어(도로 꺾임점 등)를 클릭해 좌표를 가져올 수 있습니다. 스냅을 켜 두면 더 정확합니다.</p>
+</blockquote>
+<h2 id="56-도전과제-가상-작전요도"><a class="header" href="#56-도전과제-가상-작전요도">5.6 도전과제: 가상 작전요도</a></h2>
+<p>📂 <code>main/03_georef/map1_operation_map_1951_fictional.jpg</code></p>
+<p>이 지도에는 좌표표가 따로 없습니다. 대신 지도 테두리에 <strong>500 m 격자 좌표</strong>(예: 253,500 / 620,500)가 적혀 있습니다.</p>
+<ol>
+<li>격자선 교차점 중 <strong>지도 전체에 고르게 퍼진 6~9개</strong>를 골라 GCP로 입력하십시오. X는 위·아래 테두리의 숫자, Y는 좌·우 테두리의 숫자입니다.</li>
+<li>1차 다항식과 2차 다항식으로 각각 실행해 평균 오차를 비교하십시오.</li>
+<li>결과 위에 📂 <code>main/00_base/roads.geojson</code>, <code>streams.geojson</code>을 겹쳐, 지도의 도로·하천과 맞는지 확인하십시오.</li>
+<li>지도에 그려진 <strong>고지(▲) 3곳</strong>의 위치를 점으로 디지타이징하고, <code>dem_10m.asc</code>의 표고와 비교해 보십시오. (힌트: 툴박스 <code>Sample raster values</code>, 래스터 값 추출)</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 평균 오차 3픽셀(약 4.5 m) 이하면 양호</p>
+<blockquote>
+<p><strong>⚠ 옛 지도의 좌표계</strong>: 실제 1950년대 지도는 지금과 다른 측지계(베셀 타원체, 동경측지계)를 쓰는 경우가 많아 그대로 5186으로 지정하면 수백 m 어긋날 수 있습니다. 이 실습 지도는 이해를 돕기 위해 처음부터 5186 격자로 그렸다고 <strong>가정</strong>했습니다. 실제 자료는 도곽 정보(측지계, 원점)를 반드시 확인하십시오.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="6장-속성-질의와-데이터-정리"><a class="header" href="#6장-속성-질의와-데이터-정리">6장. 속성 질의와 데이터 정리</a></h1>
+<blockquote>
+<p><strong>⏱ 2.5시간</strong> · 📂 <code>main/04_attributes</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>속성 테이블에서 정렬·필터·선택·편집을 할 수 있다.</li>
+<li><strong>식으로 선택</strong>을 이용해 조건(같다, 크다, 포함, 날짜, 빈 값)에 맞는 객체를 고를 수 있다.</li>
+<li>필드 계산기로 새 필드를 만들고 값을 일괄 계산할 수 있다.</li>
+<li>코드표를 테이블 조인으로 연결하고, 분류별 통계를 낼 수 있다.</li>
+<li>위치로 선택(공간 질의)과 속성 질의의 차이를 설명할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="61-개념"><a class="header" href="#61-개념">6.1 개념</a></h2>
+<h3 id="속성-테이블--엑셀-표--지도-연결"><a class="header" href="#속성-테이블--엑셀-표--지도-연결">속성 테이블 = 엑셀 표 + 지도 연결</a></h3>
+<p>속성 테이블의 한 <strong>행</strong>은 지도 위의 한 <strong>객체</strong>(유품 한 점)이고, 한 <strong>열</strong>은 하나의 <strong>필드</strong>(대분류, 깊이 등)입니다. 표에서 행을 선택하면 지도에서도 노랗게 선택됩니다.</p>
+<h3 id="이-장에서-쓰는-자료"><a class="header" href="#이-장에서-쓰는-자료">이 장에서 쓰는 자료</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>레이어</th><th>파일</th><th>객체 수</th><th>주요 필드</th></tr></thead><tbody>
+<tr><td>유품</td><td><code>artifacts_all.geojson</code></td><td>272</td><td>유품ID, 지역, 발굴일자, 분류코드, 대분류, 소분류, 재질, 수량, 보존상태, 깊이_cm, 추정소속, 유해연관, 연관유해ID, <strong>위험물</strong></td></tr>
+<tr><td>유해</td><td><code>remains_all.geojson</code></td><td>40</td><td>유해ID, 지역, 유해상태, 매장형태, 깊이_cm, 시료채취, 신원확인, 동반유품수</td></tr>
+<tr><td>분류코드표</td><td><code>artifact_codes.csv</code></td><td>30</td><td>분류코드, 대분류, 소분류, 주재질, <strong>보존처리방법</strong>, 위험물</td></tr>
+</tbody></table>
+</div>
+<p>전체 필드 설명은 <a href="appendix_a_data.html">부록 A</a>를 보십시오.</p>
+<h3 id="표현식-기초"><a class="header" href="#표현식-기초">표현식 기초</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>쓰임</th><th>쓰는 법</th><th>예</th></tr></thead><tbody>
+<tr><td>필드 이름</td><td><strong>큰따옴표</strong> <code>" "</code></td><td><code>"대분류"</code></td></tr>
+<tr><td>문자 값</td><td><strong>작은따옴표</strong> <code>' '</code></td><td><code>'탄약류'</code></td></tr>
+<tr><td>숫자</td><td>그대로</td><td><code>60</code></td></tr>
+<tr><td>비교</td><td><code>=</code> <code>&lt;&gt;</code> <code>&gt;</code> <code>&gt;=</code> <code>&lt;</code> <code>&lt;=</code></td><td><code>"깊이_cm" &gt;= 60</code></td></tr>
+<tr><td>그리고 / 또는 / 아님</td><td><code>AND</code> <code>OR</code> <code>NOT</code></td><td><code>"지역" = 'A지역' AND "위험물" = 'Y'</code></td></tr>
+<tr><td>포함</td><td><code>LIKE</code> + <code>%</code></td><td><code>"소분류" LIKE '%소총%'</code></td></tr>
+<tr><td>목록 중 하나</td><td><code>IN ( )</code></td><td><code>"분류코드" IN ('I01','I02','I03')</code></td></tr>
+<tr><td>빈 값</td><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td><code>"보존상태" IS NULL</code></td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>⚠ 따옴표를 바꿔 쓰면</strong> <code>"탄약류"</code>는 "탄약류라는 이름의 필드"로 해석되어 오류가 나거나 결과가 0건이 됩니다.</p>
+</blockquote>
+<h2 id="62-따라하기-①-속성-테이블-다루기"><a class="header" href="#62-따라하기-①-속성-테이블-다루기">6.2 따라하기 ①: 속성 테이블 다루기</a></h2>
+<p>새 프로젝트(EPSG:5186)에 <code>artifacts_all.geojson</code>, <code>remains_all.geojson</code>, <code>excavation_areas.geojson</code>(📂 <code>05_processing</code>)을 불러옵니다.</p>
+<ol>
+<li>유품 레이어 ▸ <kbd>F6</kbd> 속성 테이블</li>
+<li><strong>정렬</strong>: <code>깊이_cm</code> 머리글 클릭 → 얕은 순 / 다시 클릭 → 깊은 순</li>
+<li><strong>찾아가기</strong>: 행 번호를 클릭해 선택 → 위쪽 <strong>선택 객체로 지도 이동</strong>(돋보기) 단추</li>
+<li><strong>필터</strong>: 왼쪽 아래 <em>모든 객체 표시</em> ▸ <strong>선택된 객체만 표시</strong> / <strong>필드 필터</strong> ▸ <code>지역</code></li>
+<li><strong>열 숨기기</strong>: 머리글 오른쪽 단추 ▸ <em>열 숨기기</em></li>
+<li><strong>선택 해제</strong>: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> 또는 도구모음의 <em>모든 레이어에서 선택 해제</em></li>
+</ol>
+<h2 id="63-따라하기-②-식으로-객체-선택"><a class="header" href="#63-따라하기-②-식으로-객체-선택">6.3 따라하기 ②: 식으로 객체 선택</a></h2>
+<p>속성 테이블 위쪽 <strong>식으로 객체 선택</strong>(ε 모양) 단추, 또는 <strong>편집 ▸ 선택 ▸ 식으로 객체 선택</strong>(<kbd>Ctrl</kbd>+<kbd>F3</kbd>)</p>
+<p>왼쪽 식 입력란에 식을 쓰고 <strong>객체 선택</strong>을 누릅니다. 가운데 목록의 <em>필드와 값</em> ▸ 필드를 선택한 뒤 오른쪽 <strong>전체 고유값</strong>을 누르면 그 필드에 들어 있는 값들을 볼 수 있어 오타를 줄일 수 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>번호</th><th>질문</th><th>식</th><th>✅ 결과</th></tr></thead><tbody>
+<tr><td>Q1</td><td>탄약류 유품은?</td><td><code>"대분류" = '탄약류'</code></td><td><strong>120</strong>건</td></tr>
+<tr><td>Q2</td><td>위험물(실탄·불발탄 의심)은?</td><td><code>"위험물" = 'Y'</code></td><td><strong>14</strong>건</td></tr>
+<tr><td>Q3</td><td>불발탄 의심만</td><td><code>"분류코드" = 'A06'</code></td><td><strong>2</strong>건</td></tr>
+<tr><td>Q4</td><td>신원 확인에 쓸 유품은?</td><td><code>"분류코드" LIKE 'I%'</code></td><td><strong>4</strong>건</td></tr>
+<tr><td>Q5</td><td>A지역에서 60 cm 이상 깊이</td><td><code>"지역" = 'A지역' AND "깊이_cm" &gt;= 60</code></td><td><strong>19</strong>건</td></tr>
+<tr><td>Q6</td><td>이름에 '소총'이 들어간 유품</td><td><code>"소분류" LIKE '%소총%'</code></td><td><strong>18</strong>건</td></tr>
+<tr><td>Q7</td><td>5월에 발굴된 유품</td><td><code>to_date("발굴일자") &gt;= to_date('2026-05-01') AND to_date("발굴일자") &lt; to_date('2026-06-01')</code></td><td><strong>85</strong>건</td></tr>
+<tr><td>Q8</td><td>보존상태가 기록되지 않은 유품</td><td><code>"보존상태" IS NULL</code></td><td><strong>6</strong>건</td></tr>
+<tr><td>Q9</td><td>깊이가 기록되지 않은 유품</td><td><code>"깊이_cm" IS NULL</code></td><td><strong>4</strong>건</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 선택 방식</strong>: 식으로 선택 창 오른쪽 아래 화살표에서 <em>선택에 추가</em>, <em>선택에서 제거</em>, <em>현재 선택 안에서 선택</em>을 고를 수 있습니다. 예: Q1으로 선택한 뒤 "현재 선택 안에서" <code>"지역" = 'A지역'</code> → A지역 탄약류 <strong>48</strong>건.</p>
+</blockquote>
+<h3 id="선택-결과-저장하기"><a class="header" href="#선택-결과-저장하기">선택 결과 저장하기</a></h3>
+<p>선택한 상태에서 레이어 오른쪽 단추 ▸ <strong>내보내기 ▸ 선택된 객체를 다른 이름으로 저장</strong> → ☑ <em>선택된 객체만 저장</em> 확인. 예: 위험물 14건을 <code>hazard_items</code>로 저장해 EOD 인계 목록으로 활용합니다.</p>
+<h2 id="64-따라하기-③-필드-계산기"><a class="header" href="#64-따라하기-③-필드-계산기">6.4 따라하기 ③: 필드 계산기</a></h2>
+<p><strong>상황</strong>: 보고서에 "토층 구분"과 "보관 상자 번호"를 넣어야 합니다.</p>
+<p>유품 레이어는 GeoJSON이라 직접 편집하기보다 <strong>먼저 GeoPackage로 저장</strong>합니다: 내보내기 ▸ <code>edu_practice.gpkg</code> ▸ <code>artifacts</code> (EPSG:5186). 이후 <code>artifacts</code> 레이어로 작업합니다.</p>
+<h3 id="①-깊이로-토층-구분-case-문"><a class="header" href="#①-깊이로-토층-구분-case-문">① 깊이로 토층 구분 (CASE 문)</a></h3>
+<p>새 필드 <code>토층</code>(텍스트 10)</p>
+<pre><code class="language-text">CASE
+  WHEN "깊이_cm" IS NULL THEN '미기록'
+  WHEN "깊이_cm" &lt; 30 THEN '표토층'
+  WHEN "깊이_cm" &lt; 60 THEN '중간층'
+  ELSE '심토층'
+END
+</code></pre>
+<p>✅ 표토층 48 / 중간층 158 / 심토층 62 / 미기록 4</p>
+<h3 id="②-문자-이어-붙이기"><a class="header" href="#②-문자-이어-붙이기">② 문자 이어 붙이기</a></h3>
+<p>새 필드 <code>상자번호</code>(텍스트 30): 지역 첫 글자 + 대분류 + 발굴월</p>
+<pre><code class="language-text">left("지역", 1) || '-' || "대분류" || '-' || format_date(to_date("발굴일자"), 'MM')
+</code></pre>
+<p>예) <code>A-탄약류-04</code></p>
+<h3 id="③-기존-필드-값-일괄-수정"><a class="header" href="#③-기존-필드-값-일괄-수정">③ 기존 필드 값 일괄 수정</a></h3>
+<p><strong>비고</strong>가 비어 있는 위험물에 안내 문구 넣기: 먼저 <code>"위험물" = 'Y' AND "비고" IS NULL</code>로 선택 → 필드 계산기 ☑ <strong>선택된 객체만 업데이트</strong> ▸ ☑ 기존 필드 업데이트 <code>비고</code> ▸ 식 <code>'EOD 확인 필요'</code></p>
+<blockquote>
+<p><strong>⚠ 선택된 객체만 업데이트</strong>를 체크하지 않으면 272건 전부가 바뀝니다. 실행 전에 꼭 확인하고, 실수했다면 저장 전에 <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+</blockquote>
+<h2 id="65-따라하기-④-테이블-조인--보존처리-방법-붙이기"><a class="header" href="#65-따라하기-④-테이블-조인--보존처리-방법-붙이기">6.5 따라하기 ④: 테이블 조인 — 보존처리 방법 붙이기</a></h2>
+<p>📂 <code>main/04_attributes/artifacts_codeonly_epsg5186.csv</code>는 현장에서 빨리 적느라 <strong>분류코드만</strong> 적힌 유품 목록입니다(유품ID, X, Y, 분류코드, 수량). 코드표를 연결해 대분류·소분류·보존처리방법을 채웁니다.</p>
+<ol>
+<li><code>artifacts_codeonly_epsg5186.csv</code>를 점 레이어로 불러오기(X, Y, EPSG:5186)</li>
+<li><code>artifact_codes.csv</code>를 <strong>도형 없음</strong>으로 불러오기</li>
+<li>유품(코드만) 레이어 속성 ▸ <strong>조인(Joins)</strong> 탭 ▸ ＋
+<ul>
+<li>조인 레이어: <code>artifact_codes</code></li>
+<li>조인 필드: <code>분류코드</code></li>
+<li>대상 필드: <code>분류코드</code></li>
+<li>☑ 조인할 필드 선택: 대분류, 소분류, 보존처리방법, 위험물</li>
+<li>사용자 정의 필드 이름 접두어: <code>코드_</code></li>
+</ul>
+</li>
+<li>속성 테이블에 <code>코드_대분류</code>, <code>코드_보존처리방법</code> 등이 생겼는지 확인합니다.</li>
+</ol>
+<blockquote>
+<p><strong>💡 조인은 "가상 연결"입니다.</strong> 원본 파일에는 저장되지 않습니다. 영구적으로 남기려면 레이어를 새로 내보내기(다른 이름으로 저장)하십시오.</p>
+</blockquote>
+<p>✅ <strong>확인</strong>: <code>"코드_보존처리방법" LIKE '%신원확인%'</code> → <strong>4</strong>건, <code>"코드_위험물" = 'Y'</code> → <strong>14</strong>건</p>
+<h2 id="66-따라하기-⑤-통계-내기"><a class="header" href="#66-따라하기-⑤-통계-내기">6.6 따라하기 ⑤: 통계 내기</a></h2>
+<h3 id="필드-하나-요약--통계-패널"><a class="header" href="#필드-하나-요약--통계-패널">필드 하나 요약 — 통계 패널</a></h3>
+<p><strong>보기 ▸ 패널 ▸ 통계 요약</strong> ▸ 레이어 <code>artifacts</code>, 필드 <code>수량</code> → 합계 <strong>1,299</strong>, 평균, 최대 등</p>
+<h3 id="분류별-집계--statistics-by-categories"><a class="header" href="#분류별-집계--statistics-by-categories">분류별 집계 — Statistics by categories</a></h3>
+<p>툴박스 <code>Statistics by categories</code>(범주별 통계, <code>qgis:statisticsbycategories</code>)</p>
+<div class="table-wrapper"><table><thead><tr><th>매개변수</th><th>설정</th></tr></thead><tbody>
+<tr><td>입력 레이어</td><td>artifacts</td></tr>
+<tr><td>통계를 계산할 필드</td><td>수량</td></tr>
+<tr><td>범주 필드</td><td>대분류</td></tr>
+</tbody></table>
+</div>
+<p>✅ <strong>확인값</strong>(대분류별 지점 수 / 수량 합)</p>
+<div class="table-wrapper"><table><thead><tr><th>대분류</th><th>지점 수(count)</th><th>수량 합(sum)</th></tr></thead><tbody>
+<tr><td>탄약류</td><td>120</td><td>1,059</td></tr>
+<tr><td>개인장구</td><td>45</td><td>52</td></tr>
+<tr><td>신변잡화</td><td>44</td><td>65</td></tr>
+<tr><td>피복류</td><td>34</td><td>85</td></tr>
+<tr><td>무기류</td><td>25</td><td>34</td></tr>
+<tr><td>신원유품</td><td>4</td><td>4</td></tr>
+<tr><td><strong>합계</strong></td><td><strong>272</strong></td><td><strong>1,299</strong></td></tr>
+</tbody></table>
+</div>
+<p>결과 표는 오른쪽 단추 ▸ 내보내기로 CSV로 저장해 엑셀에서 열 수 있습니다.</p>
+<h2 id="67-따라하기-⑥-위치로-선택-공간-질의-맛보기"><a class="header" href="#67-따라하기-⑥-위치로-선택-공간-질의-맛보기">6.7 따라하기 ⑥: 위치로 선택 (공간 질의 맛보기)</a></h2>
+<p>속성 <code>지역</code> 값과 <strong>실제 위치</strong>는 다를 수 있습니다. 경계 밖에서 수습한 유품도 <code>A지역</code>으로 기록되어 있기 때문입니다.</p>
+<ol>
+<li><strong>벡터 ▸ 연구 도구 ▸ 위치로 선택</strong>(<code>native:selectbylocation</code>)</li>
+<li>객체 선택 대상: <code>artifacts</code> / 조건: ☑ <strong>내부에 있음(are within)</strong> / 비교 대상: <code>excavation_areas</code> (☑ 선택된 객체만 — A지역 폴리곤만 먼저 선택)</li>
+<li>선택 개수를 속성 질의 <code>"지역" = 'A지역'</code> 결과와 비교합니다.</li>
+</ol>
+<p>✅ A지역 폴리곤 <strong>안</strong>: 96건 / 속성 <code>지역 = 'A지역'</code>: 104건 → <strong>8건</strong>은 경계 밖에서 수습</p>
+<blockquote>
+<p><strong>🔍 생각해 보기</strong>: 보고서의 "A지역 발굴 유품 수"는 96건과 104건 중 무엇이어야 할까요? 정답은 없습니다. <strong>어떤 기준으로 셌는지 적는 것</strong>이 중요합니다.</p>
+</blockquote>
+<h2 id="68-혼자하기-유해-자료-질의"><a class="header" href="#68-혼자하기-유해-자료-질의">6.8 혼자하기: 유해 자료 질의</a></h2>
+<p><code>remains_all.geojson</code>으로 다음을 구하십시오.</p>
+<div class="table-wrapper"><table><thead><tr><th>번호</th><th>질문</th><th>✅</th></tr></thead><tbody>
+<tr><td>R1</td><td>신원이 확인된 유해의 유해ID</td><td>R-A-008, R-A-014, R-B-005, R-C-007</td></tr>
+<tr><td>R2</td><td>유해상태별 개수</td><td>완전유해 9 / 부분유해 17 / 유골편 14</td></tr>
+<tr><td>R3</td><td><strong>완전유해인데 시료를 채취하지 않은</strong> 유해 (확인 필요 목록)</td><td>R-A-002, R-B-002</td></tr>
+<tr><td>R4</td><td>A지역 매장형태별 개수</td><td>개인호 8 / 교통호 5 / 단독매장 1</td></tr>
+<tr><td>R5</td><td>동반유품수가 가장 많은 유해와 그 수</td><td>8점 — R-A-005, R-C-004, R-C-008</td></tr>
+<tr><td>R6</td><td>구역 밖(지표조사)에서 확인된 유해</td><td>4건 (R-X-001~004)</td></tr>
+</tbody></table>
+</div><div style="break-before: page; page-break-before: always;"></div><h1 id="7장-시각화"><a class="header" href="#7장-시각화">7장. 시각화</a></h1>
+<blockquote>
+<p><strong>⏱ 2시간</strong> · 📂 <code>main/04_attributes</code>, <code>main/00_base</code>, <code>main/05_processing</code>, 6장 결과</p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>단일·분류·단계 구분·규칙 기반 심볼을 목적에 맞게 고를 수 있다.</li>
+<li>라벨을 붙이고 겹침·위치를 조정할 수 있다.</li>
+<li>열지도(히트맵)로 유품 밀집 구역을 표현할 수 있다.</li>
+<li>DEM으로 음영기복도와 등고선을 만들어 배경 지형을 표현할 수 있다.</li>
+<li>스타일을 저장(.qml)해 다른 레이어·프로젝트에 재사용할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="71-개념-어떤-심볼을-쓸까"><a class="header" href="#71-개념-어떤-심볼을-쓸까">7.1 개념: 어떤 심볼을 쓸까?</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>렌더러(심볼 유형)</th><th>쓰는 경우</th><th>예</th></tr></thead><tbody>
+<tr><td>단일 심볼</td><td>모두 같은 모양</td><td>발굴지역 경계, 도로</td></tr>
+<tr><td><strong>분류(Categorized)</strong></td><td><strong>글자 값</strong>의 종류별로 다르게</td><td>대분류, 유해상태, 매장형태</td></tr>
+<tr><td><strong>단계 구분(Graduated)</strong></td><td><strong>숫자 값</strong>의 크기별로 색·크기 단계</td><td>깊이_cm, 수량, 격자별 유품수</td></tr>
+<tr><td><strong>규칙 기반(Rule-based)</strong></td><td>식으로 조건을 직접 지정</td><td>위험물=Y는 빨간 삼각형, 신원유품은 별</td></tr>
+<tr><td>열지도(Heatmap)</td><td>점의 밀집도</td><td>유품 밀집 구역</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>💡 좋은 주제도의 원칙</strong></p>
+<ol>
+<li>가장 중요한 정보(유해, 위험물)가 가장 눈에 띄게</li>
+<li>색은 6~7가지 이내, 배경(지형·격자)은 연하게</li>
+<li>빨강·초록만으로 구분하지 않기(색각 이상 고려) — 모양도 함께 바꾸기</li>
+</ol>
+</blockquote>
+<h2 id="72-따라하기-①-분류-심볼--유품-대분류"><a class="header" href="#72-따라하기-①-분류-심볼--유품-대분류">7.2 따라하기 ①: 분류 심볼 — 유품 대분류</a></h2>
+<p>목표 모습:</p>
+<p><img src="images/fig_regionA_categorized.png" alt="A지역 분류 심볼 예시" /></p>
+<ol>
+<li>새 프로젝트(5186) ▸ <code>dem_10m.asc</code>, <code>excavation_areas.geojson</code>, <code>artifacts_all.geojson</code>, <code>remains_all.geojson</code>, 4장의 <code>trench_A</code>(없으면 생략)</li>
+<li>유품 레이어 오른쪽 단추 ▸ <strong>속성 ▸ 심볼(Symbology)</strong></li>
+<li>맨 위 렌더러 목록에서 <strong>분류(Categorized)</strong> ▸ 값: <code>대분류</code> ▸ <strong>분류</strong> 단추</li>
+<li>대분류 6개가 목록에 생깁니다. 각 기호를 두 번 클릭해 색을 고릅니다. 예) 탄약류 주황, 개인장구 청록, 피복류 갈색, 신변잡화 파랑, 무기류 짙은 남색, 신원유품 노랑</li>
+<li>신원유품은 <strong>크기 4 mm, 별 모양</strong>으로 키워 눈에 띄게 합니다.</li>
+<li>적용 → 레이어 패널에 범례가 생깁니다. 범례 항목 체크를 끄면 그 분류만 숨겨집니다.</li>
+</ol>
+<h2 id="73-따라하기-②-규칙-기반--위험물-강조"><a class="header" href="#73-따라하기-②-규칙-기반--위험물-강조">7.3 따라하기 ②: 규칙 기반 — 위험물 강조</a></h2>
+<p>유해 레이어와 유품 레이어 위에 <strong>위험물 경고 레이어</strong>를 만듭니다.</p>
+<ol>
+<li>유품 레이어 오른쪽 단추 ▸ <strong>레이어 복제</strong> ▸ 이름 <code>⚠위험물</code></li>
+<li>심볼 ▸ <strong>규칙 기반(Rule-based)</strong> ▸ 기존 규칙 삭제 후 ＋</li>
+<li>규칙 1: 레이블 <code>불발탄 의심</code>, 필터 <code>"분류코드" = 'A06'</code> ▸ 빨간 삼각형 6 mm, 테두리 검정 0.5 mm</li>
+<li>규칙 2: 레이블 <code>실탄</code>, 필터 <code>"분류코드" = 'A03'</code> ▸ 주황 삼각형 4 mm</li>
+<li>레이어 순서를 맨 위로</li>
+</ol>
+<p>✅ 지도에 삼각형 <strong>14</strong>개(불발탄 의심 2, 실탄 12)</p>
+<h2 id="74-따라하기-③-라벨--유해id-표시"><a class="header" href="#74-따라하기-③-라벨--유해id-표시">7.4 따라하기 ③: 라벨 — 유해ID 표시</a></h2>
+<ol>
+<li>유해 레이어 속성 ▸ <strong>라벨(Labels)</strong> ▸ <strong>단일 라벨</strong> ▸ 값 <code>유해ID</code></li>
+<li><strong>텍스트</strong>: 크기 8, 굵게 / <strong>버퍼</strong>: ☑ 텍스트 버퍼 그리기 1 mm 흰색 → 지형 위에서도 잘 읽힘</li>
+<li><strong>배치</strong>: <em>점 주위에 배치(Around point)</em>, 거리 1.5 mm</li>
+<li><strong>렌더링</strong>: ☑ 축척 기반 가시성 — 최소 1:5,000 → 너무 멀리서는 라벨 숨김</li>
+</ol>
+<h3 id="식으로-라벨-만들기"><a class="header" href="#식으로-라벨-만들기">식으로 라벨 만들기</a></h3>
+<p>값 오른쪽 <strong>ε</strong> 단추 ▸ 두 줄 라벨</p>
+<pre><code class="language-text">"유해ID" || '\n' || "유해상태" || ' / ' || "깊이_cm" || 'cm'
+</code></pre>
+<h3 id="조건부로-일부만-라벨"><a class="header" href="#조건부로-일부만-라벨">조건부로 일부만 라벨</a></h3>
+<p>라벨 ▸ <strong>규칙 기반 라벨링</strong> ▸ 필터 <code>"신원확인" = '확인'</code> → 신원이 확인된 4곳만 라벨</p>
+<h2 id="75-따라하기-④-단계-구분--격자별-유품-밀도"><a class="header" href="#75-따라하기-④-단계-구분--격자별-유품-밀도">7.5 따라하기 ④: 단계 구분 — 격자별 유품 밀도</a></h2>
+<p>6장에서 만든 <code>Count points in polygon</code> 결과(격자, <code>유품수</code> 필드)를 씁니다.</p>
+<ol>
+<li>심볼 ▸ <strong>단계 구분(Graduated)</strong> ▸ 값 <code>유품수</code></li>
+<li>색상표: <em>Reds</em> / 모드: <strong>자연 구간(Jenks)</strong> / 분류 수 5 ▸ <strong>분류</strong></li>
+<li>첫 번째 구간(0)은 투명하게 바꾸거나 <strong>값 &gt; 0 인 것만</strong> 보이도록: 레이어 속성 ▸ 소스 ▸ <strong>쿼리 작성기</strong>에 <code>"유품수" &gt; 0</code></li>
+<li>레이어 투명도 30%</li>
+</ol>
+<blockquote>
+<p><strong>💡 분류 방식(모드)</strong>: <em>등간격</em>은 값 범위를 똑같이 나누고, <em>분위수</em>는 각 구간의 개수를 같게, <b>자연 구간(Jenks)</b>은 값이 자연스럽게 끊기는 곳에서 나눕니다. 보고서에는 어떤 방식을 썼는지 범례에 적으십시오.</p>
+</blockquote>
+<h2 id="76-따라하기-⑤-열지도히트맵"><a class="header" href="#76-따라하기-⑤-열지도히트맵">7.6 따라하기 ⑤: 열지도(히트맵)</a></h2>
+<ol>
+<li>유품 레이어 복제 ▸ 이름 <code>유품밀도</code></li>
+<li>심볼 ▸ <strong>열지도(Heatmap)</strong></li>
+<li>반경 <strong>15 지도 단위(m)</strong>, 색상표 <em>Magma</em> 또는 <em>YlOrRd</em>, 가중치 점 기준 <code>수량</code> (선택)</li>
+<li>레이어 투명도 40%, 혼합 모드 <strong>곱하기(Multiply)</strong></li>
+</ol>
+<p>탄피가 많이 나온 곳이 크게 부풀어 보이는지, 가중치를 주었을 때와 주지 않았을 때를 비교해 보십시오.</p>
+<h2 id="77-따라하기-⑥-지형-표현--음영기복--등고선"><a class="header" href="#77-따라하기-⑥-지형-표현--음영기복--등고선">7.7 따라하기 ⑥: 지형 표현 — 음영기복 + 등고선</a></h2>
+<h3 id="음영기복도"><a class="header" href="#음영기복도">음영기복도</a></h3>
+<ol>
+<li><code>dem_10m.asc</code> 속성 ▸ 심볼 ▸ 렌더 유형 <strong>음영기복(Hillshade)</strong> ▸ 고도 45°, 방위각 315°</li>
+<li>같은 DEM을 한 번 더 불러와 위에 두고 렌더 유형 <strong>단일밴드 의사색상(Singleband pseudocolor)</strong>, 색상표 <em>Spectral</em>(반전) 또는 <em>지형색</em>, 레이어 혼합 모드 <strong>곱하기</strong>, 투명도 50%</li>
+</ol>
+<h3 id="등고선"><a class="header" href="#등고선">등고선</a></h3>
+<ol>
+<li><strong>래스터 ▸ 추출 ▸ 등고선</strong>(<code>gdal:contour</code>)</li>
+<li>입력 <code>dem_10m</code>, 간격 <strong>10</strong> m, 속성 이름 <code>ELEV</code> ▸ 출력 <code>contour10</code></li>
+<li>등고선 심볼 ▸ <strong>규칙 기반</strong>: <code>"ELEV" % 50 = 0</code> → 굵은 갈색 0.5 mm(계곡선), 나머지(ELSE) → 가는 갈색 0.15 mm</li>
+<li>계곡선에 라벨 <code>ELEV</code>, ☑ 선을 따라 배치(곡선)</li>
+</ol>
+<h2 id="78-스타일-저장과-재사용"><a class="header" href="#78-스타일-저장과-재사용">7.8 스타일 저장과 재사용</a></h2>
+<ul>
+<li>레이어 속성 창 아래 <strong>스타일 ▸ 스타일 저장 ▸ QGIS 레이어 스타일 파일(.qml)</strong> → <code>C:\QGIS_EDU\work\style_artifacts.qml</code></li>
+<li>다른 프로젝트의 같은 구조 레이어에서 <strong>스타일 ▸ 스타일 불러오기</strong> → 바로 같은 모양</li>
+<li>레이어 오른쪽 단추 ▸ <strong>스타일 ▸ 스타일 복사 / 스타일 붙여넣기</strong>도 편리합니다.</li>
+<li>9장 종합실습에서 이 스타일 파일을 그대로 재사용합니다.</li>
+</ul>
+<h2 id="79-혼자하기"><a class="header" href="#79-혼자하기">7.9 혼자하기</a></h2>
+<ol>
+<li>유해 레이어를 <strong>분류(유해상태)</strong> 심볼로: 완전유해(진한 빨강 ×), 부분유해(빨강 ×), 유골편(분홍 ×), 크기는 동일</li>
+<li>유품을 <strong>단계 구분(깊이_cm)</strong>, 크기 변화(점 크기 2~6 mm)로 표현해 깊게 묻힌 곳을 찾으십시오.</li>
+<li>발굴지역 폴리곤: 채우기 없음, 테두리 2 mm, <code>지역코드</code>로 분류, B확장은 <strong>점선</strong></li>
+<li>각 스타일을 <code>.qml</code>로 저장</li>
+</ol>
+<h2 id="710-도전과제-한-장의-주제도"><a class="header" href="#710-도전과제-한-장의-주제도">7.10 도전과제: 한 장의 주제도</a></h2>
+<p>A지역을 대상으로 "유해·유품 분포와 지형"을 한눈에 보여주는 지도를 완성하십시오.</p>
+<ul>
+<li>배경: 음영기복 + 연한 등고선</li>
+<li>발굴지역 경계, 교통호, 개인호</li>
+<li>유품(분류 심볼), 위험물(규칙 기반 강조), 유해(라벨 포함)</li>
+<li>8장 인쇄조판에 그대로 쓰므로 프로젝트를 <code>edu_07.qgz</code>로 저장</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="8장-인쇄조판과-도면-출력"><a class="header" href="#8장-인쇄조판과-도면-출력">8장. 인쇄조판과 도면 출력</a></h1>
+<blockquote>
+<p><strong>⏱ 1.5시간</strong> · 7장 프로젝트(<code>edu_07.qgz</code>)</p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>인쇄 조판에서 지도, 제목, 범례, 축척 막대, 방위표, 좌표 격자, 표를 배치할 수 있다.</li>
+<li>정해진 축척(예: 1:2,000)으로 도면을 만들고 PDF·이미지로 내보낼 수 있다.</li>
+<li>아틀라스로 발굴지역별 결과도를 자동으로 여러 장 만들 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="81-개념"><a class="header" href="#81-개념">8.1 개념</a></h2>
+<p><b>인쇄 조판(Print Layout)</b>은 지도 화면과 별도의 "종이" 위에 지도와 부속 요소를 배치하는 창입니다. 하나의 프로젝트에 여러 개의 조판(A4 결과도, A3 전체도 등)을 만들어 둘 수 있습니다.</p>
+<h3 id="결과도에-꼭-들어가야-할-것"><a class="header" href="#결과도에-꼭-들어가야-할-것">결과도에 꼭 들어가야 할 것</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>요소</th><th>이유</th></tr></thead><tbody>
+<tr><td>제목</td><td>무엇을 나타낸 지도인지</td></tr>
+<tr><td>지도</td><td>본문</td></tr>
+<tr><td>범례</td><td>기호의 뜻</td></tr>
+<tr><td>축척(막대 + 숫자)</td><td>거리 판단</td></tr>
+<tr><td>방위표</td><td>방향</td></tr>
+<tr><td>좌표 격자 또는 좌표계 표기</td><td>위치 재현 (EPSG:5186)</td></tr>
+<tr><td>작성 정보</td><td>작성 기관·일자·자료 출처</td></tr>
+<tr><td>(선택) 집계 표, 위치도</td><td>요약 정보, 전체 속 위치</td></tr>
+</tbody></table>
+</div>
+<p>목표 모습:</p>
+<p><img src="images/fig_layout_example.png" alt="결과도 예시" /></p>
+<h2 id="82-따라하기-①-a지역-결과도-a4-가로"><a class="header" href="#82-따라하기-①-a지역-결과도-a4-가로">8.2 따라하기 ①: A지역 결과도 (A4 가로)</a></h2>
+<h3 id="단계-1-새-조판"><a class="header" href="#단계-1-새-조판">단계 1. 새 조판</a></h3>
+<p><strong>프로젝트 ▸ 새 인쇄 조판</strong>(<kbd>Ctrl</kbd>+<kbd>P</kbd>) ▸ 이름 <code>A지역_결과도</code></p>
+<p>빈 종이에서 오른쪽 단추 ▸ <strong>페이지 속성</strong> ▸ 크기 <strong>A4</strong>, 방향 <strong>가로</strong></p>
+<h3 id="단계-2-지도-추가"><a class="header" href="#단계-2-지도-추가">단계 2. 지도 추가</a></h3>
+<ol>
+<li>왼쪽 도구 <strong>지도 추가</strong> ▸ 종이 위에 사각형으로 끌기(왼쪽 2/3 정도)</li>
+<li>오른쪽 <strong>항목 속성</strong> 패널
+<ul>
+<li><strong>축척</strong>: <code>2000</code> 입력 → 1:2,000</li>
+<li>지도 안 내용 이동: 왼쪽 도구 <strong>항목 내용 이동</strong>으로 끌기(축척은 유지)</li>
+<li>☑ <strong>레이어 잠금</strong>, ☑ 스타일 잠금 — 본 창에서 레이어를 꺼도 이 도면은 바뀌지 않음</li>
+</ul>
+</li>
+<li><strong>격자(Grids)</strong> ▸ ＋ ▸ 격자 수정
+<ul>
+<li>좌표계 EPSG:5186, 간격 X·Y <strong>50</strong> m</li>
+<li>격자 유형: <em>십자</em> 또는 <em>실선</em>(연한 회색 0.1 mm)</li>
+<li>☑ 좌표 그리기: 형식 <em>소수</em>, 정밀도 0, 왼쪽·오른쪽은 세로쓰기</li>
+</ul>
+</li>
+<li><strong>프레임</strong> ☑ 테두리 0.3 mm</li>
+</ol>
+<h3 id="단계-3-제목과-작성-정보"><a class="header" href="#단계-3-제목과-작성-정보">단계 3. 제목과 작성 정보</a></h3>
+<p><strong>레이블 추가</strong> ▸ 내용 <code>A지역 유해발굴 결과도 (교육용 가상자료)</code>, 글꼴 20 pt 굵게</p>
+<p>두 번째 레이블에는 <strong>식 삽입</strong>을 써서 날짜가 자동으로 들어가게 합니다.</p>
+<pre><code class="language-text">좌표계: EPSG:5186 · 축척 1:[% format_number(map_get(item_variables('지도 1'), 'map_scale'), 0) %] · 출력일 [% format_date(now(), 'yyyy-MM-dd') %]
+</code></pre>
+<blockquote>
+<p><strong>💡</strong> <code>'지도 1'</code>은 지도 항목의 ID입니다. 지도 항목 속성 맨 위 <em>항목 ID</em>와 같게 적으십시오.</p>
+</blockquote>
+<h3 id="단계-4-범례"><a class="header" href="#단계-4-범례">단계 4. 범례</a></h3>
+<ol>
+<li><strong>범례 추가</strong> ▸ 오른쪽 위에 배치</li>
+<li>항목 속성 ▸ ☐ <strong>자동 업데이트</strong> 해제 → 필요 없는 레이어(DEM, 등고선 등)를 목록에서 **－**로 제거</li>
+<li>☑ <strong>지도 내용으로 범례 항목 필터링</strong> — 도면 범위에 없는 항목은 숨김</li>
+<li>레이어 이름을 두 번 클릭해 보고서용 이름으로 수정(예: <code>artifacts_all</code> → <code>유품 발굴지점</code>)</li>
+</ol>
+<h3 id="단계-5-축척-막대와-방위표"><a class="header" href="#단계-5-축척-막대와-방위표">단계 5. 축척 막대와 방위표</a></h3>
+<ul>
+<li><strong>축척 막대 추가</strong> ▸ 스타일 <em>단일 상자</em>, 단위 <strong>미터</strong>, 세그먼트 오른쪽 2개 × 25 m</li>
+<li><strong>방위표 추가</strong> ▸ SVG 기본 화살표, 크기 15 mm</li>
+</ul>
+<h3 id="단계-6-집계-표"><a class="header" href="#단계-6-집계-표">단계 6. 집계 표</a></h3>
+<ol>
+<li><strong>속성 테이블 추가</strong> ▸ 레이어: 5장의 범주별 통계 결과(또는 유품 레이어)</li>
+<li>유품 레이어를 쓸 경우: <strong>속성 ▸ ☑ 지도 항목에 보이는 객체만 표시</strong>, 필터 <code>"지역" = 'A지역'</code>, 표시 필드는 <code>유품ID</code>, <code>소분류</code>, <code>수량</code>만</li>
+</ol>
+<h3 id="단계-7-내보내기"><a class="header" href="#단계-7-내보내기">단계 7. 내보내기</a></h3>
+<ul>
+<li><strong>레이아웃 ▸ PDF로 내보내기</strong> ▸ <code>C:\QGIS_EDU\work\A_result.pdf</code></li>
+<li>이미지가 필요하면 <strong>이미지로 내보내기</strong> ▸ 해상도 <strong>300 dpi</strong>(인쇄용), 150 dpi(보고서 삽입용)</li>
+</ul>
+<blockquote>
+<p><strong>⚠ 인쇄하면 축척이 달라지는 경우</strong>: PDF를 인쇄할 때 프린터 설정이 <em>페이지에 맞춤</em>이면 축척이 바뀝니다. **실제 크기(100%)**로 인쇄하십시오.</p>
+</blockquote>
+<h2 id="83-따라하기-②-아틀라스--지역별-결과도-자동-생성"><a class="header" href="#83-따라하기-②-아틀라스--지역별-결과도-자동-생성">8.3 따라하기 ②: 아틀라스 — 지역별 결과도 자동 생성</a></h2>
+<p>같은 양식으로 A·B·C 각 지역 도면을 한 번에 만듭니다.</p>
+<ol>
+<li>조판 <code>A지역_결과도</code>를 복제(<strong>레이아웃 ▸ 레이아웃 복제</strong>) ▸ 이름 <code>지역별_결과도</code></li>
+<li><strong>아틀라스 ▸ 아틀라스 설정</strong> 패널
+<ul>
+<li>☑ 아틀라스 생성</li>
+<li>커버리지 레이어: <code>excavation_areas</code></li>
+<li>페이지 이름: <code>"지역명"</code></li>
+<li>필터: <code>"지역코드" &lt;&gt; 'B_ext'</code> (확장구역은 B지역 도면에 함께 나옴)</li>
+</ul>
+</li>
+<li>지도 항목 속성 ▸ ☑ <strong>아틀라스로 제어</strong> ▸ <em>객체 주변 여백</em> <strong>15%</strong> (축척이 지역 크기에 맞게 자동 조절)
+<ul>
+<li>또는 <em>고정 축척</em> 1:2,500으로 통일</li>
+</ul>
+</li>
+<li>제목 레이블 내용을 식으로 변경</li>
+</ol>
+<pre><code class="language-text">[% "지역명" %] 유해발굴 결과도
+</code></pre>
+<ol start="5">
+<li>작성 정보 레이블에 면적 넣기</li>
+</ol>
+<pre><code class="language-text">조사면적 [% format_number(area(@atlas_geometry), 1) %] m² · 담당 [% "담당팀" %]
+</code></pre>
+<ol start="6">
+<li>위쪽 도구모음 <strong>아틀라스 미리보기</strong> ▸ ◀ ▶ 로 페이지 넘겨 보기</li>
+<li><strong>아틀라스 ▸ 아틀라스를 PDF로 내보내기</strong> ▸ ☑ 단일 파일로 내보내기 → <code>regions_result.pdf</code> (3쪽)</li>
+</ol>
+<blockquote>
+<p><strong>💡 현재 아틀라스 객체만 강조하기</strong>: 발굴지역 레이어 심볼을 규칙 기반으로 바꾸고, 규칙 필터에 <code>@atlas_featureid = $id</code>(현재 페이지 지역 — 굵은 빨강)와 ELSE(회색 점선)를 주면 페이지마다 해당 지역만 강조됩니다.</p>
+</blockquote>
+<h2 id="84-혼자하기"><a class="header" href="#84-혼자하기">8.4 혼자하기</a></h2>
+<ol>
+<li>조사구역 전체를 보여주는 <strong>A3 가로 전체도</strong>를 만드십시오(축척 1:10,000, 격자 500 m, 모든 지역·도로·하천·유해 지점 포함).</li>
+<li>A지역 결과도 오른쪽 아래에 <strong>위치도</strong>(작은 지도)를 넣고, 큰 지도의 범위를 빨간 사각형으로 표시하십시오. (작은 지도 항목 속성 ▸ <strong>개요(Overview)</strong> ▸ ＋ ▸ 지도 프레임: 큰 지도)</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="부록-a-실습자료-명세서"><a class="header" href="#부록-a-실습자료-명세서">부록 A. 실습자료 명세서</a></h1>
+<blockquote>
+<p>모든 자료는 교육용 <strong>가상자료</strong>입니다. 기준 좌표계는 EPSG:5186(별도 표기 제외), 문자 인코딩은 UTF-8입니다.</p>
+</blockquote>
+<h2 id="a1-폴더파일-목록"><a class="header" href="#a1-폴더파일-목록">A.1 폴더·파일 목록</a></h2>
+<h3 id="00_base--기본도"><a class="header" href="#00_base--기본도"><code>00_base</code> — 기본도</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>유형</th><th>좌표계</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>dem_10m.asc</code> (+ <code>.prj</code>)</td><td>래스터(ESRI ASCII Grid)</td><td>5186</td><td>10 m 격자 수치표고모델(300×250 셀), 조사구역 253,000~256,000 / 619,000~621,500</td></tr>
+<tr><td><code>roads.geojson</code></td><td>선</td><td>5186</td><td>도로 2개 (<code>이름</code>, <code>종류</code>: 임도·농로, <code>폭_m</code>)</td></tr>
+<tr><td><code>streams.geojson</code></td><td>선</td><td>5186</td><td>하천 2개 (<code>이름</code>, <code>종류</code>: 지방하천·소하천)</td></tr>
+<tr><td><code>project_area.shp</code></td><td>면</td><td>5186</td><td>사업지구 경계 1개 (<code>name</code>, <code>area_m2</code>) — Shapefile 예시</td></tr>
+</tbody></table>
+</div>
+<h3 id="01_crs--좌표체계-실습"><a class="header" href="#01_crs--좌표체계-실습"><code>01_crs</code> — 좌표체계 실습</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>행 수</th><th>좌표 필드</th><th>좌표 형식</th></tr></thead><tbody>
+<tr><td><code>remains_A_wgs84.csv</code></td><td>14</td><td><code>경도</code>, <code>위도</code></td><td>WGS84 십진 경위도(소수 7자리)</td></tr>
+<tr><td><code>remains_B_dms.csv</code></td><td>12</td><td><code>위도_DMS</code>, <code>경도_DMS</code> / <code>위도_도</code>·<code>위도_분</code>·<code>위도_초</code>·<code>경도_도</code>·<code>경도_분</code>·<code>경도_초</code></td><td>도분초 문자 + 숫자 분리</td></tr>
+<tr><td><code>remains_C_epsg5186.csv</code></td><td>14</td><td><code>X</code>, <code>Y</code></td><td>EPSG:5186 (C지역 10 + 구역외 4)</td></tr>
+<tr><td><code>artifacts_all_epsg5179.csv</code></td><td>272</td><td><code>X_5179</code>, <code>Y_5179</code></td><td>EPSG:5179 UTM-K</td></tr>
+<tr><td><code>coord_errors_A.csv</code></td><td>14</td><td><code>경도</code>, <code>위도</code></td><td>A지역 자료에 <strong>오류 4건</strong> 포함</td></tr>
+<tr><td><code>survey_gps_2026-03-16.gpx</code></td><td>웨이포인트 18, 궤적점 95</td><td>—</td><td>GPX 1.1 (WGS84)</td></tr>
+<tr><td><code>remains_C_mgrs.csv</code></td><td>14</td><td><code>MGRS</code></td><td>MGRS 10자리, 띄어쓰기 형식(<code>52S CH 80434 25905</code>)</td></tr>
+<tr><td><code>artifacts_A_mgrs8.csv</code></td><td>104</td><td><code>MGRS_8</code></td><td>MGRS <strong>8자리(10 m)</strong>, A지역 유품</td></tr>
+<tr><td><code>mgrs_field_notes_B_errors.csv</code></td><td>12</td><td><code>야장_MGRS</code></td><td>B지역 유해 야장 MGRS, <strong>오류 5건</strong> 포함</td></tr>
+</tbody></table>
+</div>
+<h3 id="toolsmgrs_qgis--mgrs-변환-도구교육용"><a class="header" href="#toolsmgrs_qgis--mgrs-변환-도구교육용"><code>tools/mgrs_qgis</code> — MGRS 변환 도구(교육용)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>종류</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>mgrs_point_to_mgrs.py</code></td><td>공간 처리 스크립트</td><td>점 레이어에 MGRS 필드 추가(정밀도 1 m~10 km, 띄어쓰기 선택)</td></tr>
+<tr><td><code>mgrs_mgrs_to_points.py</code></td><td>공간 처리 스크립트</td><td>MGRS 필드 → 점 레이어(결과 좌표계 선택, 격자 중심 선택, 오류 사유 필드 <code>MGRS_오류</code>)</td></tr>
+<tr><td><code>mgrs_expression_functions.py</code></td><td>표현식 함수</td><td><code>to_mgrs</code>, <code>geom_to_mgrs</code>, <code>mgrs_to_point</code>, <code>mgrs_check</code></td></tr>
+<tr><td><code>README_install.txt</code></td><td>안내</td><td>설치·배포 방법</td></tr>
+</tbody></table>
+</div>
+<p>순수 파이썬(외부 라이브러리 없음), WGS84 기준, 남위 80°~북위 84°. 공개 기준값(<code>32TKS7626020357</code> → 경도 6.09999238, 위도 46.19999307)과 일치하며, 무작위 40만 점 왕복 시험으로 검증했습니다.</p>
+<h3 id="02_digitizing--경계점"><a class="header" href="#02_digitizing--경계점"><code>02_digitizing</code> — 경계점</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>점 수</th><th>좌표 형식</th><th>필드</th></tr></thead><tbody>
+<tr><td><code>boundary_A_vertices_wgs84.csv</code></td><td>14</td><td>십진 경위도(소수 8자리)</td><td><code>지역</code>, <code>순번</code>, <code>점번호</code>, <code>경도</code>, <code>위도</code></td></tr>
+<tr><td><code>boundary_B_vertices_dms.csv</code></td><td>12</td><td>도분초 문자</td><td><code>지역</code>, <code>순번</code>, <code>점번호</code>, <code>위도_DMS</code>, <code>경도_DMS</code></td></tr>
+<tr><td><code>boundary_C_vertices_epsg5186.csv</code></td><td>11</td><td>EPSG:5186</td><td><code>지역</code>, <code>순번</code>, <code>점번호</code>, <code>X</code>, <code>Y</code></td></tr>
+<tr><td><code>boundary_Bext_vertices_epsg5186.csv</code></td><td>4</td><td>EPSG:5186</td><td>〃</td></tr>
+</tbody></table>
+</div>
+<p><code>순번</code>은 경계를 따라 <strong>반시계 방향</strong>으로 매겼습니다. 마지막 점 다음은 1번 점으로 닫힙니다.</p>
+<h3 id="03_georef--지오레퍼런싱"><a class="header" href="#03_georef--지오레퍼런싱"><code>03_georef</code> — 지오레퍼런싱</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>크기(픽셀)</th><th>지상 해상도</th><th>GCP</th></tr></thead><tbody>
+<tr><td><code>map1_operation_map_1951_fictional.jpg</code></td><td>약 2,290 × 2,000</td><td>약 1.5 m</td><td>500 m 격자 교차점(테두리 좌표)</td></tr>
+<tr><td><code>map2_field_sketch_A.jpg</code></td><td>약 2,550 × 2,260</td><td>약 0.18 m</td><td>BM-1~4 → <code>gcp_sketch_A_benchmarks.csv</code> (<code>기준점</code>, <code>X_5186</code>, <code>Y_5186</code>, <code>경도</code>, <code>위도</code>)</td></tr>
+<tr><td><code>map3_aerial_BC_fictional.jpg</code></td><td>약 2,520 × 2,700</td><td>약 0.5 m</td><td>T1~T5 → <code>gcp_aerial_BC_targets.csv</code> (<code>표지</code>, <code>X_5186</code>, <code>Y_5186</code>)</td></tr>
+</tbody></table>
+</div>
+<p>세 이미지 모두 회전·축척·기울어짐(전단)이 들어간 상태이며, <strong>1차 다항식(Affine)</strong> 변환으로 거의 완벽하게 복원됩니다.</p>
+<h3 id="04_attributes--속성-자료"><a class="header" href="#04_attributes--속성-자료"><code>04_attributes</code> — 속성 자료</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>형식</th><th>객체 수</th></tr></thead><tbody>
+<tr><td><code>artifacts_all.geojson</code></td><td>점</td><td>272</td></tr>
+<tr><td><code>remains_all.geojson</code></td><td>점</td><td>40</td></tr>
+<tr><td><code>artifact_codes.csv</code></td><td>표(도형 없음)</td><td>30</td></tr>
+<tr><td><code>artifacts_codeonly_epsg5186.csv</code></td><td>점(X, Y)</td><td>272 — 조인 연습용(<code>유품ID</code>, <code>X</code>, <code>Y</code>, <code>분류코드</code>, <code>수량</code>)</td></tr>
+</tbody></table>
+</div>
+<h3 id="05_processing--공간-처리"><a class="header" href="#05_processing--공간-처리"><code>05_processing</code> — 공간 처리</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>파일</th><th>형식</th><th>내용</th></tr></thead><tbody>
+<tr><td><code>excavation_areas.geojson</code></td><td>면 4개</td><td>A·B·C지역 + B지역 확장 (3장 결과의 정답 겸 6장 입력)</td></tr>
+<tr><td><code>grid20m_A.shp</code>, <code>grid20m_B.shp</code>, <code>grid20m_C.shp</code></td><td>면</td><td>20 m 조사격자 (<code>grid_id</code> 예: <code>A-I09</code> = I행 09열, <code>region</code>, <code>row</code>, <code>col</code>)</td></tr>
+</tbody></table>
+</div>
+<h2 id="a2-필드-정의"><a class="header" href="#a2-필드-정의">A.2 필드 정의</a></h2>
+<h3 id="유품-artifacts_allgeojson"><a class="header" href="#유품-artifacts_allgeojson">유품 (<code>artifacts_all.geojson</code>)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>필드</th><th>형식</th><th>설명</th><th>값 예시 / 범위</th></tr></thead><tbody>
+<tr><td>유품ID</td><td>문자</td><td>지역-연도-일련번호</td><td><code>A-2026-0001</code>, 구역외는 <code>X-2026-…</code></td></tr>
+<tr><td>지역</td><td>문자</td><td><strong>기록상</strong> 지역</td><td>A지역, B지역, C지역, 구역외</td></tr>
+<tr><td>발굴일자</td><td>날짜</td><td></td><td>2026-03-16 ~ 2026-06-25 (구역외는 3월 지표조사)</td></tr>
+<tr><td>분류코드</td><td>문자</td><td>코드표 참조</td><td>W01~W04, A01~A06, E01~E06, C01~C04, P01~P07, I01~I03</td></tr>
+<tr><td>대분류</td><td>문자</td><td></td><td>무기류, 탄약류, 개인장구, 피복류, 신변잡화, 신원유품</td></tr>
+<tr><td>소분류</td><td>문자</td><td></td><td>M1 소총, 탄피, 철모, 군화, 숟가락, 인식표 …</td></tr>
+<tr><td>재질</td><td>문자</td><td></td><td>금속, 황동, 알루미늄, 가죽/고무 …</td></tr>
+<tr><td>수량</td><td>정수</td><td>같은 지점에서 나온 개수</td><td>1~25</td></tr>
+<tr><td>보존상태</td><td>문자</td><td><strong>결측 6건</strong></td><td>양호, 보통, 불량, (NULL)</td></tr>
+<tr><td>깊이_cm</td><td>정수</td><td>지표로부터 깊이, <strong>결측 4건</strong></td><td>0~100 내외</td></tr>
+<tr><td>표고_m</td><td>실수</td><td>DEM에서 추출</td><td></td></tr>
+<tr><td>추정소속</td><td>문자</td><td></td><td>국군, 유엔군, 미상</td></tr>
+<tr><td>유해연관</td><td>문자</td><td>특정 유해와 함께 나왔는지</td><td>Y, N</td></tr>
+<tr><td>연관유해ID</td><td>문자</td><td>유해연관=Y일 때</td><td><code>R-A-005</code> 등</td></tr>
+<tr><td>위험물</td><td>문자</td><td>실탄·불발탄 의심</td><td>Y, N</td></tr>
+<tr><td>발굴팀</td><td>문자</td><td></td><td>발굴1팀, 발굴2팀, 발굴3팀, 지표조사반</td></tr>
+<tr><td>사진번호</td><td>문자</td><td></td><td><code>IMG_20260415_0001</code></td></tr>
+<tr><td>비고</td><td>문자</td><td></td><td>구역 경계 밖 수습, 작업중지 후 EOD 인계 완료 등</td></tr>
+</tbody></table>
+</div>
+<h3 id="유해-remains_allgeojson"><a class="header" href="#유해-remains_allgeojson">유해 (<code>remains_all.geojson</code>)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>필드</th><th>형식</th><th>설명</th><th>값</th></tr></thead><tbody>
+<tr><td>유해ID</td><td>문자</td><td>R-지역-일련번호</td><td><code>R-A-001</code> … <code>R-X-004</code></td></tr>
+<tr><td>지역</td><td>문자</td><td></td><td>A지역, B지역, C지역, 구역외</td></tr>
+<tr><td>발굴일자</td><td>날짜</td><td></td><td></td></tr>
+<tr><td>유해상태</td><td>문자</td><td></td><td>완전유해, 부분유해, 유골편</td></tr>
+<tr><td>매장형태</td><td>문자</td><td></td><td>개인호, 교통호, 단독매장, 집단매장, 지표노출</td></tr>
+<tr><td>깊이_cm</td><td>정수</td><td></td><td></td></tr>
+<tr><td>표고_m</td><td>실수</td><td></td><td></td></tr>
+<tr><td>추정소속</td><td>문자</td><td></td><td>국군 추정, 유엔군 추정, 미상</td></tr>
+<tr><td>시료채취</td><td>문자</td><td>유전자 시료 채취 여부</td><td>Y, N</td></tr>
+<tr><td>신원확인</td><td>문자</td><td></td><td>확인, 미확인</td></tr>
+<tr><td>동반유품수</td><td>정수</td><td>연관유해ID로 연결된 유품 수</td><td>0~8</td></tr>
+<tr><td>비고</td><td>문자</td><td></td><td></td></tr>
+</tbody></table>
+</div>
+<h3 id="분류코드표-artifact_codescsv"><a class="header" href="#분류코드표-artifact_codescsv">분류코드표 (<code>artifact_codes.csv</code>)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>코드</th><th>대분류</th><th>소분류</th><th>주재질</th><th>보존처리방법</th><th>위험물</th></tr></thead><tbody>
+<tr><td>W01</td><td>무기류</td><td>M1 소총</td><td>금속/목재</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>W02</td><td>무기류</td><td>칼빈 소총</td><td>금속/목재</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>W03</td><td>무기류</td><td>대검</td><td>금속</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>W04</td><td>무기류</td><td>소총 부품</td><td>금속</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>A01</td><td>탄약류</td><td>탄피</td><td>황동</td><td>세척·건조 후 개별 포장</td><td>N</td></tr>
+<tr><td>A02</td><td>탄약류</td><td>탄두</td><td>납/구리</td><td>세척·건조 후 개별 포장</td><td>N</td></tr>
+<tr><td>A03</td><td>탄약류</td><td>실탄</td><td>황동/납</td><td>EOD(폭발물처리반) 확인 후 보관</td><td><strong>Y</strong></td></tr>
+<tr><td>A04</td><td>탄약류</td><td>수류탄 파편</td><td>철</td><td>세척·건조 후 개별 포장</td><td>N</td></tr>
+<tr><td>A05</td><td>탄약류</td><td>박격포탄 파편</td><td>철</td><td>세척·건조 후 개별 포장</td><td>N</td></tr>
+<tr><td>A06</td><td>탄약류</td><td>불발탄 의심</td><td>철</td><td>즉시 작업중지·EOD 인계</td><td><strong>Y</strong></td></tr>
+<tr><td>E01</td><td>개인장구</td><td>철모</td><td>철</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>E02</td><td>개인장구</td><td>수통</td><td>알루미늄</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>E03</td><td>개인장구</td><td>반합</td><td>알루미늄</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>E04</td><td>개인장구</td><td>탄띠</td><td>천/금속</td><td>저온 건조 후 밀봉</td><td>N</td></tr>
+<tr><td>E05</td><td>개인장구</td><td>버클</td><td>금속</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>E06</td><td>개인장구</td><td>야전삽</td><td>철/목재</td><td>녹 제거 후 방청 처리</td><td>N</td></tr>
+<tr><td>C01</td><td>피복류</td><td>군화</td><td>가죽/고무</td><td>저온 건조 후 밀봉</td><td>N</td></tr>
+<tr><td>C02</td><td>피복류</td><td>전투복 단추</td><td>플라스틱/금속</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>C03</td><td>피복류</td><td>계급장</td><td>금속</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>C04</td><td>피복류</td><td>고무신</td><td>고무</td><td>저온 건조 후 밀봉</td><td>N</td></tr>
+<tr><td>P01</td><td>신변잡화</td><td>숟가락</td><td>금속</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>P02</td><td>신변잡화</td><td>만년필</td><td>플라스틱/금속</td><td>세척 금지·건조 보관</td><td>N</td></tr>
+<tr><td>P03</td><td>신변잡화</td><td>빗</td><td>플라스틱</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>P04</td><td>신변잡화</td><td>안경</td><td>금속/유리</td><td>세척 금지·건조 보관</td><td>N</td></tr>
+<tr><td>P05</td><td>신변잡화</td><td>손목시계</td><td>금속/유리</td><td>세척 금지·건조 보관</td><td>N</td></tr>
+<tr><td>P06</td><td>신변잡화</td><td>라이터</td><td>금속</td><td>세척 후 건조</td><td>N</td></tr>
+<tr><td>P07</td><td>신변잡화</td><td>동전</td><td>금속</td><td>세척 금지·건조 보관</td><td>N</td></tr>
+<tr><td>I01</td><td>신원유품</td><td>인식표</td><td>금속</td><td>세척 금지·즉시 신원확인 의뢰</td><td>N</td></tr>
+<tr><td>I02</td><td>신원유품</td><td>도장(인장)</td><td>목재/뿔</td><td>세척 금지·즉시 신원확인 의뢰</td><td>N</td></tr>
+<tr><td>I03</td><td>신원유품</td><td>이름 새김 유품</td><td>금속</td><td>세척 금지·즉시 신원확인 의뢰</td><td>N</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>코드표의 보존처리방법은 실습용 예시입니다. 실제 보존처리 기준은 소속 기관 지침을 따르십시오.</p>
+</blockquote>
+<h2 id="a3-자료에-일부러-넣어-둔-함정"><a class="header" href="#a3-자료에-일부러-넣어-둔-함정">A.3 자료에 일부러 넣어 둔 "함정"</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>함정</th><th>위치</th><th>배우는 내용</th><th>장</th></tr></thead><tbody>
+<tr><td>위도·경도 뒤바뀜, 평면좌표 오입력, 좌표 누락</td><td><code>coord_errors_A.csv</code></td><td>좌표 검증</td><td>2</td></tr>
+<tr><td>UTM-K 좌표</td><td><code>artifacts_all_epsg5179.csv</code></td><td>좌표계 지정 오류 시 약 756 km 이동</td><td>2</td></tr>
+<tr><td>도분초 0.01″ 반올림</td><td><code>boundary_B_vertices_dms.csv</code></td><td>기록 정밀도와 면적 오차</td><td>3</td></tr>
+<tr><td>1·2차 구역 중복</td><td>B지역 / B지역 확장</td><td>교차·차이·디졸브</td><td>6</td></tr>
+<tr><td>기록상 지역 ≠ 실제 위치</td><td>경계 밖 수습 유품(지역 필드는 A·B·C)</td><td>속성 질의 vs 공간 질의</td><td>5·6</td></tr>
+<tr><td>결측값(NULL)</td><td>유품 <code>보존상태</code> 6건, <code>깊이_cm</code> 4건</td><td><code>IS NULL</code>, CASE 처리</td><td>5</td></tr>
+<tr><td>완전유해인데 시료 미채취</td><td>유해 2건</td><td>자료 품질 점검 질의</td><td>5</td></tr>
+<tr><td>MGRS 8자리 기록</td><td><code>artifacts_A_mgrs8.csv</code></td><td>정밀도(10 m 격자), 최대 약 14 m 오차</td><td>2</td></tr>
+<tr><td>MGRS 야장 오기 5건</td><td><code>mgrs_field_notes_B_errors.csv</code></td><td>형식 검사 + 지도 확인</td><td>2</td></tr>
+</tbody></table>
+</div><div style="break-before: page; page-break-before: always;"></div><h1 id="부록-c-자주-하는-실수와-해결"><a class="header" href="#부록-c-자주-하는-실수와-해결">부록 C. 자주 하는 실수와 해결</a></h1>
+<h2 id="좌표위치-관련"><a class="header" href="#좌표위치-관련">좌표·위치 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>CSV를 불렀는데 점이 안 보임</td><td>X/Y 필드를 바꿔 지정, 또는 좌표계를 잘못 지정</td><td>레이어 오른쪽 단추 ▸ <strong>레이어로 확대</strong>로 어디 있는지 먼저 확인 → X=경도, Y=위도 / 좌표계 재지정</td></tr>
+<tr><td>점이 동쪽 바다(약 756 km)에 있음</td><td>UTM-K(5179) 좌표를 5186으로 지정</td><td><strong>레이어 좌표계 설정</strong>에서 5179로 수정</td></tr>
+<tr><td>점이 수백 m 어긋남</td><td>옛 좌표계(5174, 베셀)를 5186으로 지정</td><td>원자료의 측지계 확인 후 5174로 지정 → 5186으로 재투영</td></tr>
+<tr><td>일부 행만 안 불러와짐</td><td>좌표 칸이 비어 있음</td><td>메시지 표시줄·로그 확인, 원자료 보완</td></tr>
+<tr><td>거리·면적이 0.0000… 처럼 이상하게 작음</td><td>경위도(4326) 레이어에서 <code>area($geometry)</code> 사용</td><td>5186으로 재투영 후 계산, 또는 <code>$area</code> 사용</td></tr>
+<tr><td>버퍼가 지구를 덮음</td><td>경위도 레이어에 미터 거리로 버퍼</td><td>5186 레이어로 처리</td></tr>
+</tbody></table>
+</div>
+<h2 id="mgrs군사좌표-관련"><a class="header" href="#mgrs군사좌표-관련">MGRS(군사좌표) 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>툴박스에 *MGRS 변환(교육용)*이 없음</td><td>스크립트를 추가하지 않음</td><td>툴박스 파이썬 아이콘 ▸ <strong>툴박스에 스크립트 추가</strong>로 <code>.py</code> 2개 추가</td></tr>
+<tr><td>필드 계산기에 <code>to_mgrs</code> 함수가 없음</td><td>함수 편집기에서 저장하지 않음</td><td>함수 편집기에 붙여넣고 <strong>저장 및 불러오기 함수</strong></td></tr>
+<tr><td>MGRS가 모두 NULL</td><td>입력 레이어 도형이 비어 있음, 또는 좌표계가 잘못 지정됨</td><td>2.3~2.8의 좌표계부터 확인</td></tr>
+<tr><td>변환한 점이 약 100 km 떨어짐</td><td>100 km 격자 문자(예: CH↔CG) 오기</td><td>원 야장 재확인 — 형식 검사로는 안 잡힘</td></tr>
+<tr><td>변환한 점이 수 m~14 m 어긋남</td><td>8자리(10 m) 이하 정밀도, 남서 모서리 기준</td><td>10자리로 기록, 또는 <em>격자 중심 사용</em></td></tr>
+<tr><td><code>MGRS_오류</code>에 "I, O 문자"</td><td>숫자 0·1을 영문 O·I로 입력</td><td>숫자로 고침</td></tr>
+<tr><td><code>MGRS_오류</code>에 "위도대 … 맞지 않음"</td><td>위도대 문자(S/T) 오기</td><td>한국 남쪽(북위 32~40°)은 S, 그 위는 T</td></tr>
+</tbody></table>
+</div>
+<h2 id="한글파일-관련"><a class="header" href="#한글파일-관련">한글·파일 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>속성 한글이 <code>ÇÑ±Û</code>처럼 깨짐</td><td>인코딩 불일치</td><td>불러오기 창 <strong>인코딩 UTF-8</strong>(옛 자료는 EUC-KR/CP949) / SHP는 <code>.cpg</code> 파일 확인</td></tr>
+<tr><td>엑셀에서 CSV 열면 한글 깨짐</td><td>엑셀이 UTF-8을 자동 인식 못 함</td><td>엑셀 <strong>데이터 ▸ 텍스트/CSV에서</strong> ▸ 파일 원본 <em>65001: 유니코드(UTF-8)</em></td></tr>
+<tr><td>처리 도구가 "파일을 열 수 없음"</td><td>경로에 한글·공백</td><td><code>C:\QGIS_EDU\work</code> 같은 영문 경로 사용</td></tr>
+<tr><td>프로젝트를 열었더니 레이어에 ! 표시</td><td>자료 폴더를 옮김</td><td><strong>레이어 경로 오류</strong> 창에서 <em>자동 찾기</em> 또는 새 경로 지정</td></tr>
+<tr><td>SHP 필드 이름이 잘림</td><td>Shapefile 필드명 10바이트 제한(한글 3글자)</td><td>GeoPackage 사용</td></tr>
+</tbody></table>
+</div>
+<h2 id="편집-관련"><a class="header" href="#편집-관련">편집 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>점·폴리곤 추가 단추가 회색</td><td>편집 모드가 꺼짐, 또는 다른 레이어가 선택됨</td><td>레이어 패널에서 해당 레이어 선택 → 연필 단추</td></tr>
+<tr><td>GeoJSON·CSV가 편집되지 않음</td><td>CSV는 읽기 전용, GeoJSON은 편집 불편</td><td>GeoPackage로 내보낸 뒤 편집</td></tr>
+<tr><td>저장했는데 그린 것이 사라짐</td><td>프로젝트만 저장하고 <strong>편집 저장</strong>은 안 함</td><td>편집 중 레이어 ▸ 편집 저장(디스크 단추)</td></tr>
+<tr><td>스냅이 안 됨</td><td>스냅 꺼짐, 대상 레이어 미지정, 허용 오차 너무 작음</td><td>스냅 도구모음 확인, 12픽셀 정도로</td></tr>
+<tr><td>폴리곤이 꼬여서(나비넥타이) 면적이 이상함</td><td>꼭짓점 순서가 뒤섞임</td><td>점을 경로로 도구의 <em>순서 표현식</em> 확인, 툴박스 <code>Check validity</code>(유효성 검사)</td></tr>
+<tr><td>필드 계산기로 전체 값이 바뀜</td><td><em>선택된 객체만 업데이트</em> 미체크</td><td>저장 전이면 <kbd>Ctrl</kbd>+<kbd>Z</kbd></td></tr>
+</tbody></table>
+</div>
+<h2 id="질의처리-관련"><a class="header" href="#질의처리-관련">질의·처리 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>식 결과가 0건</td><td>문자 값에 큰따옴표 사용, 공백·오타</td><td><code>"필드"</code> = <code>'값'</code>, 식 창의 <em>전체 고유값</em>으로 정확한 값 확인</td></tr>
+<tr><td>날짜 비교가 이상함</td><td>날짜가 문자로 저장됨</td><td><code>to_date("발굴일자")</code> 로 변환 후 비교</td></tr>
+<tr><td>숫자 비교가 이상함(9 &gt; 10)</td><td>숫자가 문자로 저장됨</td><td><code>to_int("필드")</code> / <code>to_real("필드")</code> 또는 필드 유형 변경</td></tr>
+<tr><td>잘라내기 결과가 비어 있음</td><td>두 레이어 좌표계가 다르고 한쪽이 잘못 지정됨</td><td>두 레이어 모두 속성 ▸ 정보에서 EPSG 확인</td></tr>
+<tr><td>디졸브 후 폴리곤이 하나만 남음</td><td>디졸브 필드 미지정</td><td>디졸브 필드(예: <code>고지명</code>) 지정</td></tr>
+<tr><td>조인 필드가 모두 NULL</td><td>조인 필드 값의 형식·공백 차이(예: <code>A01</code> vs <code>A01 </code>)</td><td>양쪽 값을 <code>trim()</code>으로 정리</td></tr>
+</tbody></table>
+</div>
+<h2 id="지오레퍼런싱-관련"><a class="header" href="#지오레퍼런싱-관련">지오레퍼런싱 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>결과 이미지가 엉뚱한 곳에</td><td>GCP 좌표 X·Y를 바꿔 입력, 또는 좌표계 다르게 선택</td><td>GCP 표에서 값 확인, 지도 좌표 입력 창의 좌표계 확인</td></tr>
+<tr><td>한 점만 잔차가 매우 큼</td><td>그 점 좌표 오입력·잘못 찍음</td><td>해당 GCP 수정 또는 체크 해제</td></tr>
+<tr><td>이미지 가장자리가 심하게 휨</td><td>2·3차 다항식, GCP가 가운데만 몰림</td><td>1차 다항식 사용, GCP를 네 귀퉁이까지 고르게</td></tr>
+<tr><td>바깥 검은 테두리가 보임</td><td>투명도 설정 안 함</td><td>변환 설정 ☑ <em>투명도에 0 사용</em> 또는 레이어 속성 ▸ 투명도 ▸ <em>값 없음</em> 0</td></tr>
+</tbody></table>
+</div>
+<h2 id="인쇄조판-관련"><a class="header" href="#인쇄조판-관련">인쇄조판 관련</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody>
+<tr><td>본 창에서 레이어를 껐더니 도면도 바뀜</td><td>지도 항목 레이어 잠금 안 함</td><td>지도 항목 ☑ 레이어 잠금</td></tr>
+<tr><td>범례에 필요 없는 레이어가 가득</td><td>자동 업데이트 켜짐</td><td>자동 업데이트 해제 후 항목 정리</td></tr>
+<tr><td>출력물 축척이 다름</td><td>프린터 <em>페이지에 맞춤</em></td><td>실제 크기(100%) 인쇄</td></tr>
+<tr><td>아틀라스 페이지가 모두 같은 지도</td><td>지도 항목 <em>아틀라스로 제어</em> 미체크</td><td>지도 항목 속성에서 체크</td></tr>
+</tbody></table>
+</div><div style="break-before: page; page-break-before: always;"></div><h1 id="부록-d-표현식단축키-모음"><a class="header" href="#부록-d-표현식단축키-모음">부록 D. 표현식·단축키 모음</a></h1>
+<h2 id="d1-자주-쓰는-표현식"><a class="header" href="#d1-자주-쓰는-표현식">D.1 자주 쓰는 표현식</a></h2>
+<h3 id="도형좌표"><a class="header" href="#도형좌표">도형·좌표</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>X·Y 좌표</td><td><code>x($geometry)</code>, <code>y($geometry)</code></td></tr>
+<tr><td>다른 좌표계 좌표</td><td><code>x(transform($geometry, 'EPSG:5186', 'EPSG:4326'))</code></td></tr>
+<tr><td>평면 면적·둘레·길이</td><td><code>area($geometry)</code>, <code>perimeter($geometry)</code>, <code>length($geometry)</code></td></tr>
+<tr><td>타원체 면적·길이</td><td><code>$area</code>, <code>$length</code></td></tr>
+<tr><td>면적(평)</td><td><code>area($geometry) / 3.3058</code></td></tr>
+<tr><td>면적(ha)</td><td><code>area($geometry) / 10000</code></td></tr>
+<tr><td>중심점 좌표</td><td><code>x(centroid($geometry))</code></td></tr>
+<tr><td>도분초 → 십진수</td><td><code>"도" + "분"/60 + "초"/3600</code></td></tr>
+<tr><td>십진수 → 도분초 문자</td><td><code>to_dms("위도", 'y', 2)</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="mgrs교육용-함수--210-설치-필요"><a class="header" href="#mgrs교육용-함수--210-설치-필요">MGRS(교육용 함수 — 2.10 설치 필요)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>경위도 → MGRS(1 m)</td><td><code>to_mgrs("경도", "위도", 5)</code></td></tr>
+<tr><td>점 도형 → MGRS(10 m)</td><td><code>geom_to_mgrs($geometry, @layer_crs, 4)</code></td></tr>
+<tr><td>MGRS → 평면 X·Y</td><td><code>x(mgrs_to_point("MGRS", 'EPSG:5186'))</code>, <code>y(…)</code></td></tr>
+<tr><td>MGRS 형식 검사</td><td><code>mgrs_check("야장_MGRS")</code> (정상이면 NULL)</td></tr>
+<tr><td>다른 레이어의 같은 ID와 거리</td><td><code>distance($geometry, geometry(get_feature('remains_C', '유해ID', "유해ID")))</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="조건문자"><a class="header" href="#조건문자">조건·문자</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>같다 / 다르다</td><td><code>"대분류" = '탄약류'</code>, <code>"대분류" &lt;&gt; '탄약류'</code></td></tr>
+<tr><td>여러 값 중 하나</td><td><code>"분류코드" IN ('A03','A06')</code></td></tr>
+<tr><td>포함</td><td><code>"소분류" LIKE '%소총%'</code> (대소문자 무시: <code>ILIKE</code>)</td></tr>
+<tr><td>빈 값</td><td><code>"보존상태" IS NULL</code></td></tr>
+<tr><td>범위</td><td><code>"깊이_cm" BETWEEN 30 AND 60</code></td></tr>
+<tr><td>조건별 값</td><td><code>CASE WHEN "깊이_cm" &lt; 30 THEN '표토층' WHEN "깊이_cm" &lt; 60 THEN '중간층' ELSE '심토층' END</code></td></tr>
+<tr><td>빈 값을 다른 값으로</td><td><code>coalesce("보존상태", '미기록')</code></td></tr>
+<tr><td>문자 잇기</td><td><code>"유해ID" || ' (' || "유해상태" || ')'</code></td></tr>
+<tr><td>앞 n글자</td><td><code>left("유품ID", 1)</code></td></tr>
+<tr><td>일련번호</td><td><code>@row_number</code>, <code>lpad(@row_number, 4, '0')</code> → 0001</td></tr>
+</tbody></table>
+</div>
+<h3 id="날짜"><a class="header" href="#날짜">날짜</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>문자 → 날짜</td><td><code>to_date("발굴일자")</code></td></tr>
+<tr><td>기간</td><td><code>to_date("발굴일자") &gt;= to_date('2026-05-01')</code></td></tr>
+<tr><td>월·요일</td><td><code>month(to_date("발굴일자"))</code>, <code>format_date(to_date("발굴일자"), 'yyyy년 MM월 dd일')</code></td></tr>
+<tr><td>오늘</td><td><code>now()</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="집계다른-레이어-참조"><a class="header" href="#집계다른-레이어-참조">집계·다른 레이어 참조</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>레이어 전체 합계</td><td><code>sum("수량")</code></td></tr>
+<tr><td>그룹별 합계</td><td><code>sum("수량", group_by := "대분류")</code></td></tr>
+<tr><td>다른 레이어 집계</td><td><code>aggregate('artifacts', 'count', "유품ID", filter := "연관유해ID" = attribute(@parent, '유해ID'))</code></td></tr>
+<tr><td>폴리곤 안 점 개수</td><td><code>aggregate('artifacts', 'count', "유품ID", filter := within($geometry, geometry(@parent)))</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="인쇄조판아틀라스"><a class="header" href="#인쇄조판아틀라스">인쇄조판·아틀라스</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>현재 아틀라스 객체 속성</td><td><code>[% "지역명" %]</code></td></tr>
+<tr><td>현재 아틀라스 객체 면적</td><td><code>[% format_number(area(@atlas_geometry), 1) %]</code></td></tr>
+<tr><td>페이지 번호</td><td><code>[% @atlas_featurenumber %] / [% @atlas_totalfeatures %]</code></td></tr>
+<tr><td>현재 객체만 강조(심볼 규칙)</td><td><code>@atlas_featureid = $id</code></td></tr>
+<tr><td>오늘 날짜</td><td><code>[% format_date(now(), 'yyyy-MM-dd') %]</code></td></tr>
+</tbody></table>
+</div>
+<h2 id="d2-단축키"><a class="header" href="#d2-단축키">D.2 단축키</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>기능</th><th>단축키</th></tr></thead><tbody>
+<tr><td>새 프로젝트 / 열기 / 저장</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
+<tr><td>벡터 / 래스터 / 구분자 텍스트 레이어 추가</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> / <kbd>R</kbd> / <kbd>T</kbd></td></tr>
+<tr><td>속성 테이블</td><td><kbd>F6</kbd></td></tr>
+<tr><td>식으로 객체 선택</td><td><kbd>Ctrl</kbd>+<kbd>F3</kbd></td></tr>
+<tr><td>공간 처리 툴박스</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td></tr>
+<tr><td>새 인쇄 조판</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td></tr>
+<tr><td>되돌리기 / 다시 실행</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+<tr><td>선택 객체 삭제(편집 중)</td><td><kbd>Delete</kbd></td></tr>
+<tr><td>그리던 마지막 꼭짓점 취소 / 그리기 취소</td><td><kbd>Backspace</kbd> / <kbd>Esc</kbd></td></tr>
+<tr><td>지도 이동</td><td><kbd>Space</kbd> 누른 채 마우스 이동, 또는 휠 누른 채 끌기</td></tr>
+<tr><td>레이어 이름 바꾸기</td><td><kbd>F2</kbd></td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>단축키는 <strong>설정 ▸ 키보드 단축키</strong>에서 확인·변경할 수 있습니다. 버전에 따라 일부 다를 수 있습니다.</p>
+</blockquote>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="부록-f-평가-문항"><a class="header" href="#부록-f-평가-문항">부록 F. 평가 문항</a></h1>
+<p>교육 전·후 이해도 확인용 객관식 18문항입니다. 정답과 해설은 맨 아래에 있습니다.</p>
+<h3 id="1-좌표값-x-25378426-y-62070705는-어떤-좌표계일-가능성이-가장-높은가"><a class="header" href="#1-좌표값-x-25378426-y-62070705는-어떤-좌표계일-가능성이-가장-높은가">1. 좌표값 <code>X 253784.26, Y 620707.05</code>는 어떤 좌표계일 가능성이 가장 높은가?</a></h3>
+<p>① EPSG:4326 ② EPSG:5186 ③ EPSG:5179 ④ EPSG:3857</p>
+<h3 id="2-경위도-csv를-불러올-때-올바른-설정은"><a class="header" href="#2-경위도-csv를-불러올-때-올바른-설정은">2. 경위도 CSV를 불러올 때 올바른 설정은?</a></h3>
+<p>① X=위도, Y=경도 ② X=경도, Y=위도 ③ 순서는 상관없다 ④ 둘 다 X에 넣는다</p>
+<h3 id="3-381030를-십진수로-바꾸면"><a class="header" href="#3-381030를-십진수로-바꾸면">3. 38°10′30″를 십진수로 바꾸면?</a></h3>
+<p>① 38.1030 ② 38.1750 ③ 38.1083 ④ 38.5000</p>
+<h3 id="4-레이어-좌표계-설정에-대한-설명으로-옳은-것은"><a class="header" href="#4-레이어-좌표계-설정에-대한-설명으로-옳은-것은">4. "레이어 좌표계 설정"에 대한 설명으로 옳은 것은?</a></h3>
+<p>① 좌표값을 새 좌표계로 계산해 바꾼다 ② 좌표값은 그대로 두고 어떤 좌표계인지 정보만 바꾼다 ③ 프로젝트 좌표계를 바꾼다 ④ 파일을 새로 저장한다</p>
+<h3 id="5-면적을-m²-단위로-바로-계산하기에-알맞은-레이어-좌표계는"><a class="header" href="#5-면적을-m²-단위로-바로-계산하기에-알맞은-레이어-좌표계는">5. 면적을 m² 단위로 바로 계산하기에 알맞은 레이어 좌표계는?</a></h3>
+<p>① EPSG:4326 ② EPSG:5186 ③ 어떤 것이든 같다 ④ GPX 기본 좌표계</p>
+<h3 id="6-경계-꼭짓점-csv로-폴리곤을-만드는-순서로-옳은-것은"><a class="header" href="#6-경계-꼭짓점-csv로-폴리곤을-만드는-순서로-옳은-것은">6. 경계 꼭짓점 CSV로 폴리곤을 만드는 순서로 옳은 것은?</a></h3>
+<p>① 선을 폴리곤으로 → 점을 경로로 ② 점을 경로로(닫힌 경로) → 선을 폴리곤으로 ③ 버퍼 → 디졸브 ④ 병합 → 잘라내기</p>
+<h3 id="7-1차-다항식affine-변환에-필요한-최소-gcp-수는"><a class="header" href="#7-1차-다항식affine-변환에-필요한-최소-gcp-수는">7. 1차 다항식(Affine) 변환에 필요한 최소 GCP 수는?</a></h3>
+<p>① 2 ② 3 ③ 6 ④ 10</p>
+<h3 id="8-지오레퍼런싱에서-gcp를-최소-개수보다-더-찍는-주된-이유는"><a class="header" href="#8-지오레퍼런싱에서-gcp를-최소-개수보다-더-찍는-주된-이유는">8. 지오레퍼런싱에서 GCP를 최소 개수보다 더 찍는 주된 이유는?</a></h3>
+<p>① 파일 크기를 줄이려고 ② 잔차를 계산해 잘못 찍은 점을 찾으려고 ③ 색을 보정하려고 ④ 좌표계를 자동으로 알아내려고</p>
+<h3 id="9-탄약류-중-a지역-유품만-고르는-식으로-옳은-것은"><a class="header" href="#9-탄약류-중-a지역-유품만-고르는-식으로-옳은-것은">9. 탄약류 중 A지역 유품만 고르는 식으로 옳은 것은?</a></h3>
+<p>① <code>"대분류" = "탄약류" AND "지역" = "A지역"</code>
+② <code>'대분류' = '탄약류' AND '지역' = 'A지역'</code>
+③ <code>"대분류" = '탄약류' AND "지역" = 'A지역'</code>
+④ <code>대분류 == 탄약류 &amp; 지역 == A지역</code></p>
+<h3 id="10-보존상태가-기록되지-않은-유품을-찾는-식은"><a class="header" href="#10-보존상태가-기록되지-않은-유품을-찾는-식은">10. 보존상태가 기록되지 않은 유품을 찾는 식은?</a></h3>
+<p>① <code>"보존상태" = NULL</code> ② <code>"보존상태" IS NULL</code> ③ <code>"보존상태" = ''NULL''</code> ④ <code>NULL("보존상태")</code></p>
+<h3 id="11-발굴지역-폴리곤-바깥의-유품만-새-레이어로-만드는-도구는"><a class="header" href="#11-발굴지역-폴리곤-바깥의-유품만-새-레이어로-만드는-도구는">11. 발굴지역 폴리곤 <strong>바깥</strong>의 유품만 새 레이어로 만드는 도구는?</a></h3>
+<p>① 잘라내기(Clip) ② 교차(Intersection) ③ 차이(Difference) ④ 디졸브(Dissolve)</p>
+<h3 id="12-b지역1차과-b지역-확장2차이-겹치는-면적을-구하는-도구는"><a class="header" href="#12-b지역1차과-b지역-확장2차이-겹치는-면적을-구하는-도구는">12. B지역(1차)과 B지역 확장(2차)이 겹치는 면적을 구하는 도구는?</a></h3>
+<p>① 병합 ② 교차 ③ 버퍼 ④ 폴리곤 내 점 개수</p>
+<h3 id="13-대분류글자-값별로-색을-다르게-표현하는-심볼-유형은"><a class="header" href="#13-대분류글자-값별로-색을-다르게-표현하는-심볼-유형은">13. 대분류(글자 값)별로 색을 다르게 표현하는 심볼 유형은?</a></h3>
+<p>① 단일 심볼 ② 분류(Categorized) ③ 단계 구분(Graduated) ④ 열지도</p>
+<h3 id="14-인쇄-조판에서-본-지도-화면의-레이어를-꺼도-도면이-바뀌지-않게-하려면"><a class="header" href="#14-인쇄-조판에서-본-지도-화면의-레이어를-꺼도-도면이-바뀌지-않게-하려면">14. 인쇄 조판에서 본 지도 화면의 레이어를 꺼도 도면이 바뀌지 않게 하려면?</a></h3>
+<p>① 범례 자동 업데이트 해제 ② 지도 항목의 레이어 잠금 ③ 아틀라스 생성 ④ 프로젝트 저장</p>
+<h3 id="15-아틀라스-기능의-쓰임으로-알맞은-것은"><a class="header" href="#15-아틀라스-기능의-쓰임으로-알맞은-것은">15. 아틀라스 기능의 쓰임으로 알맞은 것은?</a></h3>
+<p>① 좌표계 변환 ② 커버리지 레이어의 객체마다 같은 양식의 도면을 자동 생성 ③ 래스터 지오레퍼런싱 ④ 속성 조인</p>
+<h3 id="16-mgrs-52s-ch-78606-27243에서-52가-뜻하는-것은"><a class="header" href="#16-mgrs-52s-ch-78606-27243에서-52가-뜻하는-것은">16. MGRS <code>52S CH 78606 27243</code>에서 <code>52</code>가 뜻하는 것은?</a></h3>
+<p>① 위도대 ② UTM 구역(경도 6° 띠) ③ 100 km 격자 ④ 표고</p>
+<h3 id="17-8자리-mgrs52sch-7860-2724로-기록한-위치의-정밀도는"><a class="header" href="#17-8자리-mgrs52sch-7860-2724로-기록한-위치의-정밀도는">17. 8자리 MGRS(<code>52SCH 7860 2724</code>)로 기록한 위치의 정밀도는?</a></h3>
+<p>① 1 m ② 10 m ③ 100 m ④ 1 km</p>
+<h3 id="18-야장에-52scho979626618이라고-적혀-있다-가장-가능성-높은-오류는"><a class="header" href="#18-야장에-52scho979626618이라고-적혀-있다-가장-가능성-높은-오류는">18. 야장에 <code>52SCHO979626618</code>이라고 적혀 있다. 가장 가능성 높은 오류는?</a></h3>
+<p>① 위도대 오기 ② 숫자 0을 영문 O로 적음 ③ 구역 번호 오기 ④ 오류 없음</p>
+<hr />
+<h2 id="정답과-해설"><a class="header" href="#정답과-해설">정답과 해설</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody>
+<tr><td>1</td><td>②</td><td>X 약 25만, Y 약 62만 → 중부원점(5186). UTM-K는 X 약 100만, Y 약 200만</td></tr>
+<tr><td>2</td><td>②</td><td>X(가로)=경도, Y(세로)=위도</td></tr>
+<tr><td>3</td><td>②</td><td>38 + 10/60 + 30/3600 = 38.1750</td></tr>
+<tr><td>4</td><td>②</td><td>숫자를 바꾸는 것은 재투영(내보내기)</td></tr>
+<tr><td>5</td><td>②</td><td>경위도는 단위가 '도'</td></tr>
+<tr><td>6</td><td>②</td><td>순번 순서로 점을 이어 닫은 뒤 면으로</td></tr>
+<tr><td>7</td><td>②</td><td>헬머트 2, 1차 3, 2차 6, 3차 10</td></tr>
+<tr><td>8</td><td>②</td><td>남는 점이 있어야 잔차로 검증 가능</td></tr>
+<tr><td>9</td><td>③</td><td>필드는 큰따옴표, 값은 작은따옴표</td></tr>
+<tr><td>10</td><td>②</td><td>NULL은 <code>=</code>로 비교하지 않음</td></tr>
+<tr><td>11</td><td>③</td><td>잘라내기는 안쪽, 차이는 바깥</td></tr>
+<tr><td>12</td><td>②</td><td>교차는 겹친 부분만</td></tr>
+<tr><td>13</td><td>②</td><td>숫자 크기는 단계 구분</td></tr>
+<tr><td>14</td><td>②</td><td>스타일 잠금도 함께 쓰면 좋음</td></tr>
+<tr><td>15</td><td>②</td><td>발굴지역별 결과도 일괄 출력</td></tr>
+<tr><td>16</td><td>②</td><td>52 = UTM 구역, S = 위도대, CH = 100 km 격자</td></tr>
+<tr><td>17</td><td>②</td><td>숫자 절반(4자리)이 10 m 단위. 버림이므로 최대 약 14 m 차이</td></tr>
+<tr><td>18</td><td>②</td><td>MGRS 문자에는 I·O가 없음</td></tr>
+</tbody></table>
+</div>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

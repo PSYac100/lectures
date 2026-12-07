@@ -1,0 +1,287 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>D. 평가 문항 - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="부록-f-평가-문항"><a class="header" href="#부록-f-평가-문항">부록 F. 평가 문항</a></h1>
+<p>교육 전·후 이해도 확인용 객관식 18문항입니다. 정답과 해설은 맨 아래에 있습니다.</p>
+<h3 id="1-좌표값-x-25378426-y-62070705는-어떤-좌표계일-가능성이-가장-높은가"><a class="header" href="#1-좌표값-x-25378426-y-62070705는-어떤-좌표계일-가능성이-가장-높은가">1. 좌표값 <code>X 253784.26, Y 620707.05</code>는 어떤 좌표계일 가능성이 가장 높은가?</a></h3>
+<p>① EPSG:4326 ② EPSG:5186 ③ EPSG:5179 ④ EPSG:3857</p>
+<h3 id="2-경위도-csv를-불러올-때-올바른-설정은"><a class="header" href="#2-경위도-csv를-불러올-때-올바른-설정은">2. 경위도 CSV를 불러올 때 올바른 설정은?</a></h3>
+<p>① X=위도, Y=경도 ② X=경도, Y=위도 ③ 순서는 상관없다 ④ 둘 다 X에 넣는다</p>
+<h3 id="3-381030를-십진수로-바꾸면"><a class="header" href="#3-381030를-십진수로-바꾸면">3. 38°10′30″를 십진수로 바꾸면?</a></h3>
+<p>① 38.1030 ② 38.1750 ③ 38.1083 ④ 38.5000</p>
+<h3 id="4-레이어-좌표계-설정에-대한-설명으로-옳은-것은"><a class="header" href="#4-레이어-좌표계-설정에-대한-설명으로-옳은-것은">4. "레이어 좌표계 설정"에 대한 설명으로 옳은 것은?</a></h3>
+<p>① 좌표값을 새 좌표계로 계산해 바꾼다 ② 좌표값은 그대로 두고 어떤 좌표계인지 정보만 바꾼다 ③ 프로젝트 좌표계를 바꾼다 ④ 파일을 새로 저장한다</p>
+<h3 id="5-면적을-m²-단위로-바로-계산하기에-알맞은-레이어-좌표계는"><a class="header" href="#5-면적을-m²-단위로-바로-계산하기에-알맞은-레이어-좌표계는">5. 면적을 m² 단위로 바로 계산하기에 알맞은 레이어 좌표계는?</a></h3>
+<p>① EPSG:4326 ② EPSG:5186 ③ 어떤 것이든 같다 ④ GPX 기본 좌표계</p>
+<h3 id="6-경계-꼭짓점-csv로-폴리곤을-만드는-순서로-옳은-것은"><a class="header" href="#6-경계-꼭짓점-csv로-폴리곤을-만드는-순서로-옳은-것은">6. 경계 꼭짓점 CSV로 폴리곤을 만드는 순서로 옳은 것은?</a></h3>
+<p>① 선을 폴리곤으로 → 점을 경로로 ② 점을 경로로(닫힌 경로) → 선을 폴리곤으로 ③ 버퍼 → 디졸브 ④ 병합 → 잘라내기</p>
+<h3 id="7-1차-다항식affine-변환에-필요한-최소-gcp-수는"><a class="header" href="#7-1차-다항식affine-변환에-필요한-최소-gcp-수는">7. 1차 다항식(Affine) 변환에 필요한 최소 GCP 수는?</a></h3>
+<p>① 2 ② 3 ③ 6 ④ 10</p>
+<h3 id="8-지오레퍼런싱에서-gcp를-최소-개수보다-더-찍는-주된-이유는"><a class="header" href="#8-지오레퍼런싱에서-gcp를-최소-개수보다-더-찍는-주된-이유는">8. 지오레퍼런싱에서 GCP를 최소 개수보다 더 찍는 주된 이유는?</a></h3>
+<p>① 파일 크기를 줄이려고 ② 잔차를 계산해 잘못 찍은 점을 찾으려고 ③ 색을 보정하려고 ④ 좌표계를 자동으로 알아내려고</p>
+<h3 id="9-탄약류-중-a지역-유품만-고르는-식으로-옳은-것은"><a class="header" href="#9-탄약류-중-a지역-유품만-고르는-식으로-옳은-것은">9. 탄약류 중 A지역 유품만 고르는 식으로 옳은 것은?</a></h3>
+<p>① <code>"대분류" = "탄약류" AND "지역" = "A지역"</code>
+② <code>'대분류' = '탄약류' AND '지역' = 'A지역'</code>
+③ <code>"대분류" = '탄약류' AND "지역" = 'A지역'</code>
+④ <code>대분류 == 탄약류 &amp; 지역 == A지역</code></p>
+<h3 id="10-보존상태가-기록되지-않은-유품을-찾는-식은"><a class="header" href="#10-보존상태가-기록되지-않은-유품을-찾는-식은">10. 보존상태가 기록되지 않은 유품을 찾는 식은?</a></h3>
+<p>① <code>"보존상태" = NULL</code> ② <code>"보존상태" IS NULL</code> ③ <code>"보존상태" = ''NULL''</code> ④ <code>NULL("보존상태")</code></p>
+<h3 id="11-발굴지역-폴리곤-바깥의-유품만-새-레이어로-만드는-도구는"><a class="header" href="#11-발굴지역-폴리곤-바깥의-유품만-새-레이어로-만드는-도구는">11. 발굴지역 폴리곤 <strong>바깥</strong>의 유품만 새 레이어로 만드는 도구는?</a></h3>
+<p>① 잘라내기(Clip) ② 교차(Intersection) ③ 차이(Difference) ④ 디졸브(Dissolve)</p>
+<h3 id="12-b지역1차과-b지역-확장2차이-겹치는-면적을-구하는-도구는"><a class="header" href="#12-b지역1차과-b지역-확장2차이-겹치는-면적을-구하는-도구는">12. B지역(1차)과 B지역 확장(2차)이 겹치는 면적을 구하는 도구는?</a></h3>
+<p>① 병합 ② 교차 ③ 버퍼 ④ 폴리곤 내 점 개수</p>
+<h3 id="13-대분류글자-값별로-색을-다르게-표현하는-심볼-유형은"><a class="header" href="#13-대분류글자-값별로-색을-다르게-표현하는-심볼-유형은">13. 대분류(글자 값)별로 색을 다르게 표현하는 심볼 유형은?</a></h3>
+<p>① 단일 심볼 ② 분류(Categorized) ③ 단계 구분(Graduated) ④ 열지도</p>
+<h3 id="14-인쇄-조판에서-본-지도-화면의-레이어를-꺼도-도면이-바뀌지-않게-하려면"><a class="header" href="#14-인쇄-조판에서-본-지도-화면의-레이어를-꺼도-도면이-바뀌지-않게-하려면">14. 인쇄 조판에서 본 지도 화면의 레이어를 꺼도 도면이 바뀌지 않게 하려면?</a></h3>
+<p>① 범례 자동 업데이트 해제 ② 지도 항목의 레이어 잠금 ③ 아틀라스 생성 ④ 프로젝트 저장</p>
+<h3 id="15-아틀라스-기능의-쓰임으로-알맞은-것은"><a class="header" href="#15-아틀라스-기능의-쓰임으로-알맞은-것은">15. 아틀라스 기능의 쓰임으로 알맞은 것은?</a></h3>
+<p>① 좌표계 변환 ② 커버리지 레이어의 객체마다 같은 양식의 도면을 자동 생성 ③ 래스터 지오레퍼런싱 ④ 속성 조인</p>
+<h3 id="16-mgrs-52s-ch-78606-27243에서-52가-뜻하는-것은"><a class="header" href="#16-mgrs-52s-ch-78606-27243에서-52가-뜻하는-것은">16. MGRS <code>52S CH 78606 27243</code>에서 <code>52</code>가 뜻하는 것은?</a></h3>
+<p>① 위도대 ② UTM 구역(경도 6° 띠) ③ 100 km 격자 ④ 표고</p>
+<h3 id="17-8자리-mgrs52sch-7860-2724로-기록한-위치의-정밀도는"><a class="header" href="#17-8자리-mgrs52sch-7860-2724로-기록한-위치의-정밀도는">17. 8자리 MGRS(<code>52SCH 7860 2724</code>)로 기록한 위치의 정밀도는?</a></h3>
+<p>① 1 m ② 10 m ③ 100 m ④ 1 km</p>
+<h3 id="18-야장에-52scho979626618이라고-적혀-있다-가장-가능성-높은-오류는"><a class="header" href="#18-야장에-52scho979626618이라고-적혀-있다-가장-가능성-높은-오류는">18. 야장에 <code>52SCHO979626618</code>이라고 적혀 있다. 가장 가능성 높은 오류는?</a></h3>
+<p>① 위도대 오기 ② 숫자 0을 영문 O로 적음 ③ 구역 번호 오기 ④ 오류 없음</p>
+<hr />
+<h2 id="정답과-해설"><a class="header" href="#정답과-해설">정답과 해설</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>번호</th><th>정답</th><th>해설</th></tr></thead><tbody>
+<tr><td>1</td><td>②</td><td>X 약 25만, Y 약 62만 → 중부원점(5186). UTM-K는 X 약 100만, Y 약 200만</td></tr>
+<tr><td>2</td><td>②</td><td>X(가로)=경도, Y(세로)=위도</td></tr>
+<tr><td>3</td><td>②</td><td>38 + 10/60 + 30/3600 = 38.1750</td></tr>
+<tr><td>4</td><td>②</td><td>숫자를 바꾸는 것은 재투영(내보내기)</td></tr>
+<tr><td>5</td><td>②</td><td>경위도는 단위가 '도'</td></tr>
+<tr><td>6</td><td>②</td><td>순번 순서로 점을 이어 닫은 뒤 면으로</td></tr>
+<tr><td>7</td><td>②</td><td>헬머트 2, 1차 3, 2차 6, 3차 10</td></tr>
+<tr><td>8</td><td>②</td><td>남는 점이 있어야 잔차로 검증 가능</td></tr>
+<tr><td>9</td><td>③</td><td>필드는 큰따옴표, 값은 작은따옴표</td></tr>
+<tr><td>10</td><td>②</td><td>NULL은 <code>=</code>로 비교하지 않음</td></tr>
+<tr><td>11</td><td>③</td><td>잘라내기는 안쪽, 차이는 바깥</td></tr>
+<tr><td>12</td><td>②</td><td>교차는 겹친 부분만</td></tr>
+<tr><td>13</td><td>②</td><td>숫자 크기는 단계 구분</td></tr>
+<tr><td>14</td><td>②</td><td>스타일 잠금도 함께 쓰면 좋음</td></tr>
+<tr><td>15</td><td>②</td><td>발굴지역별 결과도 일괄 출력</td></tr>
+<tr><td>16</td><td>②</td><td>52 = UTM 구역, S = 위도대, CH = 100 km 격자</td></tr>
+<tr><td>17</td><td>②</td><td>숫자 절반(4자리)이 10 m 단위. 버림이므로 최대 약 14 m 차이</td></tr>
+<tr><td>18</td><td>②</td><td>MGRS 문자에는 I·O가 없음</td></tr>
+</tbody></table>
+</div>
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="appendix_d_expressions.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="appendix_d_expressions.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

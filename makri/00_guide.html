@@ -1,0 +1,296 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>교육 안내 및 실습자료 - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="교육-안내-및-실습자료"><a class="header" href="#교육-안내-및-실습자료">교육 안내 및 실습자료</a></h1>
+<h2 id="1-교육-일정-총-19시간"><a class="header" href="#1-교육-일정-총-19시간">1. 교육 일정 (총 19시간)</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>일차</th><th>시간</th><th>장</th><th>주요 내용</th><th>비고</th></tr></thead><tbody>
+<tr><td>1일차</td><td>1.5h</td><td>1장 QGIS 시작하기</td><td>공간정보 관련 개념, 설치 확인, 화면 구성, 프로젝트·레이어</td><td></td></tr>
+<tr><td></td><td>4.0h</td><td>2장 좌표체계</td><td>EPSG:4326/5186/5179, CSV·GPX 불러오기, 재투영, 도분초 변환, <strong>MGRS(군사좌표)</strong></td><td>반복 3회</td></tr>
+<tr><td>2일차</td><td>2.0h</td><td>3장 공간자료 변환</td><td>좌표정보 이용 공간정보 자료 생성</td><td>반복 3회</td></tr>
+<tr><td></td><td>1.0h</td><td>4장 디지타이징(1)</td><td>GeoPackage 레이어 만들기, 점 입력, 속성 폼</td><td></td></tr>
+<tr><td></td><td>1.5h</td><td>4장 디지타이징(2)</td><td>폴리곤 입력·스냅, <strong>경계점 좌표로 발굴지역 폴리곤 만들기</strong></td><td>반복 3회</td></tr>
+<tr><td></td><td>2.0h</td><td>4장 지오레퍼런싱</td><td>작전도·현장스케치·항공사진 좌표 부여, 스케치 디지타이징</td><td>반복 3회</td></tr>
+<tr><td>3일차</td><td>2.5h</td><td>5장 속성 질의</td><td>속성 테이블, 식으로 선택, 필드 계산기, 조인, 통계</td><td></td></tr>
+<tr><td></td><td>2.0h</td><td>6장 시각화</td><td>분류·단계·규칙 기반 심볼, 라벨, 열지도, DEM 음영기복</td><td></td></tr>
+<tr><td>4일차</td><td>1.5h</td><td>7장 인쇄조판</td><td>결과도 PDF, 아틀라스</td><td></td></tr>
+<tr><td></td><td>1.5h</td><td>8장 종합실습</td><td>새 자료 세트로 전 과정 수행</td><td>평가</td></tr>
+</tbody></table>
+</div>
+<h2 id="2-실습-환경-준비"><a class="header" href="#2-실습-환경-준비">2. 실습 환경 준비</a></h2>
+<h3 id="21-qgis-설치"><a class="header" href="#21-qgis-설치">2.1 QGIS 설치</a></h3>
+<ol>
+<li>QGIS 공식 누리집(qgis.org)에서 <strong>장기지원판(LTR)</strong> 설치 파일을 내려받습니다. 교재는 <strong>QGIS 3.44 LTR</strong> 기준입니다.</li>
+<li>기본값으로 설치합니다. 바탕화면에 <em>QGIS 3.44.x</em> 아이콘이 생기면 완료입니다.</li>
+<li>인터넷이 차단된 망(내부망)에서는 담당 부서를 통해 설치 파일을 반입하십시오.</li>
+</ol>
+<blockquote>
+<p><strong>💡 인터넷이 없어도 됩니다.</strong>
+이 교재의 실습은 모두 <strong>오프라인</strong>으로 진행할 수 있도록 지형자료(DEM), 도로·하천, 항공사진(가상)을 실습자료에 포함했습니다. 배경지도(OpenStreetMap 등)는 인터넷이 될 때만 쓰는 선택 사항입니다.</p>
+</blockquote>
+<h3 id="22-작업-폴더-만들기"><a class="header" href="#22-작업-폴더-만들기">2.2 작업 폴더 만들기</a></h3>
+<p>C 드라이브 바로 아래에 아래와 같이 폴더를 만들고 실습자료 압축을 풉니다.</p>
+<pre><code class="language-text">C:\QGIS_EDU\
+ ├─ main\          ← 1~8장 실습자료 (압축 해제)
+ ├─ final\         ← 9장 종합실습 자료 (압축 해제)
+ ├─ tools\         ← MGRS 변환 도구 (압축 해제)
+ └─ work\          ← 내가 만든 결과물 저장 (직접 만들기)
+</code></pre>
+<blockquote>
+<p><strong>⚠ 경로에 한글·공백을 쓰지 마십시오.</strong>
+일부 처리 도구는 경로에 한글이나 공백이 있으면 오류가 납니다. 파일 이름은 영문으로, 레이어 안의 속성값은 한글로 써도 됩니다.</p>
+</blockquote>
+<h3 id="23-실습자료-내려받기"><a class="header" href="#23-실습자료-내려받기">2.3 실습자료 내려받기</a></h3>
+<ul>
+<li>📦 <a href="data/qgis_edu_data_student.zip">실습자료(교육생용) 내려받기 — qgis_edu_data_student.zip</a></li>
+</ul>
+<h2 id="3-실습자료-한눈에-보기"><a class="header" href="#3-실습자료-한눈에-보기">3. 실습자료 한눈에 보기</a></h2>
+<p><img src="images/fig_overview.png" alt="실습자료 전체 개요" /></p>
+<p>가상의 조사구역(약 3 km × 2.5 km) 안에 **세 개의 발굴지역(A·B·C)**과 B지역의 <strong>2차 확장구역</strong>이 있습니다. 각 지역에서 유해 발굴지점 40곳, 유품 발굴지점 272곳이 기록되었다고 가정합니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>폴더</th><th>주요 파일</th><th>사용하는 장</th></tr></thead><tbody>
+<tr><td><code>00_base</code></td><td>지형(DEM) <code>dem_10m.asc</code>, 도로 <code>roads.geojson</code>, 하천 <code>streams.geojson</code>, 사업지구 <code>project_area.shp</code></td><td>전 과정</td></tr>
+<tr><td><code>01_crs</code></td><td>유해지점 CSV 3종(경위도·도분초·평면좌표), 유품 CSV(UTM-K), 좌표 오류 연습 CSV, GPS 궤적 GPX, <strong>MGRS(군사좌표) CSV 3종</strong></td><td>2장</td></tr>
+<tr><td><code>02_digitizing</code></td><td>발굴지역 경계점 CSV 4종(A·B·C·B확장, 서로 다른 좌표 형식)</td><td>3장</td></tr>
+<tr><td><code>03_georef</code></td><td>가상 작전도, A지역 현장 스케치, B·C지역 항공사진(가상) + 기준점 좌표표</td><td>4장</td></tr>
+<tr><td><code>04_attributes</code></td><td>유품 전체 <code>artifacts_all.geojson</code>, 유해 전체 <code>remains_all.geojson</code>, 유품 분류코드표</td><td>5·7·8장</td></tr>
+<tr><td><code>05_processing</code></td><td>발굴지역 폴리곤 <code>excavation_areas.geojson</code>, 20 m 조사격자(SHP)</td><td>6·7·8장</td></tr>
+<tr><td><code>tools/mgrs_qgis</code></td><td><strong>MGRS 변환 도구</strong>(툴박스 스크립트 2종 + 필드 계산기 함수) — 플러그인 없이 사용</td><td>2장</td></tr>
+</tbody></table>
+</div>
+<p>자세한 필드 설명은 <a href="appendix_a_data.html">부록 A. 실습자료 명세서</a>를 참고하십시오.</p>
+<h3 id="같은-자료-다른-형식--반복학습-설계"><a class="header" href="#같은-자료-다른-형식--반복학습-설계">같은 자료, 다른 형식 — 반복학습 설계</a></h3>
+<p>현장에서는 같은 종류의 자료가 장비·작성자에 따라 서로 다른 형식으로 들어옵니다. 실습자료도 일부러 이렇게 만들었습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>자료</th><th>A지역</th><th>B지역</th><th>C지역</th></tr></thead><tbody>
+<tr><td>유해 발굴지점</td><td>경위도 십진수(WGS84)</td><td>도분초(DMS) 문자 + 도/분/초 숫자</td><td>평면좌표(EPSG:5186)</td></tr>
+<tr><td>군사좌표(MGRS)</td><td>유품 8자리(10 m)</td><td>야장 MGRS(오류 5건)</td><td>유해 10자리(1 m)</td></tr>
+<tr><td>발굴지역 경계점</td><td>경위도 십진수</td><td>도분초</td><td>평면좌표</td></tr>
+<tr><td>지오레퍼런싱 이미지</td><td>현장 스케치(기준점 4개)</td><td>항공사진(대공표지 5개)</td><td>작전도(격자 교차점)</td></tr>
+</tbody></table>
+</div>
+<p>따라서 <strong>A지역으로 따라하고, B지역으로 혼자 해 보고, C지역으로 마무리</strong>하면 같은 기능을 세 번 익히게 됩니다.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="index.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="ch01_start.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="index.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="ch01_start.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

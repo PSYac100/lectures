@@ -1,0 +1,311 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>C. 표현식·단축키 모음 - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="부록-d-표현식단축키-모음"><a class="header" href="#부록-d-표현식단축키-모음">부록 D. 표현식·단축키 모음</a></h1>
+<h2 id="d1-자주-쓰는-표현식"><a class="header" href="#d1-자주-쓰는-표현식">D.1 자주 쓰는 표현식</a></h2>
+<h3 id="도형좌표"><a class="header" href="#도형좌표">도형·좌표</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>X·Y 좌표</td><td><code>x($geometry)</code>, <code>y($geometry)</code></td></tr>
+<tr><td>다른 좌표계 좌표</td><td><code>x(transform($geometry, 'EPSG:5186', 'EPSG:4326'))</code></td></tr>
+<tr><td>평면 면적·둘레·길이</td><td><code>area($geometry)</code>, <code>perimeter($geometry)</code>, <code>length($geometry)</code></td></tr>
+<tr><td>타원체 면적·길이</td><td><code>$area</code>, <code>$length</code></td></tr>
+<tr><td>면적(평)</td><td><code>area($geometry) / 3.3058</code></td></tr>
+<tr><td>면적(ha)</td><td><code>area($geometry) / 10000</code></td></tr>
+<tr><td>중심점 좌표</td><td><code>x(centroid($geometry))</code></td></tr>
+<tr><td>도분초 → 십진수</td><td><code>"도" + "분"/60 + "초"/3600</code></td></tr>
+<tr><td>십진수 → 도분초 문자</td><td><code>to_dms("위도", 'y', 2)</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="mgrs교육용-함수--210-설치-필요"><a class="header" href="#mgrs교육용-함수--210-설치-필요">MGRS(교육용 함수 — 2.10 설치 필요)</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>경위도 → MGRS(1 m)</td><td><code>to_mgrs("경도", "위도", 5)</code></td></tr>
+<tr><td>점 도형 → MGRS(10 m)</td><td><code>geom_to_mgrs($geometry, @layer_crs, 4)</code></td></tr>
+<tr><td>MGRS → 평면 X·Y</td><td><code>x(mgrs_to_point("MGRS", 'EPSG:5186'))</code>, <code>y(…)</code></td></tr>
+<tr><td>MGRS 형식 검사</td><td><code>mgrs_check("야장_MGRS")</code> (정상이면 NULL)</td></tr>
+<tr><td>다른 레이어의 같은 ID와 거리</td><td><code>distance($geometry, geometry(get_feature('remains_C', '유해ID', "유해ID")))</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="조건문자"><a class="header" href="#조건문자">조건·문자</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>같다 / 다르다</td><td><code>"대분류" = '탄약류'</code>, <code>"대분류" &lt;&gt; '탄약류'</code></td></tr>
+<tr><td>여러 값 중 하나</td><td><code>"분류코드" IN ('A03','A06')</code></td></tr>
+<tr><td>포함</td><td><code>"소분류" LIKE '%소총%'</code> (대소문자 무시: <code>ILIKE</code>)</td></tr>
+<tr><td>빈 값</td><td><code>"보존상태" IS NULL</code></td></tr>
+<tr><td>범위</td><td><code>"깊이_cm" BETWEEN 30 AND 60</code></td></tr>
+<tr><td>조건별 값</td><td><code>CASE WHEN "깊이_cm" &lt; 30 THEN '표토층' WHEN "깊이_cm" &lt; 60 THEN '중간층' ELSE '심토층' END</code></td></tr>
+<tr><td>빈 값을 다른 값으로</td><td><code>coalesce("보존상태", '미기록')</code></td></tr>
+<tr><td>문자 잇기</td><td><code>"유해ID" || ' (' || "유해상태" || ')'</code></td></tr>
+<tr><td>앞 n글자</td><td><code>left("유품ID", 1)</code></td></tr>
+<tr><td>일련번호</td><td><code>@row_number</code>, <code>lpad(@row_number, 4, '0')</code> → 0001</td></tr>
+</tbody></table>
+</div>
+<h3 id="날짜"><a class="header" href="#날짜">날짜</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>문자 → 날짜</td><td><code>to_date("발굴일자")</code></td></tr>
+<tr><td>기간</td><td><code>to_date("발굴일자") &gt;= to_date('2026-05-01')</code></td></tr>
+<tr><td>월·요일</td><td><code>month(to_date("발굴일자"))</code>, <code>format_date(to_date("발굴일자"), 'yyyy년 MM월 dd일')</code></td></tr>
+<tr><td>오늘</td><td><code>now()</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="집계다른-레이어-참조"><a class="header" href="#집계다른-레이어-참조">집계·다른 레이어 참조</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>레이어 전체 합계</td><td><code>sum("수량")</code></td></tr>
+<tr><td>그룹별 합계</td><td><code>sum("수량", group_by := "대분류")</code></td></tr>
+<tr><td>다른 레이어 집계</td><td><code>aggregate('artifacts', 'count', "유품ID", filter := "연관유해ID" = attribute(@parent, '유해ID'))</code></td></tr>
+<tr><td>폴리곤 안 점 개수</td><td><code>aggregate('artifacts', 'count', "유품ID", filter := within($geometry, geometry(@parent)))</code></td></tr>
+</tbody></table>
+</div>
+<h3 id="인쇄조판아틀라스"><a class="header" href="#인쇄조판아틀라스">인쇄조판·아틀라스</a></h3>
+<div class="table-wrapper"><table><thead><tr><th>목적</th><th>표현식</th></tr></thead><tbody>
+<tr><td>현재 아틀라스 객체 속성</td><td><code>[% "지역명" %]</code></td></tr>
+<tr><td>현재 아틀라스 객체 면적</td><td><code>[% format_number(area(@atlas_geometry), 1) %]</code></td></tr>
+<tr><td>페이지 번호</td><td><code>[% @atlas_featurenumber %] / [% @atlas_totalfeatures %]</code></td></tr>
+<tr><td>현재 객체만 강조(심볼 규칙)</td><td><code>@atlas_featureid = $id</code></td></tr>
+<tr><td>오늘 날짜</td><td><code>[% format_date(now(), 'yyyy-MM-dd') %]</code></td></tr>
+</tbody></table>
+</div>
+<h2 id="d2-단축키"><a class="header" href="#d2-단축키">D.2 단축키</a></h2>
+<div class="table-wrapper"><table><thead><tr><th>기능</th><th>단축키</th></tr></thead><tbody>
+<tr><td>새 프로젝트 / 열기 / 저장</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd></td></tr>
+<tr><td>벡터 / 래스터 / 구분자 텍스트 레이어 추가</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> / <kbd>R</kbd> / <kbd>T</kbd></td></tr>
+<tr><td>속성 테이블</td><td><kbd>F6</kbd></td></tr>
+<tr><td>식으로 객체 선택</td><td><kbd>Ctrl</kbd>+<kbd>F3</kbd></td></tr>
+<tr><td>공간 처리 툴박스</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td></tr>
+<tr><td>새 인쇄 조판</td><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td></tr>
+<tr><td>되돌리기 / 다시 실행</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td></tr>
+<tr><td>선택 객체 삭제(편집 중)</td><td><kbd>Delete</kbd></td></tr>
+<tr><td>그리던 마지막 꼭짓점 취소 / 그리기 취소</td><td><kbd>Backspace</kbd> / <kbd>Esc</kbd></td></tr>
+<tr><td>지도 이동</td><td><kbd>Space</kbd> 누른 채 마우스 이동, 또는 휠 누른 채 끌기</td></tr>
+<tr><td>레이어 이름 바꾸기</td><td><kbd>F2</kbd></td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p>단축키는 <strong>설정 ▸ 키보드 단축키</strong>에서 확인·변경할 수 있습니다. 버전에 따라 일부 다를 수 있습니다.</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="appendix_c_troubleshoot.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="appendix_f_quiz.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="appendix_c_troubleshoot.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="appendix_f_quiz.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>3장. 공간자료 변환: 점 자료 만들기 (2h) - makri</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">makri</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="3장-공간자료-변환"><a class="header" href="#3장-공간자료-변환">3장. 공간자료 변환</a></h1>
+<blockquote>
+<p><strong>⏱ 2.0시간</strong> · 📂 <code>main/01_crs</code>, 🧰 <code>tools/mgrs_qgis</code></p>
+<p><strong>학습목표</strong></p>
+<ul>
+<li>텍스트 자료를 이용하여 공간정보 자료를 생성할 수 있다.</li>
+<li>경위도·도분초·평면좌표로 된 CSV와 GPS(GPX) 자료를 올바른 좌표계로 불러올 수 있다.</li>
+<li>군사좌표(MGRS)의 구조를 이해하고, 플러그인 없이 점 ↔ MGRS 변환을 할 수 있다.</li>
+</ul>
+</blockquote>
+<h2 id="31-따라하기"><a class="header" href="#31-따라하기">3.1 따라하기</a></h2>
+<h3 id="①-경위도-csv-불러오기-a지역"><a class="header" href="#①-경위도-csv-불러오기-a지역">①: 경위도 CSV 불러오기 (A지역)</a></h3>
+<p>📂 <code>main/01_crs/remains_A_wgs84.csv</code></p>
+<ol>
+<li>먼저 메모장으로 파일을 열어 구조를 봅니다. 첫 줄이 필드명, <code>경도</code>·<code>위도</code> 열이 있습니다.</li>
+<li><strong>레이어 ▸ 레이어 추가 ▸ 구분자로 분리된 텍스트 레이어 추가</strong>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>)</li>
+<li>다음과 같이 설정합니다.</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>파일 이름</td><td><code>remains_A_wgs84.csv</code></td></tr>
+<tr><td>인코딩</td><td><strong>UTF-8</strong> (한글이 깨지면 여기부터 확인)</td></tr>
+<tr><td>파일 형식</td><td>CSV (쉼표로 구분된 값)</td></tr>
+<tr><td>레코드 및 필드 옵션</td><td>☑ 첫 레코드에 필드 이름 있음, ☑ 필드 유형 감지</td></tr>
+<tr><td>도형 정의</td><td><strong>포인트 좌표</strong></td></tr>
+<tr><td>X 필드</td><td><strong>경도</strong> (X = 가로 = 경도!)</td></tr>
+<tr><td>Y 필드</td><td><strong>위도</strong></td></tr>
+<tr><td>도형 좌표계</td><td><strong>EPSG:4326 - WGS 84</strong></td></tr>
+</tbody></table>
+</div>
+<ol start="4">
+<li>아래 <em>샘플 데이터</em> 미리보기에서 한글이 정상인지 확인하고 <strong>추가</strong>를 누릅니다.</li>
+<li>14개 점이 A지역 위에 표시됩니다. 레이어 이름을 <code>유해_A_경위도</code>로 바꿉니다.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ X에 위도, Y에 경도를 넣으면?</strong> 점이 남극 근처(경도 38°, 위도 127°는 존재하지 않음)로 가거나 아예 표시되지 않습니다. <strong>X=경도, Y=위도</strong>를 외워 두십시오.</p>
+</blockquote>
+<h3 id="②-재투영하여-geopackage로-저장"><a class="header" href="#②-재투영하여-geopackage로-저장">②: 재투영하여 GeoPackage로 저장</a></h3>
+<p>화면에서 겹쳐 보이는 것과 <strong>파일 자체의 좌표계를 바꾸는 것</strong>은 다릅니다. 면적·거리 분석 전에는 파일을 5186으로 바꿔 저장합니다.</p>
+<ol>
+<li><code>유해_A_경위도</code> 오른쪽 단추 ▸ <strong>내보내기 ▸ 객체를 다른 이름으로 저장</strong></li>
+<li>설정</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>항목</th><th>설정</th></tr></thead><tbody>
+<tr><td>형식</td><td><strong>GeoPackage</strong></td></tr>
+<tr><td>파일 이름</td><td><code>C:\QGIS_EDU\work\edu_practice.gpkg</code></td></tr>
+<tr><td>레이어 이름</td><td><code>remains_A</code></td></tr>
+<tr><td>좌표계</td><td><strong>EPSG:5186</strong></td></tr>
+<tr><td>☑ 저장된 파일을 지도에 추가</td><td>체크</td></tr>
+</tbody></table>
+</div>
+<ol start="3">
+<li>확인 → 새 레이어 <code>remains_A</code>가 추가됩니다. 속성 ▸ 정보에서 EPSG:5186인지 확인합니다.</li>
+</ol>
+<blockquote>
+<p><strong>💡 공간 처리 도구로 하기</strong>: 툴박스에서 <code>reproject</code>(레이어 재투영, <code>native:reprojectlayer</code>)를 검색해도 같은 결과입니다. 여러 레이어를 한꺼번에 바꿀 때는 도구 창 아래 <strong>일괄 처리로 실행</strong>을 씁니다.</p>
+</blockquote>
+<h3 id="③-좌표값을-속성으로-추가"><a class="header" href="#③-좌표값을-속성으로-추가">③: 좌표값을 속성으로 추가</a></h3>
+<p>보고서 표에 평면좌표와 경위도를 함께 적어야 할 때가 많습니다.</p>
+<ol>
+<li><code>remains_A</code> 레이어 선택 ▸ 속성 테이블 열기 ▸ <strong>편집 모드 전환</strong>(연필) ▸ <strong>필드 계산기</strong>(주판 모양)</li>
+<li>☑ 새 필드 만들기, 필드 이름 <code>X_5186</code>, 유형 <strong>10진수(real)</strong>, 길이 12, 정밀도 2, 표현식:</li>
+</ol>
+<pre><code class="language-text">x($geometry)
+</code></pre>
+<ol start="3">
+<li>같은 방법으로 <code>Y_5186</code> ← <code>y($geometry)</code></li>
+<li>경위도도 추가해 봅니다. 필드 <code>경도_계산</code> (정밀도 7):</li>
+</ol>
+<pre><code class="language-text">x(transform($geometry, 'EPSG:5186', 'EPSG:4326'))
+</code></pre>
+<p><code>위도_계산</code> ← <code>y(transform($geometry, 'EPSG:5186', 'EPSG:4326'))</code></p>
+<ol start="5">
+<li>편집 저장(디스크 모양) ▸ 편집 모드 끄기.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: <code>R-A-001</code>의 <code>X_5186</code> = <strong>253784.26</strong>, <code>Y_5186</code> = <strong>620707.05</strong>, <code>경도_계산</code> = 127.6138928 (±0.01 m / ±0.0000001° 이내)</p>
+<blockquote>
+<p><strong>💡 한 번에 하기</strong>: 툴박스 <code>Add geometry attributes</code>(기하 속성 추가, <code>qgis:exportaddgeometrycolumns</code>)는 좌표 필드(<code>xcoord</code>, <code>ycoord</code>)를 자동으로 붙여 새 레이어를 만듭니다.</p>
+</blockquote>
+<h2 id="32-혼자하기-①-도분초dms-csv--b지역"><a class="header" href="#32-혼자하기-①-도분초dms-csv--b지역">3.2 혼자하기 ①: 도분초(DMS) CSV — B지역</a></h2>
+<p>📂 <code>main/01_crs/remains_B_dms.csv</code></p>
+<p>이 파일에는 같은 위치가 두 가지 방식으로 적혀 있습니다.</p>
+<ul>
+<li><code>위도_DMS</code>, <code>경도_DMS</code>: <code>38°10'45.98"N</code> 같은 <strong>문자</strong></li>
+<li><code>위도_도</code>, <code>위도_분</code>, <code>위도_초</code>, <code>경도_도</code>, … : <strong>숫자</strong>로 나눈 값</li>
+</ul>
+<h3 id="방법-1--불러오기-창의-dms-옵션"><a class="header" href="#방법-1--불러오기-창의-dms-옵션">방법 1 — 불러오기 창의 DMS 옵션</a></h3>
+<ol>
+<li>구분자 텍스트 레이어 추가 창에서 X 필드 <code>경도_DMS</code>, Y 필드 <code>위도_DMS</code></li>
+<li>도형 정의 아래 ☑ <strong>DMS 좌표</strong> 체크</li>
+<li>좌표계 EPSG:4326 ▸ 추가</li>
+</ol>
+<h3 id="방법-2--필드-계산기로-십진수-만들기-항상-되는-방법"><a class="header" href="#방법-2--필드-계산기로-십진수-만들기-항상-되는-방법">방법 2 — 필드 계산기로 십진수 만들기 (항상 되는 방법)</a></h3>
+<ol>
+<li>도형 정의를 **도형 없음(속성만 있는 테이블)**으로 하여 불러옵니다.</li>
+<li>필드 계산기로 새 필드 <code>위도</code>(10진수, 정밀도 7):</li>
+</ol>
+<pre><code class="language-text">"위도_도" + "위도_분" / 60 + "위도_초" / 3600
+</code></pre>
+<p>같은 방법으로 <code>경도</code> = <code>"경도_도" + "경도_분" / 60 + "경도_초" / 3600</code></p>
+<ol start="3">
+<li>툴박스 <code>Create points layer from table</code>(테이블에서 점 레이어 생성, <code>native:createpointslayerfromtable</code>): X 필드 <code>경도</code>, Y 필드 <code>위도</code>, 대상 좌표계 EPSG:4326</li>
+<li>결과를 <strong>EPSG:5186으로 재투영</strong>하여 <code>edu_practice.gpkg</code>에 <code>remains_B</code>로 저장합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: <code>R-B-001</code> → 위도 <strong>38.1794389</strong>, 경도 <strong>127.6293528</strong>, EPSG:5186 X <strong>255142.90</strong>, Y <strong>620104.59</strong> (±0.3 m)</p>
+<blockquote>
+<p><strong>💡 도분초를 십진수로 바꾸는 원리</strong>: 1° = 60′, 1′ = 60″. 따라서 38°10′45.98″ = 38 + 10/60 + 45.98/3600 = 38.1794389°.
+초 단위 소수 둘째 자리(0.01″)는 약 0.3 m에 해당합니다. 현장 기록에서 초를 정수로만 적으면 최대 약 30 m 오차가 생깁니다.</p>
+</blockquote>
+<h2 id="33-혼자하기-②-평면좌표-csv--c지역"><a class="header" href="#33-혼자하기-②-평면좌표-csv--c지역">3.3 혼자하기 ②: 평면좌표 CSV — C지역</a></h2>
+<p>📂 <code>main/01_crs/remains_C_epsg5186.csv</code></p>
+<ol>
+<li>X 필드 <code>X</code>, Y 필드 <code>Y</code>, 도형 좌표계 <strong>EPSG:5186</strong>으로 불러옵니다.</li>
+<li>바로 <code>edu_practice.gpkg</code>에 <code>remains_C</code>로 저장합니다(재투영 불필요).</li>
+<li>지역이 <code>구역외</code>인 점 4개가 발굴지역 밖에 표시되는지 확인합니다.</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 14개 점(C지역 10 + 구역외 4). <code>R-C-001</code> X 255641.15, Y 619408.43</p>
+<h2 id="34-혼자하기-③-utm-k-유품-자료--일부러-틀려-보기"><a class="header" href="#34-혼자하기-③-utm-k-유품-자료--일부러-틀려-보기">3.4 혼자하기 ③: UTM-K 유품 자료 — 일부러 틀려 보기</a></h2>
+<p>📂 <code>main/01_crs/artifacts_all_epsg5179.csv</code> (유품 272건, 좌표 필드 <code>X_5179</code>, <code>Y_5179</code>)</p>
+<ol>
+<li><strong>먼저 틀리게</strong>: 도형 좌표계를 EPSG:<strong>5186</strong>으로 지정해 불러옵니다. <strong>레이어로 확대</strong>하면 어디에 있습니까?</li>
+<li>레이어 오른쪽 단추 ▸ <strong>좌표계 설정 ▸ 레이어 좌표계 설정</strong>에서 EPSG:<strong>5179</strong>로 바꿉니다. 이제 제자리로 돌아옵니다.</li>
+<li>EPSG:5186으로 재투영하여 <code>artifacts_5186</code>으로 저장합니다.</li>
+</ol>
+<blockquote>
+<p><strong>⚠ "레이어 좌표계 설정"과 "재투영"은 다릅니다.</strong></p>
+<ul>
+<li><strong>레이어 좌표계 설정</strong>: 숫자는 그대로 두고 "이 숫자는 5179로 적힌 것"이라고 <strong>꼬리표만 바꿈</strong> → 꼬리표가 잘못 붙었을 때 고치는 기능</li>
+<li><strong>재투영(내보내기·Reproject)</strong>: 숫자 자체를 새 좌표계 값으로 <strong>계산해 바꿈</strong></li>
+</ul>
+</blockquote>
+<h2 id="35-혼자하기-④-gps-궤적gpx--시간이-부족하면-과제로"><a class="header" href="#35-혼자하기-④-gps-궤적gpx--시간이-부족하면-과제로">3.5 혼자하기 ④: GPS 궤적(GPX) — 시간이 부족하면 과제로</a></h2>
+<p>📂 <code>main/01_crs/survey_gps_2026-03-16.gpx</code> (지표조사 당일 휴대용 GPS 기록, 가상)</p>
+<ol>
+<li>탐색기에서 GPX 파일 왼쪽 ▸ 표시를 펼치면 <code>waypoints</code>, <code>tracks</code>, <code>track_points</code> 등이 보입니다.</li>
+<li><code>waypoints</code>(지표조사 지점)와 <code>tracks</code>(이동 궤적)를 끌어다 놓습니다.</li>
+<li>GPX는 항상 EPSG:4326입니다. 5186으로 재투영하여 <code>gps_wpt</code>, <code>gps_track</code>으로 저장합니다.</li>
+<li>궤적의 길이를 구해 봅니다. 필드 계산기 <code>length($geometry)</code> (5186 레이어에서).</li>
+</ol>
+<p>✅ <strong>확인값</strong>: 웨이포인트 <strong>18개</strong>, 궤적 점(track_points) <strong>95개</strong></p>
+<h2 id="36-mgrs군사좌표-다루기"><a class="header" href="#36-mgrs군사좌표-다루기">3.6 MGRS(군사좌표) 다루기</a></h2>
+<p>📂 <code>main/01_crs/remains_C_mgrs.csv</code>, <code>artifacts_A_mgrs8.csv</code>, <code>mgrs_field_notes_B_errors.csv</code> · 🧰 <code>tools/mgrs_qgis/</code></p>
+<h3 id="개념-mgrs는-utm-좌표를-줄여-쓰는-표기법"><a class="header" href="#개념-mgrs는-utm-좌표를-줄여-쓰는-표기법">개념: MGRS는 "UTM 좌표를 줄여 쓰는 표기법"</a></h3>
+<p>군에서 쓰는 <b>MGRS(Military Grid Reference System, 군사좌표)</b>는 별도의 좌표계가 아닙니다. <strong>WGS84 UTM 좌표</strong>를 문자와 숫자로 짧게 줄여 쓰는 표기법입니다. 그래서 QGIS의 좌표계 목록(EPSG)에는 MGRS가 없고, 변환 도구가 따로 필요합니다.</p>
+<p>R-A-001 지점을 예로 들면 다음과 같습니다.</p>
+<pre><code class="language-text">   52      S        CH         78606        27243
+   │       │        │            │            │
+ UTM 구역 위도대  100 km 격자   동향(m)      북향(m)
+ (경도 6°) (위도 8°) 식별 문자   격자 안 위치  격자 안 위치
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>구성</th><th>뜻</th><th>한국에서 만나는 값</th></tr></thead><tbody>
+<tr><td>UTM 구역(숫자)</td><td>경도 6° 폭의 세로 띠</td><td><strong>52</strong>(동경 126~132°), 51(서해 5도 등 126° 서쪽)</td></tr>
+<tr><td>위도대(문자)</td><td>위도 8° 폭의 가로 띠</td><td><strong>S</strong>(북위 32~40°), T(북위 40~48°)</td></tr>
+<tr><td>100 km 격자 식별</td><td>100 km × 100 km 정사각형의 열·행 문자</td><td>실습 지역은 <strong>CH</strong></td></tr>
+<tr><td>숫자</td><td>앞 절반 = 동향, 뒤 절반 = 북향</td><td>자릿수가 정밀도를 결정</td></tr>
+</tbody></table>
+</div>
+<p>같은 지점을 UTM 52N(EPSG:32652)으로 쓰면 X 378606.94, Y 4227243.59입니다. MGRS의 <code>78606 27243</code>은 이 값의 끝 5자리를 <strong>버림</strong>한 것입니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>숫자 자릿수</th><th>예</th><th>정밀도(격자 크기)</th></tr></thead><tbody>
+<tr><td>10자리</td><td><code>52SCH 78606 27243</code></td><td>1 m</td></tr>
+<tr><td>8자리</td><td><code>52SCH 7860 2724</code></td><td>10 m</td></tr>
+<tr><td>6자리</td><td><code>52SCH 786 272</code></td><td>100 m</td></tr>
+<tr><td>4자리</td><td><code>52SCH 78 27</code></td><td>1 km</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>⚠ MGRS는 반올림하지 않고 버립니다.</strong> 따라서 MGRS 값은 "그 격자 안 어딘가"를 뜻하고, 좌표로 바꾸면 격자의 <strong>남서쪽 모서리</strong>가 나옵니다. 8자리(10 m 격자)로 기록한 지점은 실제 위치에서 최대 약 14 m 떨어질 수 있습니다.</p>
+</blockquote>
+<blockquote>
+<p><strong>💡 MGRS 문자에는 I와 O가 없습니다.</strong> 숫자 1·0과 헷갈리지 않도록 뺐기 때문입니다. 야장에 <code>O</code>가 보이면 숫자 <code>0</code>을 잘못 적은 것입니다.</p>
+</blockquote>
+<h3 id="도구-준비"><a class="header" href="#도구-준비">도구 준비</a></h3>
+<p>QGIS에는 MGRS 변환 기능이 기본으로 들어 있지 않습니다. 두 가지 방법이 있습니다.</p>
+<div class="table-wrapper"><table><thead><tr><th>방법</th><th>장점</th><th>비고</th></tr></thead><tbody>
+<tr><td>① 공식 플러그인 <strong>Lat Lon Tools</strong></td><td>기능이 많음(좌표 찍기, 이동 등)</td><td>반입 승인 필요. QGIS 3용 3.7.x / QGIS 4용 4.x 버전을 받아 <strong>플러그인 ▸ 플러그인 관리 및 설치 ▸ ZIP에서 설치</strong></td></tr>
+<tr><td>② <strong>교육용 MGRS 도구</strong>(실습자료 <code>tools/mgrs_qgis/</code>)</td><td>플러그인 설치 불필요, 파이썬 스크립트 파일만 추가</td><td>이 교재는 ②를 기준으로 설명</td></tr>
+</tbody></table>
+</div>
+<p><strong>② 설치 — 툴박스 도구 2개</strong></p>
+<ol>
+<li><strong>공간 처리 ▸ 툴박스</strong>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>)</li>
+<li>툴박스 위쪽 <strong>파이썬 아이콘 ▸ 툴박스에 스크립트 추가…</strong></li>
+<li><code>mgrs_point_to_mgrs.py</code> 선택 → 같은 방법으로 <code>mgrs_mgrs_to_points.py</code> 추가</li>
+<li>툴박스 <b>스크립트 ▸ MGRS 변환(교육용)</b>에 <em>점 레이어에 MGRS 추가</em>, <em>MGRS 필드로 점 레이어 만들기</em>가 생깁니다.</li>
+</ol>
+<p><strong>② 설치 — 필드 계산기 함수</strong></p>
+<ol>
+<li>아무 레이어의 <strong>필드 계산기 ▸ 함수 편집기</strong> 탭</li>
+<li><strong>＋</strong>(새 파일) ▸ 이름 <code>mgrs_edu</code></li>
+<li>오른쪽 창 내용을 모두 지우고 <code>mgrs_expression_functions.py</code> 내용 전체를 붙여넣기 ▸ <strong>저장 및 불러오기 함수</strong></li>
+<li><strong>표현식</strong> 탭 함수 목록의 <strong>MGRS(교육용)</strong> 묶음에 4개 함수가 생깁니다.</li>
+</ol>
+<div class="table-wrapper"><table><thead><tr><th>함수</th><th>쓰임</th><th>예</th></tr></thead><tbody>
+<tr><td><code>to_mgrs(경도, 위도, 자릿수)</code></td><td>경위도 → MGRS</td><td><code>to_mgrs("경도", "위도", 5)</code></td></tr>
+<tr><td><code>geom_to_mgrs($geometry, @layer_crs, 자릿수)</code></td><td>점 도형 → MGRS (좌표계 자동)</td><td><code>geom_to_mgrs($geometry, @layer_crs, 4)</code></td></tr>
+<tr><td><code>mgrs_to_point(MGRS, 좌표계)</code></td><td>MGRS → 점 도형</td><td><code>x(mgrs_to_point("MGRS", 'EPSG:5186'))</code></td></tr>
+<tr><td><code>mgrs_check(MGRS)</code></td><td>형식 검사(정상이면 NULL, 틀리면 사유)</td><td><code>mgrs_check("야장_MGRS")</code></td></tr>
+</tbody></table>
+</div>
+<p>자릿수: 5 = 1 m(10자리), 4 = 10 m(8자리), 3 = 100 m(6자리)</p>
+<blockquote>
+<p>두 방법 모두 한 번 설치하면 QGIS를 다시 켜도 유지됩니다. 여러 PC에 배포하는 방법은 <code>tools/mgrs_qgis/README_install.txt</code>를 보십시오.</p>
+</blockquote>
+<h3 id="따라하기-⑤-점--mgrs-a지역-유해"><a class="header" href="#따라하기-⑤-점--mgrs-a지역-유해">따라하기 ⑤: 점 → MGRS (A지역 유해)</a></h3>
+<ol>
+<li>2.4에서 만든 <code>remains_A</code>(EPSG:5186)를 엽니다.</li>
+<li>툴박스 <strong>MGRS 변환(교육용) ▸ 점 레이어에 MGRS 추가</strong>
+<ul>
+<li>입력: <code>remains_A</code> / 정밀도: <strong>1 m (10자리)</strong> / 새 필드 이름: <code>MGRS</code> / ☐ 띄어쓰기</li>
+<li>출력: <code>edu_practice.gpkg</code> ▸ <code>remains_A_mgrs</code></li>
+</ul>
+</li>
+<li>속성 테이블에서 <code>MGRS</code> 필드를 확인합니다.</li>
+<li>같은 결과를 필드 계산기로도 만들어 봅니다. 새 필드 <code>MGRS_8</code>(텍스트 20):</li>
+</ol>
+<pre><code class="language-text">geom_to_mgrs($geometry, @layer_crs, 4)
+</code></pre>
+<p>✅ <strong>확인값</strong>: <code>R-A-001</code> → <code>MGRS</code> = <strong>52SCH7860627243</strong>, <code>MGRS_8</code> = <strong>52SCH78602724</strong></p>
+<h3 id="따라하기-⑥-mgrs--점-c지역-야장"><a class="header" href="#따라하기-⑥-mgrs--점-c지역-야장">따라하기 ⑥: MGRS → 점 (C지역 야장)</a></h3>
+<p>C지역 발굴팀은 유해 위치를 <code>52S CH 80434 25905</code>처럼 <strong>띄어쓰기한 MGRS</strong>로 적어 보냈습니다.</p>
+<ol>
+<li><code>remains_C_mgrs.csv</code>를 **도형 없음(속성만 있는 테이블)**으로 불러옵니다.</li>
+<li>툴박스 <strong>MGRS 필드로 점 레이어 만들기</strong>
+<ul>
+<li>입력: <code>remains_C_mgrs</code> / MGRS 필드: <code>MGRS</code> / 결과 좌표계: <strong>EPSG:5186</strong></li>
+<li>☐ 격자 중심 사용 / ☑ 잘못된 행도 남기기</li>
+<li>출력: <code>remains_C_from_mgrs</code></li>
+</ul>
+</li>
+<li>2.7에서 평면좌표로 만든 <code>remains_C</code>와 겹쳐 봅니다. 거의 같은 자리에 찍힙니다.</li>
+<li>차이를 숫자로 확인합니다. <code>remains_C_from_mgrs</code>의 필드 계산기에서 새 필드 <code>차이_m</code>(10진수, 정밀도 2):</li>
+</ol>
+<pre><code class="language-text">distance($geometry, geometry(get_feature('remains_C', '유해ID', "유해ID")))
+</code></pre>
+<p>✅ <strong>확인값</strong>: 14개 점 모두 성공, <code>차이_m</code> 최대 <strong>1.41 m 이하</strong>(10자리 = 1 m 격자의 남서 모서리이므로). <em>격자 중심 사용</em>을 켜면 <strong>0.71 m 이하</strong></p>
+<h3 id="혼자하기-⑤-8자리-mgrs의-정밀도--a지역-유품"><a class="header" href="#혼자하기-⑤-8자리-mgrs의-정밀도--a지역-유품">혼자하기 ⑤: 8자리 MGRS의 정밀도 — A지역 유품</a></h3>
+<p>📂 <code>artifacts_A_mgrs8.csv</code> — A지역 유품 104건을 <strong>8자리(10 m)</strong> MGRS(<code>MGRS_8</code>)로 기록한 자료</p>
+<ol>
+<li>따라하기 ⑥과 같은 방법으로 점 레이어 <code>artA_from_mgrs8</code>을 만듭니다(EPSG:5186).</li>
+<li>2.8에서 만든 <code>artifacts_5186</code>(정확한 위치)과 비교해 <code>차이_m</code>을 계산합니다(<code>get_feature('artifacts_5186', '유품ID', "유품ID")</code>).</li>
+<li><strong>통계 요약</strong> 패널로 <code>차이_m</code>의 최대·평균을 구합니다.</li>
+<li><em>격자 중심 사용</em>을 켜고 다시 만들어 비교합니다.</li>
+<li>여러 유품이 <strong>한 점에 겹쳐 찍히는</strong> 곳을 찾아보십시오(같은 10 m 격자에 든 유품).</li>
+</ol>
+<p>✅ <strong>확인값</strong></p>
+<div class="table-wrapper"><table><thead><tr><th>변환 방식</th><th>최대 차이</th><th>평균 차이</th></tr></thead><tbody>
+<tr><td>남서 모서리(기본)</td><td>13.47 m</td><td>7.60 m</td></tr>
+<tr><td>격자 중심 사용</td><td>6.46 m</td><td>4.06 m</td></tr>
+</tbody></table>
+</div>
+<blockquote>
+<p><strong>🔍 생각해 보기</strong>: 개인호 하나의 지름이 1~2 m인데 8자리 MGRS로 기록하면 어떤 문제가 생길까요? 유해·유품 위치는 <strong>10자리(1 m)</strong> 이상으로 기록하는 것이 좋습니다.</p>
+</blockquote>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="ch02_crs.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="ch04_digitizing.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="ch02_crs.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="ch04_digitizing.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
